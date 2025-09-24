@@ -9,189 +9,81 @@
  */
 {
   "sections": {
-    "slideshow": {
+    "slideshow_rAT99t": {
       "type": "slideshow",
       "blocks": {
-        "c1d93f37-406c-4657-b5c9-7ed07c6577f1": {
+        "slide_FhYJTU": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Oprydningsudsalg_1.jpg",
+            "image": "shopify://shop_images/IMG_0546.jpg",
             "content_width_maximum": 640,
             "desktop_content_position": "middle-center",
             "mobile_content_position": "middle-center",
             "desktop_text_alignment": "default",
-            "subheading": "Add a tagline",
-            "heading": "Slide title",
-            "heading_size": "h0",
-            "text": "",
+            "subheading": "Nyheder fra Ethic og Striker",
+            "heading": "Skateparken kalder – er du klar?",
+            "heading_size": "h2",
+            "text": "Tjek de spritnye løbehjulsdele fra Ethic og Striker – plus vilde custom trick løbehjul bygget af vores egne skate-eksperter!",
             "hide_text_on_mobile": false,
-            "button_size": "text-sm md:text-base",
-            "button_link": "",
-            "button_text": "Button label",
+            "button_link": "shopify://collections/nyheder",
+            "button_text": "Se alle nyhederne",
             "button_style": "",
-            "button_background_color": "",
-            "button_text_color": "",
-            "button2_link": "",
-            "button2_text": "",
-            "button2_style": "",
-            "button2_background_color": "",
-            "button2_text_color": "",
             "background_color": "",
             "color_text": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30,
-            "overlay_type": "solid"
-          }
-        },
-        "2e910666-997f-4169-a367-9ba643304cd1": {
-          "type": "slide",
-          "settings": {
-            "content_width_maximum": 640,
-            "desktop_content_position": "middle-center",
-            "mobile_content_position": "middle-center",
-            "desktop_text_alignment": "default",
-            "subheading": "Add a tagline",
-            "heading": "Slide title",
-            "heading_size": "h0",
-            "text": "",
-            "hide_text_on_mobile": false,
-            "button_size": "text-sm md:text-base",
-            "button_link": "",
-            "button_text": "Button label",
-            "button_style": "",
             "button_background_color": "",
             "button_text_color": "",
-            "button2_link": "",
-            "button2_text": "",
-            "button2_style": "",
-            "button2_background_color": "",
-            "button2_text_color": "",
-            "background_color": "",
-            "color_text": "#ffffff",
             "overlay_color": "#000000",
-            "overlay_opacity": 30,
+            "overlay_opacity": 60,
             "overlay_type": "solid"
           }
         }
       },
       "block_order": [
-        "c1d93f37-406c-4657-b5c9-7ed07c6577f1",
-        "2e910666-997f-4169-a367-9ba643304cd1"
+        "slide_FhYJTU"
       ],
+      "disabled": true,
+      "name": "t:sections.slideshow.presets__0.name",
       "settings": {
         "full_width": true,
         "enable_transparent_header": false,
-        "use_original_media_size": false,
+        "use_original_media_size": true,
         "autoplay": true,
-        "speed": 6,
+        "speed": 5,
         "height": 700,
         "controls": "arrows",
         "background_animation": "ZoomOut",
-        "content_animation": "ClipLineByLine",
-        "background_color": "rgba(0,0,0,0)"
+        "content_animation": "AppearLineByLine",
+        "background_color": "#262626"
       }
     },
-    "65b45304-dd16-4826-b0dd-35c64d0d3db5": {
-      "type": "collection-list",
+    "video_with_text_overlay_bxYkPa": {
+      "type": "video-with-text-overlay",
       "blocks": {
-        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-0": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": ""
-          }
-        },
-        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-1": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": ""
-          }
-        },
-        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-2": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": ""
-          }
-        }
-      },
-      "block_order": [
-        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-0",
-        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-1",
-        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-2"
-      ],
-      "settings": {
-        "full_width": true,
-        "carousel": true,
-        "grid_columns": 3,
-        "grid_columns_mobile": "2",
-        "style": "overlay",
-        "title_size": "text-h4/h4",
-        "content_alignment": "content-bottom-left",
-        "image_size": "media--ratio-1-1",
-        "subheading": "",
-        "heading": "Featured collections",
-        "content": "",
-        "heading_size": "h2",
-        "text_alignment": "text-left",
-        "background_color": "",
-        "text_color": "",
-        "heading_color": "",
-        "collection_title_color": "",
-        "overlay": "#000000",
-        "overlay_opacity": 25,
-        "overlay_type": "gradient"
-      }
-    },
-    "4ab9cd36-aab7-44ae-8b22-fbdfb3d5d3a7": {
-      "type": "featured-collection",
-      "settings": {
-        "full_width": true,
-        "carousel": true,
-        "products_count": 8,
-        "grid_columns": 4,
-        "grid_columns_mobile": "2",
-        "products": [],
-        "collection": "nyheder",
-        "subheading": "",
-        "heading": "Featured products",
-        "heading_size": "h2",
-        "text_alignment": "text-left",
-        "link_text": "View all",
-        "link_url": "shopify://collections/nyheder",
-        "background_color": "",
-        "text_color": "",
-        "heading_color": ""
-      }
-    },
-    "fa63dde0-c7d9-4ac7-9f3d-90ef6a67184f": {
-      "type": "image-with-text",
-      "blocks": {
-        "7e5df8ac-f05e-49ba-be4e-bb52d5d33576": {
+        "subheading_437xJb": {
           "type": "subheading",
           "settings": {
-            "text": "Subheading"
+            "text": "Trick løbehjul, skateboards og rulleskøjter"
           }
         },
-        "ec265dd3-f55f-46a2-9caf-3bf07ff3a06d": {
+        "heading_PhBgdP": {
           "type": "heading",
           "settings": {
-            "heading": "Image with text",
-            "heading_size": "h1"
+            "heading": "Din butik for actionsport",
+            "heading_size": "h2"
           }
         },
-        "bdb75fd8-0a89-4189-9614-b2d55f963058": {
+        "text_dzQQk6": {
           "type": "text",
+          "disabled": true,
           "settings": {
-            "text": "<p>Showcase visual content with accompanying text. Accessible and responsive on all devices to grab your audience's attention.</p>"
+            "text": "<p>Kig forbi vores nye skatebutik på Bådehavnsgade 4, 2450 København.</p>"
           }
         },
-        "1281649d-06c8-444a-94d6-dc387b4fdc55": {
+        "button_r6BxKM": {
           "type": "button",
           "settings": {
-            "button_text": "Button label",
-            "button_link": "",
+            "button_text": "Udforsk nye produkter",
+            "button_link": "shopify://collections/nyheder",
             "button_style": "",
             "button_size": "text-sm md:text-base",
             "button_background_color": "",
@@ -200,111 +92,491 @@
         }
       },
       "block_order": [
-        "7e5df8ac-f05e-49ba-be4e-bb52d5d33576",
-        "ec265dd3-f55f-46a2-9caf-3bf07ff3a06d",
-        "bdb75fd8-0a89-4189-9614-b2d55f963058",
-        "1281649d-06c8-444a-94d6-dc387b4fdc55"
+        "subheading_437xJb",
+        "heading_PhBgdP",
+        "text_dzQQk6",
+        "button_r6BxKM"
       ],
       "settings": {
         "full_width": true,
-        "remove_bottom_spacing": false,
-        "image_size": "",
-        "image_position": "left",
-        "image_width": 50,
-        "text_alignment": "text-left",
-        "background_color": "rgba(0,0,0,0)",
-        "text_color": "",
-        "heading_color": ""
+        "enable_transparent_header": false,
+        "use_original_media_size": false,
+        "video": "shopify://files/videos/SCOOTWORLD.mov",
+        "video_url": "",
+        "content_alignment": "md:content-bottom-center",
+        "content_alignment_mobile": "content-bottom-center",
+        "link": "",
+        "min_height": 640,
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 35,
+        "overlay_type": "solid"
       }
     },
-    "9dac8702-8e81-47b8-b00e-cbd05480d0a4": {
-      "type": "testimonials",
+    "ss_circle_menu_9KXPnR": {
+      "type": "ss-circle-menu",
       "blocks": {
-        "1f5ca958-4242-4cf2-ad5c-92b96e80ee8c": {
-          "type": "testimonial",
+        "image_KNpFVW": {
+          "type": "Image",
           "settings": {
-            "rating": 5,
-            "show_rating": true,
-            "author": "Author",
-            "heading": "Testimonial",
-            "content": "<p>Incorporate feedback from satisfied customers into your website to highlight positive experiences with your brand.</p>"
+            "bubble_img": "shopify://shop_images/Sale.jpg",
+            "bubble_text": "Tilbud",
+            "bubble_link": "shopify://collections/sale"
           }
         },
-        "681130e8-ee3f-418a-93ae-fa7a42bbb980": {
-          "type": "testimonial",
+        "image_UPzhbC": {
+          "type": "Image",
           "settings": {
-            "rating": 5,
-            "show_rating": true,
-            "author": "Author",
-            "heading": "Testimonial",
-            "content": "<p>Incorporate feedback from satisfied customers into your website to highlight positive experiences with your brand.</p>"
+            "bubble_img": "shopify://shop_images/Stunt_Scooter_Ebay.jpg",
+            "bubble_text": "Trick Løbehjul",
+            "bubble_link": "shopify://collections/trick-lobehjul"
           }
         },
-        "f4788318-e5fc-495e-bdf0-9c82ad411565": {
-          "type": "testimonial",
+        "image_fzeMJK": {
+          "type": "Image",
           "settings": {
-            "rating": 5,
-            "show_rating": true,
-            "author": "Author",
-            "heading": "Testimonial",
-            "content": "<p>Incorporate feedback from satisfied customers into your website to highlight positive experiences with your brand.</p>"
+            "bubble_img": "shopify://shop_images/Scooter_Parts_8a41c73b-19b5-4ccc-9277-c17d8bf9ae9d.jpg",
+            "bubble_text": "Løbehjulsdele",
+            "bubble_link": "shopify://collections/trick-lobehjul-reservedele"
           }
         },
-        "ed7e0d58-af33-4d0d-b057-1def66dff0bd": {
-          "type": "testimonial",
+        "image_qHcWE7": {
+          "type": "Image",
           "settings": {
-            "rating": 5,
-            "show_rating": true,
-            "author": "Author",
-            "heading": "Testimonial",
-            "content": "<p>Incorporate feedback from satisfied customers into your website to highlight positive experiences with your brand.</p>"
+            "bubble_img": "shopify://shop_images/Skates_Ebay.jpg",
+            "bubble_text": "Rulleskøjter",
+            "bubble_link": "shopify://collections/rulleskojter"
+          }
+        },
+        "image_4thDK4": {
+          "type": "Image",
+          "settings": {
+            "bubble_img": "shopify://shop_images/Skateboards_4f47d06f-6b73-4fc5-8037-79f1d176b641.jpg",
+            "bubble_text": "Skateboards",
+            "bubble_link": "shopify://collections/skateboards"
+          }
+        },
+        "image_nCdiFT": {
+          "type": "Image",
+          "settings": {
+            "bubble_img": "shopify://shop_images/Protection_Ebay.jpg",
+            "bubble_text": "Beskyttelse",
+            "bubble_link": "shopify://collections/beskyttelse"
           }
         }
       },
       "block_order": [
-        "1f5ca958-4242-4cf2-ad5c-92b96e80ee8c",
-        "681130e8-ee3f-418a-93ae-fa7a42bbb980",
-        "f4788318-e5fc-495e-bdf0-9c82ad411565",
-        "ed7e0d58-af33-4d0d-b057-1def66dff0bd"
+        "image_KNpFVW",
+        "image_UPzhbC",
+        "image_fzeMJK",
+        "image_qHcWE7",
+        "image_4thDK4",
+        "image_nCdiFT"
+      ],
+      "disabled": true,
+      "settings": {
+        "slider_width": 100,
+        "slider_gap": 40,
+        "slider_gap_mobile": 18,
+        "icon_size": 140,
+        "icon_size_mobile": 110,
+        "icon_space": 0,
+        "icon_space_mobile": 0,
+        "icon_border_thickness": 2,
+        "icon_square": false,
+        "text_custom": true,
+        "text_font": "itc_avant_garde_gothic_n7",
+        "text_size": 16,
+        "text_size_mobile": 14,
+        "text_height": 130,
+        "text_mt": 8,
+        "icon_border_color": "#e1e1e1",
+        "icon_border_gradient": "",
+        "text_color": "#121212",
+        "background_color": "#e1e1e1",
+        "background_gradient": "",
+        "border_color": "#121212",
+        "border_gradient": "",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": true,
+        "content_width": 1500,
+        "border_thickness": 0,
+        "lazy": true,
+        "hide_mobile": false,
+        "hide_desktop": false
+      }
+    },
+    "collection_list_pills_3xUpqU": {
+      "type": "collection-list-pills",
+      "blocks": {
+        "collection_88wj8V": {
+          "type": "collection",
+          "settings": {
+            "collection": "sale"
+          }
+        },
+        "collection_KppUkt": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul"
+          }
+        },
+        "collection_YRHE6N": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-reservedele"
+          }
+        },
+        "collection_emA4PA": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "lobehjul"
+          }
+        },
+        "collection_UzC7YH": {
+          "type": "collection",
+          "settings": {
+            "collection": "skateboards"
+          }
+        },
+        "collection_w3xhrj": {
+          "type": "collection",
+          "settings": {
+            "collection": "rulleskojter"
+          }
+        },
+        "collection_4kpR3z": {
+          "type": "collection",
+          "settings": {
+            "collection": "beskyttelse"
+          }
+        },
+        "collection_rGHJMr": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "toj-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "collection_88wj8V",
+        "collection_KppUkt",
+        "collection_YRHE6N",
+        "collection_emA4PA",
+        "collection_UzC7YH",
+        "collection_w3xhrj",
+        "collection_4kpR3z",
+        "collection_rGHJMr"
       ],
       "settings": {
         "full_width": true,
-        "carousel": true,
-        "full_height": true,
-        "subheading": "",
-        "heading": "Testimonials",
-        "heading_size": "h2",
+        "carousel": false,
+        "subheading": "Køb efter kategori",
+        "heading": "",
         "content": "",
-        "text_alignment": "text-left",
-        "background_color": "rgba(0,0,0,0)",
+        "heading_size": "h1",
+        "text_alignment": "text-center",
+        "background_color": "#e1e1e1",
         "text_color": "",
         "heading_color": "",
-        "testimonial_background_color": "rgba(0,0,0,0)",
-        "testimonial_text_color": "",
-        "testimonial_heading_color": "",
-        "rating_star_color": ""
+        "pills_background_color": "#000000",
+        "pills_text_color": "#ffffff"
       }
     },
-    "ed3b7d47-7133-4026-abca-8717a2168cce": {
+    "featured_collection_L9Y4YK": {
+      "type": "featured-collection",
+      "settings": {
+        "full_width": true,
+        "carousel": true,
+        "products_count": 20,
+        "grid_columns": 5,
+        "grid_columns_mobile": "2",
+        "products": [],
+        "collection": "nyheder",
+        "subheading": "",
+        "heading": "Nye produkter",
+        "heading_size": "h3",
+        "product_card_price_size": "h5",
+        "text_alignment": "text-left",
+        "link_text": "Udforsk",
+        "link_url": "shopify://collections/nyheder",
+        "background_color": "",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "featured_collection_MwCAbY": {
+      "type": "featured-collection",
+      "settings": {
+        "full_width": true,
+        "carousel": true,
+        "products_count": 20,
+        "grid_columns": 5,
+        "grid_columns_mobile": "2",
+        "products": [],
+        "collection": "sale",
+        "subheading": "",
+        "heading": "Tilbud",
+        "heading_size": "h3",
+        "product_card_price_size": "h5",
+        "text_alignment": "text-left",
+        "link_text": "Se alle",
+        "link_url": "",
+        "background_color": "",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "collection_list_PzqJqD": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_hrxWb4": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul",
+            "thumbnail": "shopify://shop_images/Stunt_scooter_custom_freestyle_scooter.jpg"
+          }
+        },
+        "collection_ib4xyt": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-reservedele",
+            "thumbnail": "shopify://shop_images/sw_scooter_parts.jpg"
+          }
+        },
+        "collection_aBd3Km": {
+          "type": "collection",
+          "settings": {
+            "collection": "rulleskojter",
+            "thumbnail": "shopify://shop_images/Skates_24445be7-aaf2-46d2-b616-2f8b2cfe01cd.jpg"
+          }
+        },
+        "collection_dRQffL": {
+          "type": "collection",
+          "settings": {
+            "collection": "skateboards",
+            "thumbnail": "shopify://shop_images/Skateboards_ffa53813-b95a-4f57-9562-66f3710ae843.jpg"
+          }
+        },
+        "collection_CxR3RY": {
+          "type": "collection",
+          "settings": {
+            "collection": "beskyttelse",
+            "thumbnail": "shopify://shop_images/Protection_f5d03531-bc9e-4504-a31d-d1b0ecc2fc77.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "collection_hrxWb4",
+        "collection_ib4xyt",
+        "collection_aBd3Km",
+        "collection_dRQffL",
+        "collection_CxR3RY"
+      ],
+      "name": "t:sections.collection-list.name",
+      "settings": {
+        "full_width": true,
+        "carousel": true,
+        "grid_columns": 3,
+        "grid_columns_mobile": "1",
+        "style": "overlay",
+        "title_size": "text-h4/h4",
+        "content_alignment": "content-bottom-center",
+        "image_size": "media--ratio-3-4",
+        "subheading": "",
+        "heading": "Populære kategorier",
+        "content": "",
+        "heading_size": "h2",
+        "text_alignment": "text-center",
+        "background_color": "#e1e1e1",
+        "text_color": "",
+        "heading_color": "",
+        "collection_title_color": "",
+        "overlay": "#000000",
+        "overlay_opacity": 30,
+        "overlay_type": "gradient"
+      }
+    },
+    "featured_collection_FnkVa4": {
+      "type": "featured-collection",
+      "settings": {
+        "full_width": true,
+        "carousel": true,
+        "products_count": 20,
+        "grid_columns": 5,
+        "grid_columns_mobile": "2",
+        "products": [
+          "reversal-beskyttelsessaet-born-3-pak-camoflague",
+          "primus-optime-transport-lobehjul-black-teal",
+          "venor-ignite-led-inliners-ocean",
+          "reversal-lux-justerbar-skaterhjelm-black",
+          "venor-led-inliners-shiny-pink",
+          "reversal-beskyttelsessaet-born-3-pak-blue",
+          "reversal-beskyttelsessaet-born-3-pak-black",
+          "venor-led-inliners-chameleon-rainbow",
+          "ethic-pandemonium-v2-trick-lobehjul-deck-black",
+          "venor-ignite-led-side-by-side-chameleon-rainbow",
+          "venor-ignite-led-side-by-side-black-blue",
+          "reversal-lux-justerbar-skaterhjelm-blue",
+          "reversal-lux-justerbar-skaterhjelm-pink",
+          "reversal-prime-knaebeskyttere-black",
+          "elyts-skoletaske",
+          "reversal-beskyttelsessaet-born-3-pak-colorful"
+        ],
+        "collection": "",
+        "subheading": "",
+        "heading": "De bedste produkter til eventyr på hjul",
+        "heading_size": "h3",
+        "product_card_price_size": "h5",
+        "text_alignment": "text-left",
+        "link_text": "Se alle",
+        "link_url": "shopify://collections/populaert-udstyr",
+        "background_color": "",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "multicolumn_3nxyfx": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_3AGDgw": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1201_jpg.jpg",
+            "heading": "",
+            "heading_size": "h5",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "button"
+          }
+        },
+        "column_JcFCPt": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1329.jpg",
+            "heading": "",
+            "heading_size": "h5",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "button"
+          }
+        },
+        "column_VkaLT6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1651.jpg",
+            "heading": "",
+            "heading_size": "h5",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "button"
+          }
+        },
+        "column_w7pper": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1096_a504f3ce-2be0-4098-9520-5acf1373b16c.jpg",
+            "heading": "",
+            "heading_size": "h5",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "button"
+          }
+        },
+        "column_LbfX9A": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1467_jpg.jpg",
+            "heading": "",
+            "heading_size": "h5",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "link_style": "button"
+          }
+        }
+      },
+      "block_order": [
+        "column_3AGDgw",
+        "column_JcFCPt",
+        "column_VkaLT6",
+        "column_w7pper",
+        "column_LbfX9A"
+      ],
+      "name": "t:sections.multicolumn.presets__0.name",
+      "settings": {
+        "full_width": true,
+        "enable_swipe_on_mobile": true,
+        "number_of_columns_on_desktop": 5,
+        "space_between_columns": 16,
+        "image_width": 100,
+        "image_size": "",
+        "column_text_alignment": "text-center items-center",
+        "column_text_alignment_mobile": "",
+        "subheading": "Bliv en del af ScootWorld-familien",
+        "heading": "",
+        "heading_size": "h4",
+        "content": "",
+        "text_alignment": "text-center",
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "heading_color": ""
+      }
+    },
+    "featured_collection_mKkzFL": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "carousel": true,
+        "products_count": 20,
+        "grid_columns": 5,
+        "grid_columns_mobile": "2",
+        "products": [],
+        "collection": "trick-lobehjul",
+        "subheading": "",
+        "heading": "Trick Løbehjul",
+        "heading_size": "h3",
+        "product_card_price_size": "h5",
+        "text_alignment": "text-left",
+        "link_text": "Udforsk",
+        "link_url": "shopify://collections/trick-lobehjul",
+        "background_color": "",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "video_with_text_overlay_deQEHf": {
       "type": "video-with-text-overlay",
       "blocks": {
-        "931becf3-49d0-4615-8382-643b5f79bd4b": {
+        "heading_p8jd7H": {
           "type": "heading",
           "settings": {
-            "heading": "Talk about your brand",
-            "heading_size": "h1"
+            "heading": "Byg dit eget trick løbehjul",
+            "heading_size": "h3"
           }
         },
-        "c75d64b5-a4e4-4f0c-8cd1-ef3917972694": {
+        "text_mDRGqm": {
           "type": "text",
           "settings": {
-            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>"
+            "text": "<p>Udforsk vores udvalg af dele til professionelle trick løbehjul. Kombinér dine yndlingsfarver og -dele, og byg dit drømmeløbehjul. </p>"
           }
         },
-        "f4402a37-82aa-45f8-bfce-c61f5adf6b46": {
+        "button_xR3nBx": {
           "type": "button",
           "settings": {
-            "button_text": "Button",
+            "button_text": "Udforsk løbehjulsdele",
             "button_link": "",
             "button_style": "",
             "button_size": "text-sm md:text-base",
@@ -314,18 +586,19 @@
         }
       },
       "block_order": [
-        "931becf3-49d0-4615-8382-643b5f79bd4b",
-        "c75d64b5-a4e4-4f0c-8cd1-ef3917972694",
-        "f4402a37-82aa-45f8-bfce-c61f5adf6b46"
+        "heading_p8jd7H",
+        "text_mDRGqm",
+        "button_xR3nBx"
       ],
+      "disabled": true,
       "settings": {
         "full_width": false,
         "enable_transparent_header": false,
         "use_original_media_size": false,
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_url": "https://www.youtube.com/watch?v=GZDHArPVn4s",
         "content_alignment": "md:content-middle-left",
         "content_alignment_mobile": "content-middle-center",
-        "link": "",
+        "link": "shopify://collections/trick-lobehjul-reservedele",
         "min_height": 640,
         "text_color": "#ffffff",
         "overlay_color": "#000000",
@@ -333,243 +606,435 @@
         "overlay_type": "gradient"
       }
     },
-    "32d3f60a-ca68-419c-a05d-8fe4dae8b4fc": {
-      "type": "image-hotspots",
-      "blocks": {
-        "template--19974637125924__32d3f60a-ca68-419c-a05d-8fe4dae8b4fc-hotspot-1": {
-          "type": "hotspot",
-          "settings": {
-            "x": 59,
-            "y": 81,
-            "x_mobile": 59,
-            "y_mobile": 81,
-            "heading": "Product feature",
-            "content": "<p>Describe the product feature in more detail.</p>"
-          }
-        },
-        "3894c2ed-238b-41d8-be4f-865e52ef68f4": {
-          "type": "hotspot",
-          "settings": {
-            "x": 47,
-            "y": 29,
-            "x_mobile": 47,
-            "y_mobile": 29,
-            "heading": "Product feature",
-            "content": "<p>Describe the product feature in more detail.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "template--19974637125924__32d3f60a-ca68-419c-a05d-8fe4dae8b4fc-hotspot-1",
-        "3894c2ed-238b-41d8-be4f-865e52ef68f4"
-      ],
-      "settings": {
-        "full_width": true,
-        "image_max_width": 1920,
-        "subheading": "",
-        "heading": "Image hotspots",
-        "heading_size": "h2",
-        "content": "<p>Add hotspots to highlight and describe the features of your products.</p>",
-        "text_alignment": "text-center",
-        "background_color": "rgba(0,0,0,0)",
-        "text_color": "rgba(0,0,0,0)",
-        "heading_color": "rgba(0,0,0,0)",
-        "dot_background_color": "rgba(0,0,0,0)",
-        "dot_icon_color": "rgba(0,0,0,0)",
-        "popover_background_color": "",
-        "popover_text_color": ""
-      }
-    },
-    "484ecfb7-d05e-4291-a3c5-8d070f95a30d": {
-      "type": "featured-product",
-      "blocks": {
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-vendor-1": {
-          "type": "vendor",
-          "settings": {}
-        },
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-title-1": {
-          "type": "title",
-          "settings": {
-            "heading_size": "h3",
-            "text_color": ""
-          }
-        },
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-rating-1": {
-          "type": "rating",
-          "settings": {
-            "show_empty_rating": false,
-            "star_size": 20
-          }
-        },
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-price-1": {
-          "type": "price",
-          "settings": {
-            "show_taxes_notice": false,
-            "use_bold_font": true
-          }
-        },
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-variant_picker-1": {
-          "type": "variant_picker",
-          "settings": {
-            "hide_sold_out_variants": false,
-            "type": "radio",
-            "color_picker_type": "radio-swatch",
-            "block_style_rounded": false,
-            "block_style": "outlined",
-            "size_chart_page": "",
-            "size_chart_option_name": "Size"
-          }
-        },
-        "28cb4e52-5bf8-4ce8-b48b-84bd7cbb407e": {
-          "type": "inventory",
-          "settings": {
-            "enable_low_stock_message": false,
-            "enable_backorder_message": false,
-            "low_stock_threshold": 5
-          }
-        },
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-quantity_selector-1": {
-          "type": "quantity_selector",
-          "settings": {}
-        },
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-buy_buttons-1": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout_buttons": true,
-            "show_gift_card_recipient": true,
-            "add_to_cart_background_color": "",
-            "add_to_cart_text_color": "",
-            "buy_it_now_background_color": "",
-            "buy_it_now_text_color": ""
-          }
-        }
-      },
-      "block_order": [
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-vendor-1",
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-title-1",
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-rating-1",
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-price-1",
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-variant_picker-1",
-        "28cb4e52-5bf8-4ce8-b48b-84bd7cbb407e",
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-quantity_selector-1",
-        "template--19974637125924__484ecfb7-d05e-4291-a3c5-8d070f95a30d-buy_buttons-1"
-      ],
-      "settings": {
-        "full_width": true,
-        "featured_product": "",
-        "desktop_media_width": 56,
-        "media_size": "",
-        "media_layout_desktop": "carousel_vertical",
-        "media_mobile_indicator": "thumbnails",
-        "media_zoom": "lightbox",
-        "media_enable_video_autoplay": false,
-        "media_enable_video_looping": false,
-        "media_fit_height": true,
-        "background_color": "",
-        "text_color": "",
-        "heading_color": ""
-      }
-    },
-    "c20c5485-f764-45d7-a0cf-3cd2f1106039": {
-      "type": "collapsible-content",
-      "blocks": {
-        "template--20862860689700__c20c5485-f764-45d7-a0cf-3cd2f1106039-block-1": {
-          "type": "block",
-          "settings": {
-            "title": "Collapsible row",
-            "content": "<p>Provide answers to common questions your audience might have. It can help reduce customer support inquiries and improve their overall experience.</p>",
-            "content_from_page": "",
-            "open": false
-          }
-        },
-        "template--20862860689700__c20c5485-f764-45d7-a0cf-3cd2f1106039-block-2": {
-          "type": "block",
-          "settings": {
-            "title": "Collapsible row",
-            "content": "<p>Provide answers to common questions your audience might have. It can help reduce customer support inquiries and improve their overall experience.</p>",
-            "content_from_page": "",
-            "open": false
-          }
-        },
-        "template--20862860689700__c20c5485-f764-45d7-a0cf-3cd2f1106039-block-3": {
-          "type": "block",
-          "settings": {
-            "title": "Collapsible row",
-            "content": "<p>Provide answers to common questions your audience might have. It can help reduce customer support inquiries and improve their overall experience.</p>",
-            "content_from_page": "",
-            "open": false
-          }
-        }
-      },
-      "block_order": [
-        "template--20862860689700__c20c5485-f764-45d7-a0cf-3cd2f1106039-block-1",
-        "template--20862860689700__c20c5485-f764-45d7-a0cf-3cd2f1106039-block-2",
-        "template--20862860689700__c20c5485-f764-45d7-a0cf-3cd2f1106039-block-3"
-      ],
-      "settings": {
-        "full_width": true,
-        "subheading": "",
-        "heading": "Collapsible content",
-        "content": "<p>Provide answers to common questions your audience might have. It can help reduce customer support inquiries and improve their overall experience.</p>",
-        "heading_size": "h2",
-        "text_position": "center",
-        "background_color": "",
-        "text_color": "",
-        "heading_color": "",
-        "accordion_background_color": "rgba(0,0,0,0)",
-        "accordion_title_color": "",
-        "accordion_text_color": ""
-      }
-    },
-    "47953464-d278-497d-be52-ea15912c52d9": {
-      "type": "featured-blog",
+    "featured_collection_niGwgg": {
+      "type": "featured-collection",
       "settings": {
         "full_width": true,
         "carousel": true,
-        "blog": "",
-        "articles_count": 3,
-        "grid_columns": 3,
-        "heading": "Blog posts",
-        "heading_size": "h2",
+        "products_count": 20,
+        "grid_columns": 5,
+        "grid_columns_mobile": "2",
+        "products": [],
+        "collection": "trick-lobehjul-reservedele",
+        "subheading": "",
+        "heading": "Populære løbehjulsdele",
+        "heading_size": "h3",
+        "product_card_price_size": "h5",
         "text_alignment": "text-left",
-        "link_text": "View all",
-        "show_category": true,
+        "link_text": "Udforsk",
+        "link_url": "shopify://collections/trick-lobehjul-reservedele",
         "background_color": "",
         "text_color": "",
         "heading_color": ""
       }
     },
-    "49add28d-42f9-4e1b-8909-b6db0159df40": {
-      "type": "email-signup",
+    "65b45304-dd16-4826-b0dd-35c64d0d3db5": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_C7tPeW": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-reservedele"
+          }
+        },
+        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-0": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-bars"
+          }
+        },
+        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-decks"
+          }
+        },
+        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-2": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-hjul"
+          }
+        },
+        "collection_pVGDWV": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-handtag"
+          }
+        },
+        "collection_tf3dzj": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-griptape"
+          }
+        },
+        "collection_QMaNyw": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-forgafler"
+          }
+        },
+        "collection_7CPPjH": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-clamps"
+          }
+        },
+        "collection_B3b76q": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-headset"
+          }
+        },
+        "collection_QCHLbf": {
+          "type": "collection",
+          "settings": {
+            "collection": "trick-lobehjul-kuglelejer"
+          }
+        }
+      },
+      "block_order": [
+        "collection_C7tPeW",
+        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-0",
+        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-1",
+        "template--16806486474970__65b45304-dd16-4826-b0dd-35c64d0d3db5-16884869046751f2f1-2",
+        "collection_pVGDWV",
+        "collection_tf3dzj",
+        "collection_QMaNyw",
+        "collection_7CPPjH",
+        "collection_B3b76q",
+        "collection_QCHLbf"
+      ],
+      "settings": {
+        "full_width": true,
+        "carousel": true,
+        "grid_columns": 3,
+        "grid_columns_mobile": "2",
+        "style": "overlay",
+        "title_size": "text-h4/h4",
+        "content_alignment": "content-bottom-left",
+        "image_size": "media--ratio-3-4",
+        "subheading": "",
+        "heading": "Køb dele til trick løbehjul",
+        "content": "",
+        "heading_size": "h3",
+        "text_alignment": "text-left",
+        "background_color": "#000000",
+        "text_color": "",
+        "heading_color": "#ffffff",
+        "collection_title_color": "",
+        "overlay": "#000000",
+        "overlay_opacity": 0,
+        "overlay_type": "gradient"
+      }
+    },
+    "image_with_text_Ugfr7Q": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_BPgXXi": {
+          "type": "heading",
+          "settings": {
+            "heading": "Alt til din actionsporthobby",
+            "heading_size": "h3"
+          }
+        },
+        "text_YMPXya": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Gør dig klar til skateparken med helt nyt udstyr. Vi har alt, hvad du skal bruge til din actionsportshobby. </p>"
+          }
+        },
+        "button_Wp9Q8M": {
+          "type": "button",
+          "settings": {
+            "button_text": "Udforsk kategorier",
+            "button_link": "shopify://pages/alle-kategorier",
+            "button_style": "",
+            "button_size": "text-sm md:text-base",
+            "button_background_color": "",
+            "button_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_BPgXXi",
+        "text_YMPXya",
+        "button_Wp9Q8M"
+      ],
+      "disabled": true,
       "settings": {
         "full_width": false,
-        "show_icon": true,
-        "image_natural_size": false,
+        "image": "shopify://shop_images/IMG_9030.jpg",
+        "image_size": "",
+        "image_position": "left",
+        "image_width": 50,
+        "text_alignment": "text-center",
+        "background_color": "#e1e1e1",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "collection_list_xrMPqm": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_aQq8QP": {
+          "type": "collection",
+          "settings": {
+            "collection": "beskyttelse"
+          }
+        },
+        "collection_kjA8jX": {
+          "type": "collection",
+          "settings": {
+            "collection": "skateboards"
+          }
+        },
+        "collection_BGRiHY": {
+          "type": "collection",
+          "settings": {
+            "collection": "rulleskojter"
+          }
+        },
+        "collection_i8YnPx": {
+          "type": "collection",
+          "settings": {
+            "collection": "finger-skateboards"
+          }
+        },
+        "collection_rUmrMf": {
+          "type": "collection",
+          "settings": {
+            "collection": "toj-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "collection_aQq8QP",
+        "collection_kjA8jX",
+        "collection_BGRiHY",
+        "collection_i8YnPx",
+        "collection_rUmrMf"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "carousel": true,
+        "grid_columns": 3,
+        "grid_columns_mobile": "1",
+        "style": "overlay",
+        "title_size": "text-h4/h4",
+        "content_alignment": "content-bottom-left",
+        "image_size": "media--ratio-3-4",
         "subheading": "",
-        "heading": "Subscribe to our newsletter",
-        "content": "<p>Provide additional information about your newsletter and explain the benefits of subscribing to it.</p>",
-        "heading_size": "h2",
-        "button_text": "Subscribe",
-        "button_style": "",
+        "heading": "Udforsk mere udstyr til actionsport",
+        "content": "",
+        "heading_size": "h3",
+        "text_alignment": "text-left",
         "background_color": "",
         "text_color": "",
         "heading_color": "",
-        "button_background_color": "",
-        "button_text_color": ""
+        "collection_title_color": "",
+        "overlay": "#000000",
+        "overlay_opacity": 0,
+        "overlay_type": "gradient"
+      }
+    },
+    "rich_text_bGxb3H": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_tJegeL": {
+          "type": "heading",
+          "settings": {
+            "heading": "Online skateshop med skatebutik i København. Vi har alt til din action sport hobby!",
+            "heading_size": "h3"
+          }
+        },
+        "text_9FyfQN": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Velkommen til ScootWorld - din online skateshop for trick løbehjul, skateboards, rulleskøjter og beskyttelsesudstyr. <br/>🛴 🛹 🛼<br/>Siden vores opstart i marts 2012 har vi sat en ære i at tilbyde dig personlig service og produkter af høj kvalitet. Vores omfattende sortiment omfatter alt, hvad du har brug for til din næste tur. Udforsk de nyeste trends nu, og find det perfekte udstyr til dit skateeventyr hos ScootWorld!</p>"
+          }
+        },
+        "button_J9nzan": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_text": "Køb efter kategori",
+            "button_link": "shopify://pages/alle-kategorier",
+            "button_style": "",
+            "button_size": "text-sm md:text-base",
+            "button_background_color": "",
+            "button_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_tJegeL",
+        "text_9FyfQN",
+        "button_J9nzan"
+      ],
+      "settings": {
+        "full_width": true,
+        "text_alignment": "text-center mx-auto",
+        "content_width": "normal",
+        "background_color": "#ffffff",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "logo_list_RynHJb": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_YB3t3M": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Striker.svg",
+            "link": "",
+            "width": 130
+          }
+        },
+        "logo_DMNPAb": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/2.svg",
+            "link": "",
+            "width": 130
+          }
+        },
+        "logo_EtP8Hx": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/3.svg",
+            "link": "",
+            "width": 130
+          }
+        },
+        "logo_nXf7Yd": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/5.svg",
+            "link": "",
+            "width": 130
+          }
+        },
+        "logo_nhdxNF": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/4.svg",
+            "link": "",
+            "width": 130
+          }
+        },
+        "logo_ePQ9zp": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/6.svg",
+            "link": "",
+            "width": 130
+          }
+        },
+        "logo_Rcj4Wm": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/7.svg",
+            "link": "",
+            "width": 130
+          }
+        }
+      },
+      "block_order": [
+        "logo_YB3t3M",
+        "logo_DMNPAb",
+        "logo_EtP8Hx",
+        "logo_nXf7Yd",
+        "logo_nhdxNF",
+        "logo_ePQ9zp",
+        "logo_Rcj4Wm"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "logo_opacity": 75,
+        "subheading": "Vores egne mærker",
+        "heading": "",
+        "heading_size": "h2",
+        "content": "",
+        "text_alignment": "text-center",
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "heading_color": "#ffffff"
+      }
+    },
+    "text_with_icons_VYmDDW": {
+      "type": "text-with-icons",
+      "blocks": {
+        "column_9LGydV": {
+          "type": "column",
+          "settings": {
+            "icon": "package",
+            "heading": "Gratis fragt over 599kr.",
+            "content": ""
+          }
+        },
+        "column_NVGMat": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "heading": "1-3 hverdages levering*",
+            "content": ""
+          }
+        },
+        "column_e4Qnij": {
+          "type": "column",
+          "settings": {
+            "icon": "return",
+            "heading": "365-dages bytteret",
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_9LGydV",
+        "column_NVGMat",
+        "column_e4Qnij"
+      ],
+      "settings": {
+        "full_width": true,
+        "enable_swipe_on_mobile": true,
+        "columns_mobile": "1",
+        "item_heading_size": "h6",
+        "item_text_alignment": "text-center",
+        "item_text_alignment_mobile": "",
+        "icon_background": "circle",
+        "icon_width": 48,
+        "heading": "",
+        "heading_size": "h2",
+        "text_alignment": "text-center",
+        "background_color": "#e1e1e1",
+        "text_color": "",
+        "heading_color": "",
+        "icon_background_color": "#ffffff",
+        "icon_color": "#16a34a"
       }
     }
   },
   "order": [
-    "slideshow",
+    "slideshow_rAT99t",
+    "video_with_text_overlay_bxYkPa",
+    "ss_circle_menu_9KXPnR",
+    "collection_list_pills_3xUpqU",
+    "featured_collection_L9Y4YK",
+    "featured_collection_MwCAbY",
+    "collection_list_PzqJqD",
+    "featured_collection_FnkVa4",
+    "multicolumn_3nxyfx",
+    "featured_collection_mKkzFL",
+    "video_with_text_overlay_deQEHf",
+    "featured_collection_niGwgg",
     "65b45304-dd16-4826-b0dd-35c64d0d3db5",
-    "4ab9cd36-aab7-44ae-8b22-fbdfb3d5d3a7",
-    "fa63dde0-c7d9-4ac7-9f3d-90ef6a67184f",
-    "9dac8702-8e81-47b8-b00e-cbd05480d0a4",
-    "ed3b7d47-7133-4026-abca-8717a2168cce",
-    "32d3f60a-ca68-419c-a05d-8fe4dae8b4fc",
-    "484ecfb7-d05e-4291-a3c5-8d070f95a30d",
-    "c20c5485-f764-45d7-a0cf-3cd2f1106039",
-    "47953464-d278-497d-be52-ea15912c52d9",
-    "49add28d-42f9-4e1b-8909-b6db0159df40"
+    "image_with_text_Ugfr7Q",
+    "collection_list_xrMPqm",
+    "rich_text_bGxb3H",
+    "logo_list_RynHJb",
+    "text_with_icons_VYmDDW"
   ]
 }
