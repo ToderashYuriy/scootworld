@@ -1,21 +1,18 @@
 {% assign stores = product_variant.store_availabilities | where: 'pick_up_enabled', true %}
 {% assign available_stores = stores | where: 'available', true %}
 
-<pickup-availability
-  class="block max-md:text-sm {{ class }}"
+<div
+  class="pickup-availability block max-md:text-sm empty:hidden {{ class }}"
+  data-variant-info="pickup_availability"
   {{ block.shopify_attributes }}
   {% if available_stores.size == 0 %}
     data-hidden="true"
   {% endif %}
 >
-  <template>
-    <div class="message message-danger text-danger">{{ 'products.pickup_availability.error' | t }}</div>
-  </template>
+  {%- if stores.size > 0 -%}
+    {%- assign closest_availability = stores.first -%}
 
-  {% if stores.size > 0 %}
-    {% assign closest_availability = stores.first %}
-
-    {% if closest_availability.available %}
+    {%- if closest_availability.available -%}
       <div class="message message-success before:text-success">
         <div>
           <div class="font-bold">
@@ -49,14 +46,16 @@
             <div class="flex items-start gap-4 md:gap-6">
               {% assign variant_image = product_variant.image | default: product_variant.product.featured_image %}
               {% if variant_image %}
-                {{
-                  variant_image
-                  | image_url: width: 192
-                  | image_tag:
-                    class: 'w-16 md:w-24 shrink-0 rounded-block-sm',
-                    sizes: '(min-width: 768px) 96px, 64px',
-                    loading: 'lazy'
-                }}
+                <lqip-element class="image-loader">
+                  {{
+                    variant_image
+                    | image_url: width: 192
+                    | image_tag:
+                      class: 'w-16 md:w-24 shrink-0 rounded-block-sm',
+                      sizes: '(min-width: 768px) 96px, 64px',
+                      loading: 'lazy'
+                  }}
+                </lqip-element>
               {% endif %}
 
               <div class="self-center">
@@ -106,6 +105,6 @@
           </ul>
         </div>
       </modal-drawer>
-    {% endif %}
-  {% endif %}
-</pickup-availability>
+    {%- endif -%}
+  {%- endif -%}
+</div>

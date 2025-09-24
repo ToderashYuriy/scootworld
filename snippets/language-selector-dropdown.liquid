@@ -15,7 +15,7 @@
           whitespace-nowrap
         "
       >
-        {{ localization.language.endonym_name }}
+        {{ localization.language.endonym_name | capitalize }}
       </div>
 
       <div class="grow"></div>
@@ -26,7 +26,7 @@
     </summary>
 
     <div class="dropdown-menu py-2 locale-selector-dropdown">
-      <div class="dropdown-list">
+      <div class="dropdown-list dropdown-list--small">
         {% render 'language-selector', label: false %}
       </div>
     </div>

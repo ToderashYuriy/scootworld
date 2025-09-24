@@ -28,7 +28,7 @@
 
           <div class="flex justify-between">
             <div>{{ 'sections.cart.subtotal' | t }}</div>
-            <div>{{ cart.items_subtotal_price | money }}</div>
+            <div class="cart-subtotal">{{ cart.items_subtotal_price | money }}</div>
           </div>
 
           {%- if cart.cart_level_discount_applications.size > 0 -%}
@@ -54,7 +54,7 @@
 
           <div class="flex items-center justify-between heading font-bold text-lg md:text-h5">
             <div>{{ 'sections.cart.total' | t }}</div>
-            <div>{{ cart.total_price | money_with_currency }}</div>
+            <div class="cart-total">{{ cart.total_price | money_with_currency }}</div>
           </div>
 
           {% if block.settings.show_shipping_taxes_message %}
@@ -134,9 +134,9 @@
           </button>
 
           {% comment %} Additional checkout buttons {% endcomment %}
-          {% if additional_checkout_buttons %}
+          {% if additional_checkout_buttons and block.settings.show_dynamic_checkout_buttons %}
             <div
-              class="additional-checkout-buttons additional-checkout-buttons--vertical mt-2"
+              class="additional-checkout-buttons additional-checkout-buttons--vertical"
               id="additional-checkout-buttons"
             >
               {{ content_for_additional_checkout_buttons }}

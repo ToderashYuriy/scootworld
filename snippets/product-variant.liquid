@@ -7,15 +7,17 @@
     <div class="flex items-start gap-4 md:gap-6 max-md:text-sm" data-cart-key="{{ item.key }}">
       <div class="w-16 md:w-24 shrink-0">
         {% if item.image %}
-          {{
-            item.image
-            | image_url: width: 192
-            | image_tag:
-              widths: '96, 128, 192',
-              class: 'product-thumbnail-shade rounded-block-xs w-full',
-              sizes: '(min-width: 768px) 96px, 64px',
-              loading: 'lazy'
-          }}
+          <lqip-element class="image-loader">
+            {{
+              item.image
+              | image_url: width: 192
+              | image_tag:
+                widths: '96, 128, 192',
+                class: 'product-thumbnail-shade rounded-block-xs w-full',
+                sizes: '(min-width: 768px) 96px, 64px',
+                loading: 'lazy'
+            }}
+          </lqip-element>
         {% else %}
           {% render 'placeholder', type: 'image', class: 'w-full placeholder rounded-block-sm' %}
         {% endif %}
@@ -37,7 +39,7 @@
         <div class="mt-4">
           {% render 'line-item-price', item: item %}
         </div>
-         
+
         {% if item.line_level_discount_allocations.size > 0 %}
           <div class="mt-4">
             {% render 'line-level-discount-allocations', item: item %}

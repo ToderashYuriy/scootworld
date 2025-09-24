@@ -62,9 +62,20 @@
         enable-transparent-header
       {% endif %}
     >
-      <div class="content-over-media__media media media--overlay {{ media_class }}">
+      <lqip-element
+        class="
+          image-loader content-over-media__media media media--overlay {{ media_class }}
+          {% if media_mobile %} max-md:hidden {% endif %}
+        "
+      >
         {{ media }}
-      </div>
+      </lqip-element>
+
+      {% if media_mobile %}
+        <lqip-element class="image-loader content-over-media__media media media--overlay {{ media_class }} md:hidden">
+          {{ media_mobile }}
+        </lqip-element>
+      {% endif %}
 
       <div
         class="

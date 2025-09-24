@@ -14,30 +14,27 @@
     "cart-modal": {
       "type": "cart-modal",
       "settings": {
-        "show_tax_and_shipping_message": false,
+        "show_tax_and_shipping_message": true,
         "show_cart_note": true,
         "show_shipping_estimator": true,
         "show_view_cart_button": true,
         "show_checkout_button": true,
-        "product_recommendations_heading": "Du vil måske også kunne lide",
-        "product_recommendations": [],
-        "view_cart_background_color": "",
-        "view_cart_text_color": "",
-        "checkout_background_color": "",
-        "checkout_text_color": ""
+        "product_recommendations_heading": "You may also like",
+        "product_recommendations": [
+
+        ]
       }
     },
     "search-modal": {
       "type": "search-modal",
       "settings": {
-        "heading": "Søg i vores skateshop",
-        "popular_searches_heading": "Populære søgninger",
-        "popular_searches": "ScootWorld Bars"
+        "heading": "",
+        "popular_searches_heading": "Popular searches",
+        "popular_searches": ""
       }
     },
     "privacy-banner": {
       "type": "privacy-banner",
-      "disabled": true,
       "settings": {
         "banner_position": "bottom_center",
         "content": "<p>We use cookies and similar technologies to provide the best online shopping experience. <a href=\"/policies/privacy-policy\" title=\"Privacy Policy\">Privacy Policy</a></p>"
@@ -49,14 +46,14 @@
         "1b4d46d9-2f37-4ac0-9be7-29d338a58486": {
           "type": "heading",
           "settings": {
-            "heading": "Skriv dig op til vores nyhedsbrev",
+            "heading": "Subscribe to our newsletter",
             "heading_size": "h4"
           }
         },
         "84e6d811-dc50-4fe7-93f7-2081d916ce31": {
           "type": "signup_form",
           "settings": {
-            "button_text": "Tilmeld",
+            "button_text": "Subscribe",
             "button_style": "",
             "button_background_color": "rgba(0,0,0,0)",
             "button_text_color": ""
@@ -65,7 +62,7 @@
         "66d9d86c-df31-42c4-a6bc-68fa85bf71a9": {
           "type": "text",
           "settings": {
-            "text": "<p>Tilmeld dig vores nyhedsbrev, og vær den første til at få besked om nye produkter, gode tilbud og meget mere.</p>"
+            "text": "<p>Provide additional information about your newsletter and explain the benefits of subscribing to it.</p>"
           }
         }
       },
@@ -80,14 +77,13 @@
         "homepage_only": false,
         "delay": 5,
         "frequency": 30,
-        "image": "shopify://shop_images/Email_popup.jpg",
-        "image_size": 180,
+        "image_size": 240,
         "image_position": "left",
         "text_alignment": "text-left",
-        "popup_position": "newsletter-modal--bottom-left",
-        "background_color": "#000000",
-        "text_color": "#ffffff",
-        "heading_color": "#ffffff"
+        "popup_position": "newsletter-modal--bottom-right",
+        "background_color": "",
+        "text_color": "",
+        "heading_color": ""
       }
     }
   },

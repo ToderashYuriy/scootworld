@@ -11,13 +11,13 @@
     when 'left'
       assign media_class = 'w-[--image-size]'
     when 'top'
-      assign media_class = 'h-[--image-size] w-[36rem] max-w-full'
+      assign media_class = 'h-[--image-size] w-[38rem] max-w-full'
       assign content_class = 'flex-col'
     when 'right'
       assign media_class = 'w-[--image-size]'
       assign content_class = 'flex-row-reverse'
     when 'bottom'
-      assign media_class = 'h-[--image-size] w-[36rem] max-w-full'
+      assign media_class = 'h-[--image-size] w-[38rem] max-w-full'
       assign content_class = 'flex-col-reverse'
   endcase
 
@@ -71,14 +71,14 @@
                 {{ block.settings.text }}
               </div>
             {% when 'heading' %}
-              <div
+              <p
                 class="{{ block.settings.heading_size }} my-4 outline-0 pr-3"
                 tabindex="-1"
                 data-modal-title
                 {{ block.shopify_attributes }}
               >
                 {{ block.settings.heading }}
-              </div>
+              </p>
             {% when 'text' %}
               <div class="text-foreground/75 my-4 md:my-6 max-md:text-sm" {{ block.shopify_attributes }}>
                 {{ block.settings.text }}
@@ -96,7 +96,11 @@
         {% endfor %}
       </div>
 
-      <button class="modal-close absolute top-2 right-2 md:top-4 md:right-4" data-button-close aria-label="{{ 'accessibility.close_modal' | t }}">
+      <button
+        class="modal-close absolute top-2 right-2 md:top-4 md:right-4"
+        data-button-close
+        aria-label="{{ 'accessibility.close_modal' | t }}"
+      >
         {% render 'icon-times' %}
       </button>
     </div>

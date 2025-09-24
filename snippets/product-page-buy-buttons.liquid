@@ -11,7 +11,7 @@
 %}
 
 <style>
-  #shopify-section-{{ section.id }} .button-add-to-cart {
+  #shopify-section-{{ section.id }} :where(.button-add-to-cart, sticky-add-to-cart .button) {
     {% render 'button-vars',
       background: block.settings.add_to_cart_background_color,
       text: block.settings.add_to_cart_text_color
@@ -30,7 +30,7 @@
   <div class="buy-buttons">
     <button
       type="button"
-      class="button button-add-to-cart w-full button primary whitespace-nowrap"
+      class="button button-add-to-cart w-full button primary min-w-fit"
     >
       {{ 'products.product.add_to_cart' | t }}
     </button>
@@ -48,6 +48,7 @@
     data-type: 'add-to-cart-form'
   %}
     <input
+      data-variant-info="variant_id"
       type="hidden"
       name="id"
       value="{{ product.selected_or_first_available_variant.id }}"
@@ -62,22 +63,27 @@
 
     <div class="trim-margins buy-buttons">
       <button
+        data-variant-info="add_to_cart"
         type="submit"
         name="add"
         class="
-          button button-add-to-cart w-full whitespace-nowrap
+          button button-add-to-cart w-full min-w-fit
           {%- if show_dynamic_checkout %}
             button-secondary
           {% else %}
             button-primary
           {% endif -%}
         "
-        {% if product.selected_or_first_available_variant.available == false %}
+        {% if product.selected_or_first_available_variant == null
+          or product.selected_or_first_available_variant.available == false
+        %}
           disabled
         {% endif %}
       >
         <span>
-          {%- if product.selected_or_first_available_variant.available -%}
+          {%- if product.selected_or_first_available_variant == null -%}
+            {{ 'products.product.unavailable' | t }}
+          {%- elsif product.selected_or_first_available_variant.available -%}
             {{ 'products.product.add_to_cart' | t }}
           {%- else -%}
             {{ 'products.product.sold_out' | t }}

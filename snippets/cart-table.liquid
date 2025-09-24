@@ -28,15 +28,17 @@
             >
               <div class="media rounded-block-xs">
                 {% if item.image %}
-                  {{
-                    item.image
-                    | image_url: width: 192
-                    | image_tag:
-                      widths: '96, 128, 160, 192',
-                      sizes: '(min-width: 768px) 96px, (min-width: 576px) 80px, 64px',
-                      class: 'product-thumbnail-shade rounded-block-xs',
-                      loading: 'lazy'
-                  }}
+                  <lqip-element class="image-loader">
+                    {{
+                      item.image
+                      | image_url: width: 192
+                      | image_tag:
+                        widths: '96, 128, 160, 192',
+                        sizes: '(min-width: 768px) 96px, (min-width: 576px) 80px, 64px',
+                        class: 'product-thumbnail-shade rounded-block-xs',
+                        loading: 'lazy'
+                    }}
+                  </lqip-element>
                 {% else %}
                   {% render 'placeholder', type: 'image', class: 'placeholder rounded-block-xs' %}
                 {% endif %}

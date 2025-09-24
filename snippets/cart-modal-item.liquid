@@ -1,23 +1,21 @@
-
-
-
 <div
   class="cart-modal-item grid grid-cols-[4rem_auto] sm:grid-cols-[5rem_auto] gap-4 sm:gap-6 {{ class }}"
   data-cart-item-index="{{ index }}"
 >
-
   <div class="row-span-2">
     <a data-instant href="{{ item.url }}" tabindex="-1">
       {% if item.image %}
-        {{
-          item.image
-          | image_url: width: 192
-          | image_tag:
-            widths: '96, 128, 192',
-            class: 'rounded-block-xs product-thumbnail-shade',
-            sizes: '(min-width: 576px) 96px, 64px',
-            loading: 'lazy'
-        }}
+        <lqip-element class="image-loader">
+          {{
+            item.image
+            | image_url: width: 192
+            | image_tag:
+              widths: '96, 128, 192',
+              class: 'rounded-block-xs product-thumbnail-shade',
+              sizes: '(min-width: 576px) 96px, 64px',
+              loading: 'lazy'
+          }}
+        </lqip-element>
       {% else %}
         {% render 'placeholder', type: 'image', class: 'placeholder rounded-block-xs' %}
       {% endif %}

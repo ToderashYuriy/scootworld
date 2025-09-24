@@ -76,7 +76,7 @@
         height="60"
         alt="{{ 'gift_cards.issued.add_to_apple_wallet' | t }}"
         loading="lazy"
-      > 
+      >
     </a>
   {% endif %}
 
@@ -85,7 +85,7 @@
       {{ 'gift_cards.issued.shop_link' | t }}
     </a>
 
-    <button class="button button-light dgfgsgd" onclick="window.print()">{{ 'gift_cards.issued.print' | t }}</button>
+    <button class="button button-light" onclick="window.print()">{{ 'gift_cards.issued.print' | t }}</button>
   </div>
 
   <template>
@@ -96,21 +96,11 @@
 </div>
 
 <style>
- /* @media print {
-    body > :not(main),
-    main > :not(.section-main-gift-card) {
+  @media print {
+    .shopify-section:not(.section-main-gift-card) {
       display: none !important;
     }
-  }*/
-
-   @media print {
-  footer {
-    display: none !important;
   }
-     header {
-    display: none !important;
-  }
-}
 </style>
 
 {% if section.settings.show_qr_code or request.design_mode %}

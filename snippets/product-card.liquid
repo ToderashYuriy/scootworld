@@ -13,7 +13,7 @@
     assign percent_discount = discount_amount | times: 100 | divided_by: card_product.compare_at_price
 
     if settings.product_card_show_discount_as == 'saving'
-      assign discount_badge_value = discount_amount | money
+      assign discount_badge_value = discount_amount | money | strip_html
     else
       assign discount_badge_value = percent_discount | append: '%'
     endif
@@ -24,24 +24,19 @@
   if section.settings.include_collection_url and collection
     assign url = url | within: collection
   endif
-  
-  if collection and collection.handle
-    if url contains '?'
-      assign url = url | append: '&from_collection=' | append: collection.handle
-    else
-      assign url = url | append: '?from_collection=' | append: collection.handle
-    endif
-  endif
+
+  assign size_option = card_product.options_by_name[settings.product_card_size_option_name]
 %}
+
 <div class="product-card group color rounded-block {{ class }}" {{ attrs }}>
   <div class="relative overflow-hidden group/media">
-    <a href="{{ url }}" tabindex="-1" data-instant aria-label="{{ card_product.title | default: 'Product' }}" data-collection-handle="{{ collection.handle }}" data-collection-title="{{ collection.title }}">
+    <a href="{{ url }}" tabindex="-1" data-instant aria-label="{{ card_product.title | default: 'Product' }}">
       <div
         class="media rounded-block [--aspect-ratio:--product-card-image-aspect]"
       >
         {% if card_product %}
           {% if card_product.featured_media %}
-            <lqip-element>
+            <lqip-element class="image-loader h-full">
               {{
                 card_product.featured_media
                 | image_url: width: 1440
@@ -64,7 +59,7 @@
               <div
                 class="
                   product-card__second-image bg-background absolute inset-0 touch:hidden
-                  transition-opacity duration-200 opacity-0 group-hover/media:opacity-100
+                  transition-opacity duration-200 opacity-0 group-hover/media:opacity-100 z-10
                 "
               >
                 {{
@@ -96,7 +91,7 @@
     {% if badges != false %}
       <div
         class="
-          product-badges-container flex flex-col gap-2 items-end absolute
+          product-badges-container flex flex-col gap-1 md:gap-2 items-end absolute
           top-[--media-badge-offset] right-[--media-badge-offset] pointer-events-none z-10
         "
       >
@@ -114,15 +109,19 @@
             {{ 'products.save_badge' | t: value: discount_badge_value }}
           </div>
         {% endif %}
+
+        {% if settings.product_card_custom_badges %}
+          {% render 'product-custom-badges', product: card_product %}
+        {% endif %}
       </div>
     {% endif %}
 
     {% if settings.product_card_quick_add_to_cart and card_product.available and quick_add != false %}
       <quick-add-button
         class="no-js-hidden"
-       {% comment %} {% if card_product.has_only_default_variant or card_product.variants.size == 1 %}
+        {% if card_product.has_only_default_variant or card_product.variants.size == 1 %}
           variant-id="{{ card_product.first_available_variant.id }}"
-        {% endif %}{% endcomment %}
+        {% endif %}
         handle="{{ card_product.handle }}"
       >
         <button
@@ -141,14 +140,7 @@
     {% endif %}
   </div>
 
-  <div class="product-card__info pt-5 md:pt-6 flex flex-col grow max-md:text-sm {{ product_card_info_class }} 
-    {% if section.settings.product_card_text_alignment == "text-right" %} 
-      text-right   
-      {% elsif section.settings.product_card_text_alignment == "text-center" %}
-      text-center
-      {% elsif section.settings.product_card_text_alignment == "text-left" %}
-      text-left
-      {% endif %}">
+  <div class="product-card__info pt-5 md:pt-6 flex flex-col grow max-md:text-sm {{ product_card_info_class }}">
     {% if settings.product_card_product_rating and rating != false %}
       {% if settings.product_card_show_empty_rating or card_product.metafields.reviews.rating.value != blank %}
         <div class="product-rating mb-2">
@@ -167,80 +159,8 @@
     <h2 class="product-name">
       <a data-instant href="{{ url }}">{{ card_product.title | default: 'Product' }}</a>
     </h2>
-    
-   {%- render 'delivery_custom', product: card_product, current_variant: card_product.selected_or_first_available_variant, , is_cart: false -%}
-   {% assign inventory_data = card_product.selected_or_first_available_variant.metafields.custom.location_quantities.value | parse_json %}
 
-      {% assign Gavekort = false %}
-           {% for collection in card_product.collections %}
-            {% if collection.title == "Gavekort" %}
-              {% assign Gavekort = true %}
-            {% endif %}
-          {% endfor %}
-
-{% assign message = '' %}
-{% assign color = '' %}
-{% assign classname = '' %}
-
-{% if inventory_data.size > 0 %}
-  {% assign scootworld_quantity = 0 %}
-  {% assign fjernlager_quantity = 0 %}
-  {% assign eksternlager_quantity = 0 %}
-
-  <!-- Assign quantities for each location -->
-  {% for item in inventory_data %}
-    {% if item.location == "ScootWorld" %}
-      {% assign scootworld_quantity = item.quantity %}
-    {% elsif item.location == "SW Eksternlager BWS" %}
-      {% assign eksternlager_quantity = item.quantity %}
-    {% elsif item.location == "SW Fjernlager" %}
-       {% assign fjernlager_quantity = item.quantity %}
-    {% endif %}
-  {% endfor %}
-
-  <!-- Determine message based on quantities -->
-  {% if scootworld_quantity > 0 %}
-    <!-- ScootWorld has stock -->
-    {% assign message = 'shipping_notification.on_stock' | t %}
-    {% assign color = "#64cd82" %}  <!-- Green color -->
-    {% assign classname = "icon-L1-1" %}
-
-  {% elsif eksternlager_quantity > 0 %}
-    <!-- ScootWorld is out of stock, SW Fjernlager has stock -->
-    {% assign message = 'shipping_notification.low_stock' | t %}
-    {% assign color = "#64cd82" %}  <!-- Yellow color -->
-    {% assign classname = "icon-L2-2" %}
-
-  {% elsif fjernlager_quantity > 0 %}
-    <!-- ScootWorld and SW Fjernlager are out of stock, SW Eksternlager BWS has stock -->
-    {% assign message = 'shipping_notification.low_stock2' | t %}
-    {% assign color = "#f5cd0c" %}  <!-- Yellow color -->
-    {% assign classname = "icon-L3-3" %}
-
-  {% else %}
-    <!-- All locations are out of stock -->
-    {% assign message = 'shipping_notification.out_of_stock' | t %}
-    {% assign color = "red" %}
-    {% assign classname = "icon-ofd-3" %}
-  {% endif %}
-{% else %}
-  {% assign message = 'shipping_notification.out_of_stock' | t %}
-  {% assign color = "red" %}
-  {% assign classname = "icon-ofd-3" %}
-{% endif %}
-
-   
-<!-- Output the message -->
-    {% if Gavekort == true  %} 
-    <div style="color: #64cd82;" class="delivery_status_card icon-L1-1">
-      <p> {{ 'shipping_notification.gift_card_message' | t }} </p>
-    </div>
-      {% else %}
-    <div style="color: {{ color }};" class="delivery_status_card {{ classname }}">
-    <p>{{ message }}</p>
-    </div>
- {% endif %}
-    <div class="mt-2 md:mt-3">
+    <div class="mt-2">
       {% if card_product %}
         {% render 'price', product: card_product %}
       {% else %}
@@ -251,6 +171,23 @@
     {% if settings.product_card_color_display != 'disabled' and swatches != false %}
       <div class="mt-4 empty:hidden">
         {%- render 'product-card-swatches', product: card_product, sizes: sizes -%}
+      </div>
+    {% endif %}
+
+    {% if settings.product_card_size_preview and size_option %}
+      <div class="product-card-sizes {% if settings.product_card_text_alignment == 'center' %} justify-center {% endif %}">
+        {%- for option_value in size_option.values -%}
+          <a
+            data-size-link
+            href="{{ url }}?variant={{ option_value.variant.id }}"
+            class="
+              product-card-size-option
+              {% if option_value.available == false %} unavailable  {% endif %}
+            "
+          >
+            {{ option_value }}
+          </a>
+        {%- endfor -%}
       </div>
     {% endif %}
   </div>

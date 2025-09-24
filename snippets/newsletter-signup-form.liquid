@@ -1,63 +1,33 @@
 {% assign form_id = 'NewsletterForm--' | append: section.id %}
- 
+
 {% form 'customer', id: form_id, class: 'w-full max-w-xl', data-form-button-loading: true %}
-  {% if form.errors %} 
-    {% assign add_class= 'expanded'  %}
-    {% elsif form.posted_successfully? %}
-    {% assign add_class= 'expanded'  %}
-    {% endif %}
-  <div id="contentDiv" class="collapsed {{ add_class }}">
   {% unless form.posted_successfully? %}
-    <div class="flex flex-wrap gap-y-4 gap-x-3 flex-col nesletter-custom">
-      <div class="form-group">
-        <input
-          id="NewsletterEmail--{{ section.id }}"
-          type="email"
-          name="contact[email]"
-          value="{{ form.email }}"
-          class="input grow basis-64"
-          aria-required="true"
-          autocorrect="off"
-          autocapitalize="off"
-          autocomplete="email"
-          aria-label="{{ 'newsletter.email' | t }}"
-          placeholder="{{ 'newsletter.email' | t }}"
-          required
-          {% if form.errors %}
-            autofocus
-            aria-invalid="true"
-            aria-describedby="NewsletterError--{{ section.id }}"
-          {% elsif form.posted_successfully? %}
-            aria-describedby="NewsletterSuccess--{{ section.id }}"
-          {% endif %}
-        >
-      </div>
-      <div class="form-group">
-        <input
-          class="input grow basis-64"
-          autocomplete="name"
-          type="text"
-          id="NewsletterEmail--template--23506493178183__main"
-          name="contact[{{ 'customer.register.first_name' | t }}]"
-          value="{% if form.first_name %}{{ form.first_name }}{% elsif customer %}{{ customer.first_name }}{% endif %}"
-          placeholder="{{ 'customer.register.first_name' | t }}"
-        >
-      </div>
-      <div class="form-group">
-        <input
-          class="input grow basis-64"
-          autocomplete="name"
-          type="text"
-          id="NewsletterEmail--template--23506493178183__main"
-          name="contact[{{ 'customer.register.last_name' | t }}]"
-          value="{% if form.first_name %}{{ form.last_name }}{% elsif customer %}{{ customer.last_name }}{% endif %}"
-          placeholder="{{ 'customer.register.last_name' | t }}"
-        >
-      </div>
+    <div class="flex flex-wrap gap-y-4 gap-x-3">
+      <input
+        id="NewsletterEmail--{{ section.id }}"
+        type="email"
+        name="contact[email]"
+        value="{{ form.email }}"
+        class="input grow basis-64"
+        aria-required="true"
+        autocorrect="off"
+        autocapitalize="off"
+        autocomplete="email"
+        aria-label="{{ 'newsletter.email' | t }}"
+        placeholder="{{ 'newsletter.email' | t }}"
+        required
+        {% if form.errors %}
+          autofocus
+          aria-invalid="true"
+          aria-describedby="NewsletterError--{{ section.id }}"
+        {% elsif form.posted_successfully? %}
+          aria-describedby="NewsletterSuccess--{{ section.id }}"
+        {% endif %}
+      >
 
       <button
         type="submit"
-        class="button newsbutton {{ button_style }} {{ button_class }} whitespace-nowrap grow"
+        class="button {{ button_style }} {{ button_class }} min-w-fit grow basis-20"
         style="{% render 'button-vars', background: button_background_color, text: button_text_color %}"
       >
         {% if button_text %}
@@ -91,5 +61,4 @@
     </script>
   {% endif %}
   <input type="hidden" name="contact[tags]" value="newsletter">
-  </div>
 {% endform %}

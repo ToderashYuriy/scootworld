@@ -28,22 +28,20 @@
   style="--image-with-text-width: {{ image_width }}%;"
 >
   {% unless featured_article and featured_article.image == null %}
-    <div
-      class="media media--ratio-16-9 w-full h-full"
+    <lqip-element
+      class="image-loader media media--ratio-16-9 w-full h-full"
     >
       {% if featured_article == blank %}
         {% render 'placeholder', type: 'image' %}
       {% else %}
-        <lqip-element>
-          {{
-            featured_article
-            | image_url: width: 1920
-            | image_tag: sizes: image_sizes, class: 'image-hover-zoom', loading: 'lazy'
-          }}
-          {{ featured_article | image_url: width: 20 | image_tag: class: 'media-lq-placeholder', fetchpriority: 'low' }}
-        </lqip-element>
+        {{
+          featured_article
+          | image_url: width: 1920
+          | image_tag: sizes: image_sizes, class: 'image-hover-zoom', loading: 'lazy'
+        }}
+        {{ featured_article | image_url: width: 20 | image_tag: class: 'media-lq-placeholder', fetchpriority: 'low' }}
       {% endif %}
-    </div>
+    </lqip-element>
   {% endunless %}
 
   <div

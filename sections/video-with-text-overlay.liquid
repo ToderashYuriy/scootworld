@@ -1,6 +1,6 @@
 {% liquid
   if section.settings.video == blank and section.settings.video_url != blank and section.settings.use_original_media_size
-    assign media_class = 'media--ratio-16-9'
+    assign media_class = 'media--ratio-16-9 w-full h-full'
   endif
 %}
 
@@ -8,7 +8,8 @@
   {% render 'video-player',
     video: section.settings.video,
     video_url: section.settings.video_url,
-    background: true
+    background: true,
+    natural_size: section.settings.use_original_media_size
   %}
 {% endcapture %}
 
@@ -260,6 +261,55 @@
             }
           ],
           "default": "h1"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.all.headers.seo"
+        },
+        {
+          "type": "select",
+          "id": "heading_html_tag",
+          "label": "t:sections.all.heading_html_tag.label",
+          "options": [
+            {
+              "value": "h1",
+              "label": "h1"
+            },
+            {
+              "value": "h2",
+              "label": "h2"
+            },
+            {
+              "value": "h3",
+              "label": "h3"
+            },
+            {
+              "value": "h4",
+              "label": "h4"
+            },
+            {
+              "value": "h5",
+              "label": "h5"
+            },
+            {
+              "value": "h6",
+              "label": "h6"
+            },
+            {
+              "value": "p",
+              "label": "p"
+            },
+            {
+              "value": "span",
+              "label": "span"
+            },
+            {
+              "value": "div",
+              "label": "div"
+            }
+          ],
+          "default": "p",
+          "info": "t:sections.all.heading_html_tag.info"
         }
       ]
     },

@@ -1,14 +1,18 @@
 {% liquid
-  assign link = link | default: section.settings.button_link
-  assign style = style | default: section.settings.button_style
-  assign size = size | default: section.settings.button_size
-  assign text = text | default: section.settings.button_text
-  assign background_color = background_color | default: section.settings.button_background_color
-  assign text_color = text_color | default: section.settings.button_text_color
+  assign target = target | default: section
+
+  unless defaults == false
+    assign link = link | default: target.settings.button_link
+    assign style = style | default: target.settings.button_style
+    assign size = size | default: target.settings.button_size
+    assign text = text | default: target.settings.button_text
+    assign background_color = background_color | default: target.settings.button_background_color
+    assign text_color = text_color | default: target.settings.button_text_color
+  endunless
 
   assign tag = 'button'
 
-  if link != blank
+  if link != blank and section.settings.link == blank
     assign tag = 'a'
   endif
 %}

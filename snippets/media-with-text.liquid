@@ -5,6 +5,10 @@
     assign section_type = 'section--space-after section--block section--no-padding'
   endif
 
+  if section.settings.remove_bottom_spacing
+    assign section_type = section_type | append: ' pb-0 mb-0'
+  endif
+
   assign has_diff_bg = false
 
   if section.settings.background_color != blank and section.settings.background_color.rgba != '0 0 0 / 0.0'
@@ -47,7 +51,7 @@
       <div
         class="
           w-full trim-margins {{ section.settings.text_alignment }}
-          {% if has_diff_bg %} rfs:pb-20 {% endif %}
+          {% if has_diff_bg or section.settings.remove_bottom_spacing %} rfs:pb-20 {% endif %}
           rfs:pt-20 lg:rfs:pb-20
 
           {% if section.settings.image_position == 'right' and section.settings.full_width %}
@@ -88,9 +92,9 @@
       </div>
     </div>
 
-    <div
+    <lqip-element
       class="
-        media col-span-1 order-1 self-center w-full h-full
+        image-loader media col-span-1 order-1 self-center w-full h-full
 
         {{ section.settings.image_size }}{{ media_class }}
 
@@ -131,6 +135,6 @@
       {% endif %}
     >
       {{ media }}
-    </div>
+    </lqip-element>
   </div>
 </div>

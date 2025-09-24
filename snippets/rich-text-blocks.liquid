@@ -1,4 +1,18 @@
+{% assign button_group_start = '
+  <div class="button-group">
+    <div class="button-group-inner">
+' %}
+
+{% assign button_group_end = '
+    </div>
+  </div>
+' %}
+
 {% for block in section.blocks %}
+  {% if last_type == 'button' and block.type != 'button' %}
+    {{ button_group_end }}
+  {% endif %}
+
   {% case block.type %}
     {% when 'subheading' %}
       <div
@@ -10,29 +24,15 @@
         {{ block.settings.text }}
       </div>
     {% when 'heading' %}
-
-    {% assign heading_size = block.settings.heading_size %}
-
-      {% if heading_size == 'h1' %}
-        <h1 
-          data-animation="heading"
-          data-animation-group="{{ section.id }}"
-          class="{{ heading_size }} my-2"
-          {{ block.shopify_attributes }}
-        >
-          {{ block.settings.heading | escape }}
-        </h1>
-      {% else %}
-        <div 
-          data-animation="heading"
-          data-animation-group="{{ section.id }}"
-          class="{{ heading_size }} my-2"
-          {{ block.shopify_attributes }}
-        >
-          {{ block.settings.heading | escape }}
-        </div>
-      {% endif %}
-
+      {% capture heading_tag %}{% render 'get-heading-tag', target: block %}{% endcapture %}
+      <{{ heading_tag }}
+        data-animation="heading"
+        data-animation-group="{{ section.id }}"
+        class="{{ block.settings.heading_size }} my-2"
+        {{ block.shopify_attributes }}
+      >
+        {{ block.settings.heading | escape }}
+      </{{ heading_tag }}>
     {% when 'text' %}
       <div
         data-animation="paragraph"
@@ -43,15 +43,21 @@
         {{ block.settings.text }}
       </div>
     {% when 'button' %}
-      <div class="my-8">
-        {% capture attrs %}
+      {% if last_type != 'button' %}
+        {{ button_group_start }}
+      {% endif %}
+
+      {% capture attrs %}
           data-animation="button"
           data-animation-group="{{ section.id }}"
           {{ block.shopify_attributes }}
         {% endcapture %}
 
-        {% render 'button', section: block, attrs: attrs %}
-      </div>
+      {% render 'button', target: block, attrs: attrs %}
+
+      {% if forloop.last %}
+        {{ button_group_end }}
+      {% endif %}
     {% when 'custom_liquid' %}
       {{ block.settings.custom_liquid }}
     {% when 'icon' %}
@@ -73,4 +79,5 @@
         %}
       </div>
   {% endcase %}
+  {% assign last_type = block.type %}
 {% endfor %}

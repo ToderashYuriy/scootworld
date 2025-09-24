@@ -11,11 +11,13 @@
       <div
         class="media"
       >
-        {{
-          media
-          | image_url: width: 160
-          | image_tag: widths: '80, 160', sizes: image_sizes, class: 'product-thumbnail-shade', loading: 'eager'
-        }}
+        <lqip-element class="image-loader">
+          {{
+            media
+            | image_url: width: 160
+            | image_tag: widths: '80, 160', sizes: image_sizes, class: 'product-thumbnail-shade', loading: 'eager'
+          }}
+        </lqip-element>
       </div>
     {% when 'external_video' %}
       <div

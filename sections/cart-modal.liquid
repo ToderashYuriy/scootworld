@@ -24,7 +24,6 @@
             id="CartModal-ScrollBody"
             data-preserve-scroll
           >
-
             <div class="modal-header px-[--cart-modal-px]">
               <div class="flex items-center">
                 <h2 class="h4">
@@ -40,9 +39,9 @@
                 </button>
               </div>
 
-              {% render 'free-shipping-indicator', class: 'mt-4', total_price: cart.items_subtotal_price %}
-
+              {% render 'free-shipping-indicator', class: 'mt-4' %}
             </div>
+
             <div class="">
               {% for item in cart.items %}
                 {% assign index = item.index | plus: 1 %}
@@ -63,7 +62,7 @@
                 {{ 'sections.cart.total' | t }}
               </div>
 
-              <div>{{ cart.total_price | money_with_currency }}</div>
+              <div class="cart-total">{{ cart.total_price | money_with_currency }}</div>
             </div>
 
             {% if section.settings.show_tax_and_shipping_message %}
@@ -109,7 +108,7 @@
                 <a
                   data-instant
                   href="{{ routes.cart_url }}"
-                  class="button button-secondary button-view-cart whitespace-nowrap max-sm:text-xs flex-1"
+                  class="button button-secondary button-view-cart min-w-fit max-sm:text-xs flex-1"
                 >
                   {{ 'sections.cart.view_cart' | t }}
                 </a>
@@ -120,7 +119,7 @@
                   <button
                     type="submit"
                     name="checkout"
-                    class="button button-primary button-checkout whitespace-nowrap max-sm:text-xs flex-1"
+                    class="button button-primary button-checkout min-w-fit max-sm:text-xs flex-1"
                   >
                     {{ 'sections.cart.checkout' | t }}
                   </button>

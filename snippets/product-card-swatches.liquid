@@ -21,50 +21,43 @@
       {{ 'products.product.colors_count_text' | t: count: color_count }}
     </div>
   {% when 'swatch' %}
-    <product-card-swatches class="flex flex-wrap items-center gap-4">
+    <product-card-swatches class="flex flex-wrap items-center gap-3 sm:gap-4">
       {% assign swatches_shown = 0 %}
-      {% for color_value in color_option.values %}
+      {% for option_value in color_option.values %}
         {% if swatches_shown < 4 %}
           {% liquid
-            capture swatch_color
-              render 'get-color-from-name', name: color_value
-            endcapture
-
-            assign matching_variant = null
-            assign backup_variant = null
-
-            for variant in product.variants
-              assign adjusted_position = color_option.position | minus: 1
-              if variant.options[adjusted_position] == color_value
-                if backup_variant == null
-                  assign backup_variant = variant
-                endif
-                if variant.available
-                  assign matching_variant = variant
-                  break
-                endif
-              endif
-            endfor
-
-            if matching_variant == null
-              assign matching_variant = backup_variant
+            if option_value.swatch.image
+              assign swatch_image_url = option_value.swatch.image | image_url: width: 128
+              assign swatch_color = 'url(' | append: swatch_image_url | append: ')'
+            elsif option_value.swatch.color
+              assign swatch_color = option_value.swatch.color
+            else
+              capture swatch_color
+                render 'get-color-from-name', name: option_value
+              endcapture
             endif
+            assign swatch_brightness = swatch_color | color_brightness
           %}
 
           <div class="color-swatch-selector">
             <input
               type="radio"
-              id="{{ section.id }}-{{ matching_variant.id }}"
+              id="{{ section.id }}-{{ option_value.variant.id }}"
               name="{{ section.id }}-{{ product.id }}-color"
-              value="{{ color_value | escape }}"
+              value="{{ option_value | escape }}"
               class="peer visually-hidden"
-              data-url="{{ matching_variant.url }}"
-              data-variant-id="{{ matching_variant.id }}"
+              data-url="{{ option_value.variant.url }}"
+              data-variant-id="{{ option_value.variant.id }}"
             >
             <label
-              for="{{ section.id }}-{{ matching_variant.id }}"
-              class="block p-2 -m-2 {% if swatch_color == blank %} color-swatch-unknown {% endif %}"
-              title="{{ color_value | escape }}"
+              for="{{ section.id }}-{{ option_value.variant.id }}"
+              class="
+                block p-1.5 -m-1.5 sm:p-2 sm:-m-2
+                {% if swatch_color == blank or swatch_brightness > 240 and settings.color_swatches_enhance_visibility %}
+                  has-swatch-border
+                {% endif %}
+              "
+              title="{{ option_value | escape }}"
               {% if swatch_color != blank %}
                 style="--swatch-color: {{ swatch_color }};"
               {% endif %}
@@ -72,10 +65,10 @@
               <div class="inner"></div>
             </label>
 
-            {% if matching_variant.featured_image %}
-              <template id="{{ section.id }}-{{ matching_variant.id }}-image-template">
+            {% if option_value.variant.featured_image %}
+              <template id="{{ section.id }}-{{ option_value.variant.id }}-image-template">
                 {{
-                  matching_variant.featured_image
+                  option_value.variant.featured_image
                   | image_url: width: 1440
                   | image_tag:
                     widths: '360, 450, 540, 630, 720, 900, 1050, 1200, 1320, 1440',
@@ -98,50 +91,28 @@
   {% when 'image' %}
     <product-card-swatches class="flex gap-2 md:gap-3 items-center">
       {% assign swatches_shown = 0 %}
-      {% for color_value in color_option.values %}
+      {% for option_value in color_option.values %}
         {% if swatches_shown < 3 %}
-          {% liquid
-            assign matching_variant = null
-            assign backup_variant = null
-    
-            for variant in product.variants
-              assign adjusted_position = color_option.position | minus: 1
-              if variant.options[adjusted_position] == color_value
-                if backup_variant == null
-                  assign backup_variant = variant
-                endif
-                if variant.available
-                  assign matching_variant = variant
-                  break
-                endif
-              endif
-            endfor
-    
-            if matching_variant == null
-              assign matching_variant = backup_variant
-            endif
-          %}
-    
-          {% if matching_variant != null and matching_variant.featured_image != null %}
+          {% if option_value.variant != null and option_value.variant.featured_image != null %}
             <div class="variant-radio-image w-8 md:w-12">
               <input
                 type="radio"
-                id="{{ section.id }}-{{ matching_variant.id }}"
+                id="{{ section.id }}-{{ option_value.variant.id }}"
                 name="{{ section.id }}-{{ product.id }}-color"
-                value="{{ color_value | escape }}"
+                value="{{ option_value | escape }}"
                 class="peer visually-hidden"
-                data-url="{{ matching_variant.url }}"
-                data-variant-id="{{ matching_variant.id }}"
+                data-url="{{ option_value.variant.url }}"
+                data-variant-id="{{ option_value.variant.id }}"
               >
               <label
                 class="media w-full"
-                for="{{ section.id }}-{{ matching_variant.id }}"
+                for="{{ section.id }}-{{ option_value.variant.id }}"
               >
-                {{- matching_variant.featured_image | image_url: width: 128 | image_tag: loading: 'lazy' -}}
+                {{- option_value.variant.featured_image | image_url: width: 128 | image_tag: loading: 'lazy' -}}
               </label>
-              <template id="{{ section.id }}-{{ matching_variant.id }}-image-template">
+              <template id="{{ section.id }}-{{ option_value.variant.id }}-image-template">
                 {{
-                  matching_variant.featured_image
+                  option_value.variant.featured_image
                   | image_url: width: 1440
                   | image_tag:
                     widths: '360, 450, 540, 630, 720, 900, 1050, 1200, 1320, 1440',

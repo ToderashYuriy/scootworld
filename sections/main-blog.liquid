@@ -8,7 +8,7 @@
           {% render block %}
         {% when 'tags' %}
           <div
-            class="blog__tags {{ block.type }}"
+            class="blog__tags"
             data-animation="block"
             data-animation-group="main-blog"
             data-animation-on-init-only
@@ -16,14 +16,13 @@
           >
             <div class="grid touch:scroll-area-x mouse:overflow-x-auto  max-xl:bleed">
               <section-dynamic-links class="blog-categories flex  gap-2 lg:gap-4 {{ block.settings.alignment }}">
-               
                 <a
                   href="{{ blog.url }}"
                   class="button-pill {% if current_tags == null %}active{% endif %}"
-                > 
+                >
                   {{ 'blogs.tags.all' | t }}
-                  
                 </a>
+
                 {% for tag in blog.all_tags %}
                   {% assign tag_handle = tag | handleize %}
                   <a
@@ -43,8 +42,6 @@
             endcapture
           %}
           <div class="blog__posts" {{ block.shopify_attributes }}>
-           {% if blog.articles == null %} 
-             {% else %}
             {% paginate blog.articles by block.settings.posts_per_page %}
               {% if block.settings.feature_first_post %}
                 {% assign featured_article = blog.articles[0] %}
@@ -105,7 +102,6 @@
                 {% endif %}
               </div>
             {% endpaginate %}
-            {% endif %}
           </div>
       {% endcase %}
     {% endfor %}

@@ -9,7 +9,6 @@
   Usage:
   {% render 'price', product: product %}
 {% endcomment %}
-
 {%- liquid
   assign target = product
   assign target_variant = product.selected_or_first_available_variant
@@ -30,7 +29,7 @@
     assign percent_discount = discount_amount | times: 100 | divided_by: target.compare_at_price
 
     if settings.product_card_show_discount_as == 'saving'
-      assign discount_badge_value = discount_amount | money
+      assign discount_badge_value = discount_amount | money | strip_html
     else
       assign discount_badge_value = percent_discount | append: '%'
     endif
@@ -46,132 +45,39 @@
   endif
 -%}
 
-{% assign min_price = product.price_min | money %}
-{% assign max_price = product.price_max | money %}
-
-
-
 <div class="price-wrapper relative">
   <div class="flex items-center gap-4">
-    <div class="price flex flex-wrap flex-row-reverse justify-end whitespace-nowrap gap-x-2
-      {% for block in section.blocks %}
-                {% if block.settings.price_alignment == 'align-items-top' %}
-                    align-items-top
-                {% elsif block.settings.price_alignment == 'align-items-center' %}
-                    align-items-center
-                {% elsif block.settings.price_alignment == 'align-items-bottom' %}
-                    align-items-bottom
-                {% endif %}
-          {% endfor %}">
+    <div class="price flex flex-wrap flex-row-reverse justify-end whitespace-nowrap gap-x-2">
       {%- if onsale %}
-        {%- unless product.price_varies == false and product.compare_at_price_varies %}
-          {% comment %} On sale - Sale price {% endcomment %}
-          <span class="visually-hidden order-2">
-            {{ 'products.product.price.sale_price' | t }}
-          </span>
-          <span
-            class="sale-price order-2
-                 {% if section.settings.product_card_price_size == 'h5' %}
-                    small_font 
-                  {% elsif section.settings.product_card_price_size == 'h3' %}
-                      medium_font
-                  {% elsif section.settings.product_card_price_size == 'h1' %}
-                      large_font
-              {% endif %}
-            
-                  {% if section.settings.product_price_size == 'h5' %}
-                    small_font
-                {% elsif section.settings.product_price_size == 'h3' %}
-                    medium_font
-                {% elsif section.settings.product_price_size == 'h1' %}
-                    large_font
-                {% endif %}
-            
-            {% for block in section.blocks %}
-                {% if block.settings.complementary_product_price_size == 'h5' %}
-                    h5
-                {% elsif block.settings.complementary_product_price_size == 'h3' %}
-                    h3
-                {% elsif block.settings.complementary_product_price_size == 'h1' %}
-                    h1
-                {% endif %}
-          {% endfor %}
-            "
-          >
-            {{ money_price }}
-   
-          </span>
+        {% comment %} On sale - Sale price {% endcomment %}
+        <span class="visually-hidden order-2">
+          {{ 'products.product.price.sale_price' | t }}
+        </span>
+        <span class="sale-price order-2">
+          {{ money_price }}
+        </span>
 
-          {% comment %} On sale - Regular price {% endcomment %}
-          <span class="visually-hidden">
-            {{ 'products.product.price.regular_price' | t }}
-          </span>
-          <s class="regular-price opacity-60">
-            {% if settings.currency_code_enabled %}
-              {{ compare_at_price | money_with_currency }}
-            {% else %}
-              {{ compare_at_price | money }}
-            {% endif %}
-          </s>
-        {%- endunless -%}
+        {% comment %} On sale - Regular price {% endcomment %}
+        <span class="visually-hidden">
+          {{ 'products.product.price.regular_price' | t }}
+        </span>
+        <s class="regular-price opacity-60">
+          {% if settings.currency_code_enabled %}
+            {{ compare_at_price | money_with_currency }}
+          {% else %}
+            {{ compare_at_price | money }}
+          {% endif %}
+        </s>
 
       {%- else -%}
         {% comment %} Regular price {% endcomment %}
         <span class="visually-hidden">
           {{ 'products.product.price.regular_price' | t }}
+        </span>
+        <span class="regular-price">
           {{ money_price }}
         </span>
-
-        <span
-          class="dddd regular-price
-          
-          {% for block in section.blocks %}
-                {% if block.settings.product_font_size == 'Small' %}
-                    h5
-                {% elsif block.settings.product_font_size == 'Medium' %}
-                    h3
-                {% elsif block.settings.product_font_size == 'Large' %}
-                    h1
-                {% endif %}
-          {% endfor %}
-
-          {% for block in section.blocks %}
-                {% if block.settings.complementary_product_price_size == 'h5' %}
-                    h5
-                {% elsif block.settings.complementary_product_price_size == 'h3' %}
-                    h3
-                {% elsif block.settings.complementary_product_price_size == 'h1' %}
-                    h1
-                {% endif %}
-          {% endfor %}
-          
-                {% if section.settings.product_price_size == 'h5' %}
-                    small_font
-                {% elsif section.settings.product_price_size == 'h3' %}
-                    medium_font
-                {% elsif section.settings.product_price_size == 'h1' %}
-                    large_font
-                {% endif %}
-          
-              {% if section.settings.product_card_price_size == 'h5' %}
-                    small_font
-                  {% elsif section.settings.product_card_price_size == 'h3' %}
-                      medium_font
-                  {% elsif section.settings.product_card_price_size == 'h1' %}
-                      large_font
-              {% endif %}
-          ">
-             {% if request.page_type == 'collection' %}         
-                    {% if min_price == max_price %}
-                           {{ money_price }}
-                    {% else %}
-                        {{ min_price }} - {{ max_price }}
-                    {% endif %}
-               {% else %}
-                  {{ money_price }}
-               {% endif %}
-        </span>
-      {% endif %}
+      {%- endif -%}
     </div>
     {%- if available == false and show_badges -%}
       <span

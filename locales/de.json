@@ -8,29 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "weekday": {
-    "Sunday": "Son",
-    "Monday": "Mon",
-    "Tuesday": "Diens",
-    "Wednesday": "Mitt",
-    "Thursday": "Don",
-    "Friday": "Frei",
-    "Saturday": "Sams"
-  },
-  "month": {
-    "January": "Jän.",
-    "February": "Feb.",
-    "March": "März.",
-    "April": "Apr.",
-    "May": "Mai",
-    "June": "Juni",
-    "July": "Juli",
-    "August": "Aug.",
-    "September": "Sept.",
-    "October": "Okt.",
-    "November": "Nov.",
-    "December": "Dez."
-  },
   "general": {
     "submit": "Absenden",
     "continue_shopping": "Einkauf fortsetzen",
@@ -375,7 +352,8 @@
       },
       "size_chart": "Größentabelle",
       "on_backorder": "Nachbestellt",
-      "sku": "SKU: {{ sku }}"
+      "sku": "SKU: {{ sku }}",
+      "select_options": "Optionen auswählen"
     },
     "pickup_availability": {
       "view_info": {
@@ -450,7 +428,7 @@
       "save_note_button": "Hinweis speichern",
       "save_note_failed": "Beim Speichern des Bestellhinweises ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
       "estimate_shipping": "Versandkosten schätzen",
-      "free_shipping_message_html": "Verbringen Sie noch <strong class='remaining_amount'>{{remaining}}</strong> mehr für KOSTENLOSE Lieferung!",
+      "free_shipping_message_html": "Verbringen Sie noch <strong>{{ remaining }}</strong> mehr für KOSTENLOSE Lieferung!",
       "free_shipping_qualified_html": "Sie haben sich für <strong>KOSTENLOSE</strong> Lieferung qualifiziert!"
     },
     "page": {

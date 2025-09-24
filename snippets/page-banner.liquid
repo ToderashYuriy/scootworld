@@ -64,6 +64,15 @@
   }
 </style>
 
+{% capture image_class %}
+  image-loader media media--overlay select-none pointer-events-none
+  {% if use_original_media_size %}
+    row-start-1 col-start-1 {% if full_width %} bleed-margin {% endif %}
+  {% else %}
+    absolute inset-0
+  {% endif %}
+{% endcapture %}
+
 <div
   {% render 'section-attrs', class: section_class, full_width: full_width %}
   {% if full_width and enable_transparent_header and show_image and image %}
@@ -71,29 +80,26 @@
   {% endif %}
 >
   {% if show_image and image %}
-    <div
-      class="
-        media media--overlay select-none pointer-events-none
-        {% if use_original_media_size %}
-          row-start-1 col-start-1 {% if full_width %} bleed-margin {% endif %}
-        {% else %}
-          absolute inset-0
-        {% endif %}
-      "
-    >
+    <lqip-element class="{{ image_class }} {% if image_mobile %} max-md:hidden {% endif %}">
       {{
         image
         | image_url: width: 3840
         | image_tag: widths: '512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3840', sizes: image_sizes
       }}
-    </div>
+    </lqip-element>
+  {% endif %}
+
+  {% if show_image and image_mobile %}
+    <lqip-element class="{{ image_class }} md:hidden">
+      {{ image_mobile | image_url: width: 1536 | image_tag: widths: '512, 768, 1024, 1280, 1536', sizes: image_sizes }}
+    </lqip-element>
   {% endif %}
 
   <div
     class="
       page-banner__content z-10 relative trim-margins section-content-spacing
       {{ text_alignment_mobile }} {{ text_alignment }}
-      py-12 md:py-16
+      py-8 md:py-12 xl:py-16
       {% if full_width == false %}
         px-co sm:px-16
       {% endif %}
@@ -103,7 +109,8 @@
     "
   >
     {% if show_heading and heading != blank %}
-      <h1
+      {% capture heading_tag %}{% render 'get-heading-tag' %}{% endcapture %}
+      <{{ heading_tag }}
         class="
           {{ heading_size }}
           {% if show_image and image and has_text_color == false and has_heading_color == false %}
@@ -114,7 +121,7 @@
         data-animation-group="{{ animation_group | default: section.id }}"
       >
         {{ heading | escape }}
-      </h1>
+      </{{ heading_tag }}>
     {% endif %}
 
     {% if show_content and content != blank %}

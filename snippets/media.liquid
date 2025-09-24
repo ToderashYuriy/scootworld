@@ -23,9 +23,9 @@
   {% when 'image' %}
     {% liquid
       if media.height > media.width
-        assign image_class = 'img--portrait product-gallery-shade'
+        assign image_class = 'img--portrait'
       else
-        assign image_class = 'img--landscape product-gallery-shade'
+        assign image_class = 'img--landscape'
       endif
     %}
     <div
@@ -40,20 +40,22 @@
       data-media-height="{{ media.height }}"
       data-media-position="{{ media.position }}"
     >
-      {{
-        media
-        | image_url: width: 2048
-        | image_tag:
-          widths: '512, 768, 1024, 1280, 1536, 1792, 2048',
-          class: image_class,
-          sizes: sizes,
-          loading: loading,
-          preload: preload
-      }}
+      <div class="product-gallery-shade">
+        <lqip-element class="image-loader">
+          {{
+            media
+            | image_url: width: 2048
+            | image_tag:
+              widths: '512, 768, 1024, 1280, 1536, 1792, 2048',
+              class: image_class,
+              sizes: sizes,
+              loading: loading,
+              preload: preload
+          }}
+        </lqip-element>
+      </div>
 
       <div class="button-zoom-in">{% render 'icon-zoom-in' %}</div>
-
-      {{ loader }}
     </div>
   {% when 'external_video' %}
     <video-player

@@ -21,7 +21,7 @@
   {% endif %}
 </style>
 
-<product-recommendations class="ddgsgdsgds"
+<product-recommendations
   section-id="{{ section.id }}"
   product-id="{{ product.id }}"
   limit="{{ block.settings.products_to_show }}"
@@ -52,7 +52,7 @@
       {% else %}
         <div class="text-base md:text-lg heading mb-6">{{ block.settings.heading }}</div>
 
-        <div class="flex flex-col gap-4 ghgjgfjg">
+        <div class="flex flex-col gap-4">
           {% for item in recommendations.products %}
             {% render 'complementary-product', product: item, block: block %}
           {% endfor %}

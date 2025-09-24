@@ -14,13 +14,6 @@
   lang="{{ request.locale.iso_code }}"
 >
   <head>
-	<!-- Added by AVADA SEO Suite -->
-	{% include 'avada-seo' %}
-	<!-- /Added by AVADA SEO Suite -->
-    <script>
-      window.TAC_THEME_NAME_OVERRIDE='ella';
-    </script>
-    
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -42,44 +35,18 @@
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
+
     {% render 'meta-tags' %}
 
     <script type="module" src="{{ 'vendor.mjs' | asset_url }}" defer></script>
     <script type="module" src="{{ 'main.mjs' | asset_url }}" defer></script>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/3.4.1/css/swiper.min.css"
-    >
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-868196699"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-868196699');
-</script>
-<script>
-
- window.dataLayer = window.dataLayer || [];
-
- function gtag(){dataLayer.push(arguments);}
-
- gtag('js', new Date());
-
- gtag('config', 'TAG_ID');
-
-</script>
-    {% comment %}<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.0.0/jquery.min.js" defer></script>{% endcomment %}
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/3.4.1/js/swiper.min.js"></script>
-    <script src="https://tag.heylink.com/2b4bc7f0-ece5-471c-987a-4434ed5cf6d8/script.js" defer></script>
 
     {{ content_for_header }}
+
     <script>
       document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
     </script>
-    {% render 'cookie-information-consent' %}
+
     {% liquid
       render 'theme-css-colors'
       render 'theme-css-typography'
@@ -89,14 +56,6 @@
     %}
 
     {{ 'main.css' | asset_url | stylesheet_tag }}
-    
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "rx7zj8jt5w");
-</script>
   </head>
   <body
     class="
@@ -195,9 +154,10 @@
     <ul hidden>
       <li id="A11y-RefreshPageMessage">{{ 'accessibility.refresh_page' | t }}</li>
     </ul>
-      <x-modal position="center-center" class="modal bottom-modal bottom-modal-lg" id="variant-added-modal">
-        <div slot="content" tabindex="-1" class="w-full p-8 md:px-10"></div>
-      </x-modal>
+
+    <x-modal position="center-center" class="modal bottom-modal bottom-modal-lg" id="variant-added-modal">
+      <div slot="content" tabindex="-1" class="w-full p-8 md:px-10"></div>
+    </x-modal>
 
     {% render 'quick-add-modal' %}
 
@@ -276,345 +236,5 @@
         document.querySelector('.shopify-policy__body .rte').classList.add('prose', 'max-w-none');
       {% endif %}
     </script>
-
-    {% if template.name == 'product' %}
-      {% assign checkCustom = false %}
-      {% for tag in product.tags %}
-        {% if tag contains 'CUSTOM' %}
-          {% assign checkCustom = true %}
-          {% assign customTag = tag %}
-        {% endif %}
-      {% endfor %}
-
-      <script>
-        document.addEventListener('DOMContentLoaded', function () {
-          // Create a new element to hold the custom swatches
-          const collectionContainer = document.createElement('div');
-          collectionContainer.id = 'collection_custom_container';
-          collectionContainer.classList.add('hidden', 'lazyload');
-         // document.body.appendChild(collectionContainer);
-
-          // Specify where to output the custom swatches
-          const customSwatchLocation = document.querySelector('.variant-options-custom');
-          const checkCustom = '{{ checkCustom }}';
-          const customTag = '{{ customTag }}';
-
-          // Only proceed if the custom tag is available
-          if (checkCustom === 'true') {
-            const request = new XMLHttpRequest();
-            {% assign full_url =  request.host %}
-            //console.log("{{ full_url }}");
-            request.open('GET', `https://{{full_url}}/collections/all/${customTag}?view=json`, true);
-            request.onreadystatechange = function () {
-              if (request.readyState === 4) {
-                if (request.status === 200) {
-                  const innerHTML = request.responseText.trim();
-                  collectionContainer.innerHTML = innerHTML;
-
-                  const responseItems = collectionContainer.querySelectorAll('.products-collection-grid li');
-                  if (responseItems.length > 0) {
-                    let swatchHTML = '';
-                    responseItems.forEach((item) => {
-                      const productData = item.querySelector('.custom_product_data');
-                      if (productData) {
-                        const productUrl = productData.getAttribute('data-url');
-                        const productImg = productData.getAttribute('data-image');
-                        const productId = productData.getAttribute('data-product_id');
-                        const productAvailability = productData.getAttribute('data-availability');
-
-                        swatchHTML += `
-                    <a class="bundle_product_grid ${productId === '{{product.id}}' ? 'selected' : ''} ${
-                          productAvailability === 'false'
-                            ? 'sold-out {% if settings.hide_sold_out_variants %} hide-sold-outs {% endif %}'
-                            : ''
-                        }" href="${productUrl}">
-                      <img src="${productImg}" alt="Image" />
-                    </a>`;
-                      }
-                    });
-
-                    customSwatchLocation.innerHTML = swatchHTML;
-                  }
-                } else {
-                  console.error(`Error fetching products with tag ${customTag}: ${request.status}`);
-                }
-              }
-            };
-
-            request.onerror = function () {
-              console.error(`Error fetching products with tag ${customTag}`);
-            };
-
-            request.send();
-          }
-        });
-      </script>
-    {% endif %}
-
-    <script>
-      function toggle_dropdowns_simple(el) {
-        'use strict';
-        if (el.classList.contains('toggle')) {
-          el.classList.remove('toggle');
-          //el.parentElement.setAttribute('aria-expanded', false);
-        } else {
-          el.classList.add('toggle');
-          //el.parentElement.setAttribute('aria-expanded', true);
-        }
-      }
-    </script>
-
-    <script>
-      var swiper;
-      function initializeSwiper() {
-        var screenWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
-        if (screenWidth < 768 && !swiper) {
-          swiper = new Swiper('.top_leftbar .swiper-container', {
-            loop: true,
-            nextButton: '.swiper-button-next',
-            prevButton: '.swiper-button-prev',
-            slidesPerView: 1,
-            spaceBetween: 0,
-          });
-        } else if (screenWidth >= 768 && swiper) {
-          swiper.destroy(true, true);
-          swiper = null;
-          if (document.querySelector('.topBarSlider')) {
-            swiper = new Swiper('.top_leftbar .swiper-container', {
-              loop: true,
-              nextButton: '.swiper-button-next',
-              prevButton: '.swiper-button-prev',
-              slidesPerView: 1,
-              spaceBetween: 0,
-            });
-          }
-        }
-      }
-      if (document.querySelector('.topBarSlider')) {
-        swiper = new Swiper('.top_leftbar .swiper-container', {
-          loop: true,
-          nextButton: '.swiper-button-next',
-          prevButton: '.swiper-button-prev',
-          slidesPerView: 1,
-          spaceBetween: 0,
-        });
-      }
-      initializeSwiper();
-      window.addEventListener('resize', function () {
-        initializeSwiper();
-      });
-    </script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(function (position) {
-            const latitude = position.coords.latitude;
-            const longitude = position.coords.longitude;
-
-            fetch(
-              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
-            )
-              .then((response) => response.json())
-              .then((data) => {
-                const countryCode = data.countryCode;
-                console.log('Country Code from Geolocation:', countryCode);
-
-                localStorage.setItem('user_country', countryCode);
-                document.cookie = `country_code=${countryCode}; path=/`;
-              })
-              .catch((error) => {
-                console.error('Error fetching country code:', error);
-              });
-          });
-        } else {
-          console.error('Geolocation is not supported by this browser.');
-        }
-      });
-    </script>
-    <script>
-                document.addEventListener('DOMContentLoaded', function () {
-                var stickyAddToCart = document.getElementById('stickyAddToCart');
-                var addToCartSection = document.querySelector('.product-form'); // Adjust this selector to your Add to Cart section
-
-                window.addEventListener('scroll', function () {
-                    var addToCartPosition = addToCartSection.getBoundingClientRect().top;
-                    var viewportHeight = window.innerHeight;
-
-                    // Show sticky bar if add-to-cart button is out of view
-                    if (addToCartPosition < 0 || addToCartPosition > viewportHeight) {
-                        stickyAddToCart.style.display = 'flex';
-                    } else {
-                        stickyAddToCart.style.display = 'none';
-                    }
-                });
-            });
-      //quentity box
-        document.addEventListener('DOMContentLoaded', function() {
-        var decrementButton = document.getElementById('decrement');
-        var incrementButton = document.getElementById('increment');
-        var quantityInput = document.getElementById('quantity');
-
-        decrementButton.addEventListener('click', function() {
-          var currentValue = parseInt(quantityInput.value);
-          if (currentValue > 1) {
-            quantityInput.value = currentValue - 1;
-          }
-        });
-
-        incrementButton.addEventListener('click', function() {
-          var currentValue = parseInt(quantityInput.value);
-          quantityInput.value = currentValue + 1;
-        });
-      });
-    </script>
-    <script>
-        // $(document).ready(function() {
-        //  const $addToCartButton = $('.button-add-to-cart'); // Select the button
-         // const $variantInputs = $('input[type="radio"][name^="template--"]'); // Select all radio inputs
-
-          // Initially disable the button and set text
-         // $addToCartButton.prop('disabled', true).text('Udsolgt');
-
-          // Check the state of the button based on selected variant
-        //  $variantInputs.change(function() {
-          //    const isAvailable = !$(this).hasClass('option-unavailable') && $(this).is(':checked');
-
-          //    if (isAvailable) {
-               //   $addToCartButton.prop('disabled', false).text('Tilføj til kurv'); // Enable and change text
-             // } else {
-               //   $addToCartButton.prop('disabled', true).text('Udsolgt'); // Disable and change text
-             // }
-          //});
-    //  });
-    </script>
-
-    <script>
-                document.addEventListener("DOMContentLoaded", function() {
-              const stickyElement = document.querySelector('.buy-buttons'); // Your button class
-              const mobileBreakpoint = 768; // Define your mobile breakpoint
-                if (window.innerWidth <= mobileBreakpoint) {
-                        // Automatically add the sticky class on load
-                        stickyElement.classList.add('sticky');
-                }
-              function handleScroll() {
-                  if (window.innerWidth <= mobileBreakpoint) {
-                      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-                    const scrollToptobutton = $(window).scrollTop();
-      const elementOffset = $('.product-buy-buttons').offset().top;
-      const distance = elementOffset - scrollToptobutton;
-                    console.log(distance -300);
-                    console.log(scrollTop);
-                      if (scrollTop > distance -300) {
-                          // Scrolling down
-                          stickyElement.classList.remove('sticky');
-                      } else {
-                          // Scrolling up
-                          stickyElement.classList.add('sticky');
-                      }
-                  } else {
-                      stickyElement.classList.remove('sticky'); // Remove sticky on larger screens
-                  }
-              }
-
-              window.addEventListener('scroll', handleScroll);
-              window.addEventListener('resize', handleScroll);
-          });
-        //remove .variant-radio div
-      document.addEventListener("DOMContentLoaded", function() {
-            setTimeout(function() {
-                // Check the first variant-options-custom
-                var firstVariantOption = document.querySelector('fieldset .variant-options-custom');
-
-                // Check if it is not empty
-                if (firstVariantOption && firstVariantOption.innerHTML.trim() !== '') {
-                    // Hide the first variant-radio in the first fieldset
-                    var firstVariantRadio = document.querySelector('fieldset:first-of-type .variant-radio');
-                    if (firstVariantRadio) {
-                        firstVariantRadio.style.display = 'none';
-                    }
-                }
-            }, 2000); // Adjust the delay time (in milliseconds) as needed
-
-
-    document.querySelectorAll('.variant-radio input[type="radio"]').forEach((radio) => {
-    radio.addEventListener('click', (event) => {
-        // Get the data-variant attribute from the clicked input
-        const selectedVariant = event.target.getAttribute('data-variant');
-        
-        // Find the matching element with data-variant-id and add/remove classes
-        document.querySelectorAll('.qq.variant-price').forEach((priceElement) => {
-            if (priceElement.getAttribute('data-variant-id') === selectedVariant) {
-                // Add class (remove 'hidden' if necessary)
-                priceElement.classList.add('active');  // Add 'active' class
-                priceElement.classList.remove('hidden'); // Remove 'hidden' class if it exists
-            } else {
-                // Optionally, you could hide other elements by adding 'hidden' class
-                priceElement.classList.remove('active');
-                priceElement.classList.add('hidden');
-            }
-        });
-    });
-});
-
-        });
-    </script>
-<!-- Start e-maerket widget --><script type="text/javascript" src="https://widget.emaerket.dk/js/3a3bac7477aa1cb156b8293f412dde47" async></script><!-- // end e-maerket widget -->
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Store collection info when clicking product links
-    document.querySelectorAll('a[data-collection-handle]').forEach(function(link) {
-      link.addEventListener('click', function() {
-        var collectionHandle = this.getAttribute('data-collection-handle');
-        var collectionTitle = this.getAttribute('data-collection-title');
-        
-        if (collectionHandle && collectionTitle) {
-          localStorage.setItem('lastCollectionHandle', collectionHandle);
-          localStorage.setItem('lastCollectionTitle', collectionTitle);
-        }
-      });
-    });
-    
-    // Update breadcrumbs on product pages
-    if (window.location.pathname.includes('/products/')) {
-      var lastCollectionHandle = localStorage.getItem('lastCollectionHandle');
-      var lastCollectionTitle = localStorage.getItem('lastCollectionTitle');
-      
-      if (lastCollectionHandle && lastCollectionTitle && 
-          lastCollectionHandle !== 'all' && 
-          lastCollectionHandle !== 'alle-produkter' &&
-          lastCollectionHandle !== 'gratis-fragt' &&
-          lastCollectionHandle !== 'populaert-udstyr' &&
-          lastCollectionHandle !== 'nyheder') {
-        
-        // Force the breadcrumb to show the last visited collection
-        var breadcrumbs = document.querySelector('.breadcrumb');
-        if (breadcrumbs) {
-          // Get the product title
-          var productTitleSpan = breadcrumbs.querySelector('span.text-foreground\\/75');
-          var productTitle = productTitleSpan ? productTitleSpan.textContent : '';
-          
-          // Get the home link
-          var homeLink = breadcrumbs.querySelector('a[href="/"]');
-          var homeText = homeLink ? homeLink.textContent : 'Hjem';
-          
-          // Get a separator
-          var separator = breadcrumbs.querySelector('.em\\:w-3');
-          var separatorHTML = separator ? separator.outerHTML : '<span aria-hidden="true" class="em:w-3 block" style="--icon-stroke-width:1.25">›</span>';
-          
-          // Rebuild the breadcrumbs
-          if (productTitle && separatorHTML) {
-            breadcrumbs.innerHTML = 
-              '<a href="/" title="Home">' + homeText + '</a>' +
-              separatorHTML +
-              '<a href="/collections/' + lastCollectionHandle + '">' + lastCollectionTitle + '</a>' +
-              separatorHTML +
-              '<span class="text-foreground/75">' + productTitle + '</span>';
-          }
-        }
-      }
-    }
-  });
-</script>
-
   </body>
 </html>

@@ -22,10 +22,6 @@
   >
     {% assign product_form_id = 'Product-Form-' | append: section.id %}
 
-    <template class="product-quick-add-header-template">
-      {% render 'product-quick-add-header', product: product %}
-    </template>
-
     {% for block in section.blocks %}
       {% case block.type %}
         {% when '@app' %}
@@ -49,7 +45,9 @@
           >
             {% if request.page_type != 'product' %}
               <a data-instant href="{{ product.url }}">
-                <h2 class="{{ block.settings.heading_size }} mb-2">{{ product.title | default: 'Product' }}</h2>
+                <h2 class="{{ block.settings.heading_size }} mb-2">
+                  {{ product.title | default: 'Product' }}
+                </h2>
               </a>
 
               <a
@@ -60,7 +58,9 @@
                 {{ 'products.product.view_full_details' | t }}
               </a>
             {% else %}
-              <h1 class="{{ block.settings.heading_size }}">{{ product.title }}</h1>
+              <h1 class="{{ block.settings.heading_size }}">
+                {{ block.settings.content | default: product.title }}
+              </h1>
             {% endif %}
           </div>
         {% when 'rating' %}
@@ -90,8 +90,8 @@
             </div>
           {% endif %}
         {% when 'sku' %}
-          <div class="product-sku-list my-2 md:my-4">
-            {% render 'product-sku', product: product %}
+          <div class="product-sku-list my-2 empty:hidden" data-variant-info="sku">
+            {%- render 'product-sku', product: product -%}
           </div>
         {% when 'product_highlights' %}
           {% if block.settings.content != blank %}
@@ -110,6 +110,7 @@
         {% when 'price' %}
           <div
             class="product-price {% if block.settings.use_bold_font %} bold {% endif %}"
+            data-variant-info="price"
             {{ block.shopify_attributes }}
           >
             {% render 'product-page-price', product: product, block: block %}
@@ -118,7 +119,8 @@
           <div {{ block.shopify_attributes }}>
             {%- assign installment_id = 'Installment-' | append: section.id -%}
             {%- form 'product', product, id: installment_id -%}
-              <input class="safsafsa"
+              <input
+                data-variant-info="installment_variant_id"
                 type="hidden"
                 name="id"
                 value="{{ product.selected_or_first_available_variant.id }}"
@@ -128,14 +130,15 @@
           </div>
         {% when 'variant_picker' %}
           {% unless product.has_only_default_variant %}
-            <div class="product-variant-picker my-6 md:my-8" {{ block.shopify_attributes }}>
-              {% render 'product-variant-picker', product: product, product_form_id: product_form_id, block: block, variant: variant %}
+            <div class="product-variant-picker my-6" {{ block.shopify_attributes }}>
+              {% render 'product-variant-picker', product: product, product_form_id: product_form_id, block: block %}
             </div>
           {% endunless %}
         {% when 'inventory' %}
           <div
             class="product-stock-info my-6 empty:hidden"
             id="StockInfo-{{ section.id }}"
+            data-variant-info="stock"
             {{ block.shopify_attributes }}
           >
             {% render 'product-stock-info', product: product, block: block %}
@@ -153,13 +156,13 @@
             </div>
           </div>
         {% when 'buy_buttons' %}
-          <div class="product-buy-buttons my-8 lg:my-10" {{ block.shopify_attributes }}>
+          <div class="product-buy-buttons my-8" {{ block.shopify_attributes }}>
             {% render 'product-page-buy-buttons', product: product, product_form_id: product_form_id, block: block %}
           </div>
         {% when 'pickup_availability' %}
           {% render 'product-pickup-availability',
             product_variant: product.selected_or_first_available_variant,
-            class: 'my-8',
+            class: 'my-6',
             block: block
           %}
         {% when 'complementary_products' %}
@@ -171,7 +174,7 @@
         {% when 'separator' %}
           <hr class="my-6" {{ block.shopify_attributes }}>
         {% when 'text' -%}
-          <div class="my-6 md:my-8 prose  max-w-none">
+          <div class="my-4 md:my-6 prose max-w-none">
             {{ block.settings.content }}
           </div>
         {% when 'rich_text_block' %}
@@ -184,9 +187,21 @@
           {% render 'product-custom-liquid', block: block %}
         {% when 'image' %}
           {% render 'product-image', block: block %}
+        {% when 'custom_badges' %}
+          <div class="product-custom-badges" {{ block.shopify_attributes }}>
+            {%- render 'product-custom-badges', product: product -%}
+          </div>
       {% endcase %}
     {% endfor %}
   </div>
 
   {% render 'product-quick-add-media' %}
+
+  <template class="product-quick-add-header-template">
+    {% render 'product-quick-add-header', product: product %}
+  </template>
+
+  <script type="application/json" data-variant-info="json">
+    {{ product.selected_or_first_available_variant | json }}
+  </script>
 </sticky-sidebar>

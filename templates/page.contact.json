@@ -11,63 +11,67 @@
   "sections": {
     "main": {
       "type": "main-page",
+      "disabled": true,
       "settings": {
         "full_width": true,
         "content_width": "normal",
         "content_text_size": "prose md:prose-lg",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "heading_alignment": "text-center",
-        "background_color": "#252525",
+        "background_color": "",
         "text_color": "",
-        "heading_color": "#ffffff"
+        "heading_color": ""
       }
     },
-    "video_with_text_gFcRGU": {
-      "type": "video-with-text",
+    "212a3c16-6c50-4d61-942b-fdadda48f9e7": {
+      "type": "image-with-text-overlay",
       "blocks": {
-        "subheading_NgytBP": {
-          "type": "subheading",
-          "settings": {
-            "text": "SCOOTWORLD"
-          }
-        },
-        "heading_hywfH7": {
+        "template--19974638960932__212a3c16-6c50-4d61-942b-fdadda48f9e7-heading-1": {
           "type": "heading",
           "settings": {
-            "heading": "Adresse & åbningstider",
-            "heading_size": "h2"
-          }
-        },
-        "text_pDFNdD": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Bådehavnsgade 4<br/>2450 København SV<br/>Danmark</p><p>Man - Fre: 11.00 - 17.00<br/>Lørdag: 10.00 - 14.00</p><p>+45 70 26 79 79<br/>info@scootworld.dk</p><p></p><p>Har du brug for hjælp til at finde det rette actionsportudstyr? Uanset om det er <a href=\"/collections/trick-lobehjul\" title=\"Trick Løbehjul\"><strong>trick løbehjul</strong></a>, <a href=\"/collections/rulleskojter\" title=\"Rulleskøjter\"><strong>rulleskøjter</strong></a>, <a href=\"/collections/skateboards\" title=\"Skateboards\"><strong>skateboard</strong></a> eller <a href=\"/collections/beskyttelse\" title=\"Beskyttelse\"><strong>beskyttelsesudstyr</strong></a>, står vi klar til at hjælpe dig med at vælge det perfekte udstyr til din sport. Du kan kontakte os via telefon, e-mail eller komme forbi vores butik – vi har også åbent for spørgsmål på vores sociale medier, hvor du kan få et bedre indblik i vores produkter og nyheder.</p><p></p><p>Gå på opdagelse i vores udvalg, og betal sikkert med din foretrukne betalingsmetode.<br/><br/>Kontakt os, hvis du har andre spørgsmål eller brug for vejledning til at finde det rette udstyr til dit behov.</p><p></p><p></p>"
+            "heading": "Contact us",
+            "heading_size": "h1"
           }
         }
       },
       "block_order": [
-        "subheading_NgytBP",
-        "heading_hywfH7",
-        "text_pDFNdD"
+        "template--19974638960932__212a3c16-6c50-4d61-942b-fdadda48f9e7-heading-1"
       ],
       "settings": {
         "full_width": false,
-        "autoplay": true,
-        "loop": true,
-        "video": "shopify://files/videos/SCOOTWORLD.mov",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "image_size": "media--ratio-16-9",
-        "image_position": "right",
-        "image_width": 50,
-        "text_alignment": "text-left",
-        "background_color": "",
+        "enable_transparent_header": false,
+        "use_original_media_size": false,
+        "content_alignment": "md:content-middle-left",
+        "content_alignment_mobile": "content-middle-left",
+        "min_height": 440,
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 10,
+        "overlay_type": "gradient"
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "heading": "Contact form",
+        "content": "",
+        "heading_size": "h2",
+        "text_position": "left",
+        "button_style": "",
+        "show_button_icon": true,
+        "background_color": "rgba(0,0,0,0)",
         "text_color": "",
-        "heading_color": ""
+        "heading_color": "",
+        "button_background_color": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
       }
     }
   },
   "order": [
     "main",
-    "video_with_text_gFcRGU"
+    "212a3c16-6c50-4d61-942b-fdadda48f9e7",
+    "form"
   ]
 }

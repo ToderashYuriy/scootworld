@@ -9,8 +9,7 @@
  */
 {
   "settings_schema": {
-    "all": {
-    },
+    "all": {},
     "social_media": {
       "name": "Social media",
       "settings": {
@@ -362,6 +361,9 @@
         },
         "colors_alerts_danger": {
           "label": "Danger"
+        },
+        "colors_custom_badge": {
+          "label": "Custom badge"
         }
       }
     },
@@ -519,6 +521,20 @@
           "options__3": {
             "label": "Color count text"
           }
+        },
+        "product_card_size_preview": {
+          "label": "Size preview"
+        },
+        "product_card_size_option_name": {
+          "label": "Size option name",
+          "info": "Adjust this if your size option has a different name than \"Size\"."
+        },
+        "product_card_show_dynamic_checkout_in_quick_add": {
+          "label": "Show dynamic checkout buttons in quick add to cart"
+        },
+        "product_card_custom_badges": {
+          "label": "Custom badges",
+          "info": "[Click here](https://essence-docs.alloythemes.co/theme-features/custom-product-badges) to learn about configuring custom product badges."
         }
       }
     },
@@ -561,26 +577,10 @@
         "cart_free_shipping_bar_threshold": {
           "label": "Free shipping threshold"
         },
-        "cart_free_shipping_bar_threshold_dk": {
-          "label": "Free shipping threshold: Denmark "
-        },
-        "cart_free_shipping_bar_threshold_eu": {
-          "label": "Free shipping threshold: Europe"
-        },
-        "cart_free_shipping_bar_threshold_se": {
-          "label": "Free shipping threshold: Sweden"
-        },
-        "cart_free_shipping_bar_threshold_cz": {
-          "label": "Free shipping threshold: Czech"
-        },
-        "cart_free_shipping_bar_threshold_fr": {
-          "label": "Free shipping threshold: France"
-        },
-        "cart_free_shipping_bar_threshold_es": {
-          "label": "Free shipping threshold: Spain "
-        },
-          "cart_free_shipping_bar_threshold_be": {
-          "label": "Free shipping threshold: Dutch"
+        "cart_free_shipping_threshold_per_currency": {
+          "label": "Threshold per currency",
+          "info": "Use this setting to set a different free shipping threshold for specific currencies. [Learn more](https://essence-docs.alloythemes.co/theme-features/free-shipping-bar)",
+          "placeholder": "USD:100\nEUR:90\nCAD:80"
         }
       },
       "headers": {
@@ -621,6 +621,10 @@
         "color_swatch_option_names": {
           "label": "Matching option names",
           "info": "Define option names to which the color swatch variant picker will be applied. One name per line."
+        },
+        "color_swatches_enhance_visibility": {
+          "label": "Enhance visibility",
+          "info": "Adds a border to light color swatches to make them easier to see on light backgrounds."
         }
       }
     },
@@ -679,6 +683,10 @@
   },
   "sections": {
     "all": {
+      "show_dynamic_checkout_buttons": {
+        "label": "Show dynamic checkout buttons",
+        "info": "Using the payment methods available on your store, customers see their preferred option, like PayPal or Apple Pay. [Learn more](https://help.shopify.com/en/manual/online-store/dynamic-checkout)"
+      },
       "icon_width": {
         "label": "Icon width"
       },
@@ -755,7 +763,7 @@
         "label": "Link"
       },
       "button_style": {
-        "label": "Button style",
+        "label": "Style",
         "options": {
           "filled": "Filled",
           "outline": "Outline"
@@ -770,7 +778,8 @@
         "button_colors": "Button colors",
         "block": "Block",
         "content": "Content",
-        "overlay": "Overlay"
+        "overlay": "Overlay",
+        "seo": "SEO Settings"
       },
       "buttons": {
         "primary": {
@@ -816,25 +825,25 @@
       "heading_size": {
         "label": "Heading size",
         "options__0": {
-          "label": "H0"
+          "label": "3X-Large"
         },
         "options__1": {
-          "label": "H1"
+          "label": "2X-Large"
         },
         "options__2": {
-          "label": "H2"
+          "label": "X-Large"
         },
         "options__3": {
-          "label": "H3"
+          "label": "Large"
         },
         "options__4": {
-          "label": "H4"
+          "label": "Medium"
         },
         "options__5": {
-          "label": "H5"
+          "label": "Small"
         },
         "options__6": {
-          "label": "H6"
+          "label": "X-Small"
         }
       },
       "content_position": {
@@ -1063,6 +1072,35 @@
       },
       "icon_color": {
         "label": "Icon"
+      },
+      "remove_bottom_spacing": {
+        "label": "Remove bottom spacing"
+      },
+      "image": {
+        "label": "Image"
+      },
+      "image_mobile": {
+        "label": "Image (mobile)",
+        "info": "Optional"
+      },
+      "button_size": {
+        "label": "Button size",
+        "options__0": {
+          "label": "Small"
+        },
+        "options__1": {
+          "label": "Normal"
+        },
+        "options__2": {
+          "label": "Large"
+        },
+        "options__3": {
+          "label": "Extra large"
+        }
+      },
+      "heading_html_tag": {
+        "label": "Heading HTML tag",
+        "info": "The HTML tag used for the heading."
       }
     },
     "announcement-bar": {
@@ -1279,6 +1317,10 @@
             "thumbnail": {
               "label": "Thumbnail image",
               "info": "If empty, the default collection image will be used."
+            },
+            "title": {
+              "label": "Title",
+              "info": "If empty, the collection title will be used."
             }
           }
         }
@@ -1393,6 +1435,9 @@
           "settings": {
             "text_color": {
               "label": "Text"
+            },
+            "content": {
+              "label": "Content"
             }
           }
         },
@@ -1615,6 +1660,14 @@
         },
         "sku": {
           "name": "SKU"
+        },
+        "custom_badges": {
+          "name": "Custom badges",
+          "settings": {
+            "paragraph": {
+              "content": "[Click here](https://essence-docs.alloythemes.co/theme-features/custom-product-badges) to learn about configuring custom product badges."
+            }
+          }
         }
       },
       "headers": {
@@ -1683,6 +1736,24 @@
         "media_fit_height": {
           "label": "Limit media size to fit the screen",
           "info": "Ensures that the product gallery adjusts to the size of the screen, preventing media from being too tall."
+        },
+        "show_sticky_add_to_cart": {
+          "label": "Enabled"
+        },
+        "sticky_add_to_cart_position": {
+          "label": "Alignment",
+          "options__0": {
+            "label": "Left"
+          },
+          "options__1": {
+            "label": "Center"
+          },
+          "options__2": {
+            "label": "Right"
+          }
+        },
+        "header": {
+          "sticky_add_to_cart": "Sticky add to cart"
         }
       },
       "paragraph__0": {
@@ -2149,6 +2220,9 @@
             "menu": {
               "label": "Footer menu",
               "info": "Displays only top-level menu items."
+            },
+            "show_heading": {
+              "label": "Show heading"
             }
           }
         },
@@ -2336,7 +2410,8 @@
         "country_region_selector": "Country/region selector",
         "language_selector": "Language selector",
         "promo_image_1": "Promo image 1",
-        "promo_image_2": "Promo image 2"
+        "promo_image_2": "Promo image 2",
+        "search": "Search"
       },
       "settings": {
         "sticky_header_mode": {
@@ -2417,6 +2492,13 @@
         "menu_mobile": {
           "label": "Mobile menu",
           "info": "Use this to display a different menu on mobile devices. If left blank, the main menu will be used."
+        },
+        "enable_search": {
+          "label": "Enable search button"
+        },
+        "enable_h1_on_index": {
+          "label": "Enable H1 tag on homepage",
+          "info": "If enabled, an H1 tag containing the shop name will be added to the homepage. Disable this if you're adding a custom H1 tag to the homepage."
         }
       },
       "blocks": {
@@ -2456,6 +2538,9 @@
             },
             "image2_url": {
               "label": "Link"
+            },
+            "show_promo_images_on_mobile": {
+              "label": "Show promo images on mobile"
             }
           }
         }
@@ -2744,6 +2829,9 @@
         },
         "banner_spacing": {
           "label": "Minimum height"
+        },
+        "image_mobile": {
+          "label": "Image (mobile)"
         }
       },
       "name": "Collection banner"
@@ -2829,7 +2917,31 @@
           "label": "Show filter color swatches"
         }
       },
-      "name": "Collection grid"
+      "name": "Collection grid",
+      "blocks": {
+        "promo_tile": {
+          "name": "Promotion tile",
+          "settings": {
+            "position": {
+              "label": "Position in the grid",
+              "info": "Applies to the first page of results only"
+            },
+            "fill_height": {
+              "label": "Fill available height",
+              "info": "Might cause the image to be cropped"
+            },
+            "image": {
+              "info": "Portrait image recommended"
+            },
+            "button_text": {
+              "info": "If left empty, the entire tile will be clickable"
+            },
+            "hide_when_filtering": {
+              "label": "Hide when results are filtered"
+            }
+          }
+        }
+      }
     },
     "main-gift-card": {
       "settings": {
@@ -2917,10 +3029,7 @@
           "name": "Separator"
         }
       },
-      "name": "Product details",
-      "paragraph__0": {
-        "content": "To enable this block, please ensure that you have the [Shopify Product Reviews](https://apps.shopify.com/product-reviews) app installed in your store."
-      }
+      "name": "Product details"
     },
     "main-search": {
       "headers": {
@@ -3524,7 +3633,7 @@
               "label": "Hide text on mobile"
             },
             "button_text": {
-              "label": "Button label",
+              "label": "Label",
               "info": "Leaving the button label empty will make the entire slide clickable."
             },
             "button_link": {
@@ -3535,6 +3644,16 @@
             },
             "color_text": {
               "label": "Text"
+            },
+            "header": {
+              "button1": "Button 1",
+              "button2": "Button 2"
+            },
+            "button_background_color": {
+              "label": "Background"
+            },
+            "button_text_color": {
+              "label": "Label"
             }
           }
         }

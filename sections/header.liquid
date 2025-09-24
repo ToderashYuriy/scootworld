@@ -4,7 +4,7 @@
   if request.page_type == 'cart' or settings.cart_type == 'page'
     assign cart_drawer = false
   endif
-  assign usp_blocks = section.blocks | where: 'type', 'usp'
+
   assign logo_header_transparent = section.settings.logo_header_transparent | default: section.settings.logo
 
   if section.settings.enable_country_selector and localization.available_countries.size > 1
@@ -41,6 +41,12 @@
     %}
     --previous-section-bg-number: {{ bg_number }}
   }
+
+  {% if section.settings.sticky_header_mode != "disabled" %}
+    html {
+      scroll-padding-top: var(--header-height, 0px);
+    }
+  {% endif %}
 </style>
 
 <style data-transparent-header-style>
@@ -48,162 +54,10 @@
     margin-top: calc(var(--header-height) * -1);
     --allow-transparent-header-padding: calc(var(--header-height) + 1rem);
   }
-  .hide{
-    display: none
-  }
 </style>
 
 <sticky-header mode="{{ section.settings.sticky_header_mode }}">
   <height-observer variable="header-height">
-    <div class="container header__container topBarBlock">
-    <nav id="nav-top" class="{% if section.settings.show_top_bar == false %}hide{% endif %} navbar_top-sec">
-      {%- if usp_blocks -%}
-    <div class="top_leftbar {% if usp_blocks.size > 1 %}{% if section.settings.enable_usp_slider %}topBarSlider{% endif %}">
-     <div class="swiper-container {% unless section.settings.enable_usp_slider_arrows %} no-arrows{% endunless %}{% endif %}">
-       <ul
-          class="top_nav_left swiper-wrapper l4us mobile-text-center"
-          {% if section.settings.enable_usp_slider_autoplay %}
-            data-autoplay="{{ section.settings.usp_slider_autoplay_seconds | times: 1000 }}"
-          {% endif %}
-        >
-          {%- for block in usp_blocks limit: 3 -%}
-            {%- if block.settings.usp != empty -%}
-              <li class="swiper-slide" {{ block.shopify_attributes }}>
-               <span>{{ block.settings.usp | replace: '</p><p>', ' ' | remove: '<p>' | remove: '</p>' }} 
-                <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M10.5858 13.4142L7.75735 10.5858L6.34314 12L10.5858 16.2427L17.6568 9.1716L16.2426 7.75739L10.5858 13.4142Z" fill="currentColor"/></svg>
-              </span> </li>
-            {%- endif -%}
-          {%- endfor -%}
-      
-        </ul>
-          <button class="swiper-button-prev"></button>
-          <button class="swiper-button-next"></button>
-         </div>
-        </div>
-    {% comment %}  <ul class="top_nav_left l4us mobile-text-center{% if usp_blocks.size > 1 %}{% if section.settings.enable_usp_slider %} slider slider-single{% endif %}{% unless section.settings.enable_usp_slider_arrows %} no-arrows{% endunless %}{% endif %}" {% if section.settings.enable_usp_slider_autoplay %}data-autoplay={{ section.settings.usp_slider_autoplay_seconds | times: 1000 }}{% endif %}>
-          {%- for block in usp_blocks limit: 3 -%}
-            {%- if block.settings.usp != empty -%}
-              <li {{ block.shopify_attributes }}>
-                {{ block.settings.usp | replace: '</p><p>', ' ' | remove: '<p>' | remove: '</p>' }}
-              </li>
-            {%- endif -%}
-          {%- endfor -%}
-        </ul>{% endcomment %}
-      {%- endif -%}
-
-      {% assign menu_handle = 'topbar' %}
-      {% assign menu = linklists[menu_handle] %}
-      
-    
-      <ul data-type="top-nav" class="top_nav_right">
-        {% if menu %}
-        {% for link in menu.links %}
-          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
-        {% endfor %}
-    
-    {% endif %}
-        {% if section.settings.navbar_menu_item_link != empty %}<li><a href="{{ section.settings.navbar_menu_item_link }}">{{ section.settings.navbar_menu_item_text }}</a></li>{% endif %}
-
-         {%- if section.settings.enable_socials -%}
-          {%- capture 'socials' -%}
-            {%- if settings.social_instagram -%}instagram|{{settings.social_instagram}}|{{ settings.social_instagram_name }}->{%- endif -%}
-            {%- if settings.social_pinterest -%}pinterest|{{settings.social_pinterest}}|{{ settings.social_pinterest_name }}->{%- endif -%}
-            {%- if settings.social_youtube -%}youtube|{{settings.social_youtube}}|{{ settings.social_youtube_name }}->{%- endif -%}
-            {%- if settings.social_facebook -%}facebook|{{settings.social_facebook}}|{{ settings.social_facebook_name }}->{%- endif -%}
-            {%- if settings.social_twitter -%}twitter|{{settings.social_twitter}}|{{ settings.social_twitter_name }}->{%- endif -%}
-            {%- if settings.social_tiktok -%}tiktok|{{settings.social_tiktok}}|{{ settings.social_tiktok_name }}->{%- endif -%}
-            {%- if settings.social_tumblr -%}tumblr|{{settings.social_tumblr}}|{{ settings.social_tumblr_name }}->{%- endif -%}
-            {%- if settings.social_snapchat -%}snapchat|{{settings.social_snapchat}}|{{ settings.social_snapchat_name }}{%- endif -%}
-          {%- endcapture -%}
-          {%- assign socials = socials | split: "->" -%}
-          {%- if socials -%}
-            {%- liquid
-              assign first_social_info = socials | first | split: '|'
-              assign first_social_name  = first_social_info[2]
-            -%}
-            {%- if socials.size > 0 -%}
-              <li {% if socials.size > 1 %}class="sub mobile-hide"{% endif %}>
-                {%- if socials.size > 1 -%}
-                  <a href="./" class="toggle" aria-label="{{ 'general.read_more.read_more' | t }}"><i aria-hidden="true" class="icon-{{ first_social_info[0] }}"></i><span>{{ first_social_name }}</span></a>
-                  <ul>
-                    {%- for social in socials -%}
-                      {%- liquid
-                        assign social_info = social | split: '|'
-                        assign social_name = social_info[2]
-                        assign social_translation = 'socials.' | append: social_info[0]
-                      -%}
-                      <li><a aria-label="{{ social_translation | t }}" href="{{ social_info[1] }}" rel="external noopener" target="external"><i aria-hidden="true" class="icon-{{ social_info[0] }}"></i>{{ social_name }}</a></li>
-                    {%- endfor -%}
-                  </ul>
-                {%- else -%}
-                  <a href="{{ first_social_info[1] }}"><i aria-hidden="true" class="icon-{{ first_social_info[0] }}"></i><span>{{ first_social_name }}</span></a>
-                {%- endif -%}
-              </li>
-            {%- else -%}
-              {%- if shop.brand.metafields.social_links.size > 0 -%}
-                {%- liquid
-                  assign first_social = shop.brand.metafields.social_links.first
-                  assign first_social_name = first_social[1] | split: '/' | last
-                  if first_social_name == empty
-                    assign first_social_name = first_social[1] | split: '/'
-                    assign next_to_last = first_social_name.size | minus: 1
-                    assign first_social_name = first_social_name[next_to_last]
-                  endif
-                  assign first_social_name = first_social_name | remove: '.tumblr.com'
-                -%}
-                <li {% if shop.brand.metafields.social_links.size > 1 %}class="sub mobile-hide"{% endif %}>
-                  {%- if shop.brand.metafields.social_links.size.size > 1 -%}
-                    <a href="./" class="toggle" aria-label="{{ 'general.read_more.read_more' | t }}"><i aria-hidden="true" class="icon-{{ first_social[0] }}"></i><span>{{ first_social_name }}</span></a>
-                    <ul>
-                      {%- for social in shop.brand.metafields.social_links -%}
-                        {%- liquid
-                          assign social_translation = 'socials.' | append: social[0]
-                          assign social_name = social[1] | split: '/' | last
-                          if social_name == empty
-                            assign social_name = social[1] | split: '/'
-                            assign next_to_last = social_name.size | minus: 1
-                            assign social_name = social_name[next_to_last]
-                          endif
-                          assign social_name = social_name | remove: '.tumblr.com'
-                        -%}
-                        <li><a aria-label="{{ social_translation | t }}" href="{{ social[1] }}" rel="external noopener" target="external"><i aria-hidden="true" class="icon-{{ social[0] }}"></i>{{ social_name }}</a></li>
-                      {%- endfor -%}
-                    </ul>
-                  {%- else -%}
-                    <a href="{{ first_social[1] }}"><i aria-hidden="true" class="icon-{{ first_social[0] }}"></i><span>{{ first_social_name }}</span></a>
-                  {%- endif -%}
-                </li>
-              {%- endif -%}
-            {%- endif -%}
-          {%- endif -%}
-        {%- endif -%}
-        
-    {%- if section.settings.extra_image_svg or section.settings.extra_image -%}
-          {%- assign default_alt = 'header.extra_img_default_alt' | t %}
-          <li class="mobile-hide">
-            <a href="{{ section.settings.extra_image_link }}" rel="external noopener" target="external">
-              <img
-                {% if section.settings.extra_image_svg %}
-                  src="{{ section.settings.extra_image_svg }}"
-                {% else	%}
-                  srcset="{%- render 'image-srcset', image: section.settings.extra_image, max_width: 400 -%}"
-                  src="{{ section.settings.extra_image | image_url: width: section.settings.extra_image_width }}"
-                {% endif %}
-                width="{{ section.settings.extra_image_width }}"
-                height="35"
-                alt="{{ section.settings.extra_image.alt | default: default_alt | escape }}"
-              >
-            </a>
-            {% style %}
-              #nav-user > ul > li > a img {
-                width: {{ section.settings.extra_image_width }}px!important;
-              }
-            {% endstyle %}
-          </li>
-        {%- endif -%}
-      </ul>
-    </nav>
-    </div>
     <div
       class="
         header
@@ -216,20 +70,21 @@
     >
       <div class="container header__container">
         <div class="header__logo">
-          {%- if request.page_type == 'index' -%}
-            {% echo '<h2>' %}
+          {%- if request.page_type == 'index' and section.settings.enable_h1_on_index -%}
+            {% echo '<h1>' %}
           {%- endif -%}
 
-          <a data-instant href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+          <a data-instant href="{{ routes.root_url }}">
             {%- if section.settings.logo != blank -%}
+              <span class="visually-hidden">{{ shop.name }}</span>
               {% assign logo_width_2x = section.settings.logo_width | times: 2 %}
               {% assign logo_width_mobile_2x = section.settings.logo_width_mobile | times: 2 %}
               {%- capture logo_widths -%}
-              {{ section.settings.logo_width_mobile }}, {{ logo_width_mobile_2x }}, {{ section.settings.logo_width }}, {{ logo_width_2x }}
-            {%- endcapture -%}
+                {{ section.settings.logo_width_mobile }}, {{ logo_width_mobile_2x }}, {{ section.settings.logo_width }}, {{ logo_width_2x }}
+              {%- endcapture -%}
               {%- capture logo_sizes -%}
-              (min-width: 768px) {{ section.settings.logo_width }}px, {{ section.settings.logo_width_mobile }}px
-            {%- endcapture -%}
+                (min-width: 768px) {{ section.settings.logo_width }}px, {{ section.settings.logo_width_mobile }}px
+              {%- endcapture -%}
               <div class="grid">
                 {{
                   section.settings.logo
@@ -251,8 +106,8 @@
             {%- endif -%}
           </a>
 
-          {%- if request.page_type == 'index' -%}
-            {% echo '</h2>' %}
+          {%- if request.page_type == 'index' and section.settings.enable_h1_on_index -%}
+            {% echo '</h1>' %}
           {%- endif -%}
         </div>
 
@@ -326,12 +181,14 @@
           {% endif %}
 
           <div class="flex gap-3 md:gap-4">
-            <modal-trigger class="contents" target="#search-modal">
-              <a href="{{ routes.search_url }}" class="header-icon-btn">
-                <span class="sr-only">{{ 'sections.header.search' | t }}</span>
-                {% render 'icon-search' %}
-              </a>
-            </modal-trigger>
+            {% if section.settings.enable_search %}
+              <modal-trigger class="contents" target="#search-modal">
+                <a href="{{ routes.search_url }}" class="header-icon-btn">
+                  <span class="sr-only">{{ 'sections.header.search' | t }}</span>
+                  {% render 'icon-search' %}
+                </a>
+              </modal-trigger>
+            {% endif %}
 
             {% if shop.customer_accounts_enabled %}
               <a
@@ -599,85 +456,26 @@
       "default": true,
       "label": "t:sections.header.settings.enable_language_selector.label"
     },
-     {
+    {
       "type": "header",
-      "content": "Top Bar information"
+      "content": "t:sections.header.headers.search"
     },
     {
-      "id": "show_top_bar",
       "type": "checkbox",
-      "label": "Show top bar",
-      "default": true
-    },
-        {
-      "id": "enable_usp_slider",
-      "type": "checkbox",
-      "label": "Enable Slider",
-      "default": true
-    },
-    {
-      "id": "enable_usp_slider_arrows",
-      "type": "checkbox",
-      "label": "Enable arrows",
-      "default": true
-    },
-    {
-      "id": "enable_usp_slider_autoplay",
-      "type": "checkbox",
-      "label": "Enable autoplay",
-      "default": true
+      "id": "enable_search",
+      "default": true,
+      "label": "t:sections.header.settings.enable_search.label"
     },
     {
       "type": "header",
-      "content": "Socials"
+      "content": "t:sections.all.headers.seo"
     },
     {
-      "id": "enable_socials",
       "type": "checkbox",
-      "label": "Show social media accounts",
-      "info": "For more info on how to connect your social media accounts click here.",
-      "default": true
-    },
-    {
-      "type": "header",
-      "content": "Trustmark"
-    },
-    {
-      "id": "extra_image",
-      "type": "image_picker",
-      "label": "Image",
-      "info": "Max. 150 x 90px .png recommended."
-    },
-    {
-      "id": "extra_image_width",
-      "type": "range",
-      "label": "Max. image width",
-      "min": 50,
-      "max": 150,
-      "step": 5,
-      "unit": "px",
-      "default": 130
-    },
-    {
-      "id": "extra_image_svg",
-      "type": "url",
-      "label": "Use a logo in .svg format",
-      "info": "Upload an .svg file in file upload. More info on how to upload the file can be found here."
-    },
-    {
-      "id": "extra_image_link",
-      "type": "url",
-      "label": "Trustmark link"
-    },
-    {
-      "id": "navbar_menu_item_text",
-      "type": "text",
-      "label": "Extra menu item in top bar"
-    },
-    {
-      "id": "navbar_menu_item_link",
-      "type": "url",
-      "label": "Link"
+      "id": "enable_h1_on_index",
+      "label": "t:sections.header.settings.enable_h1_on_index.label",
+      "default": true,
+      "info": "t:sections.header.settings.enable_h1_on_index.info"
     }
   ],
   "blocks": [
@@ -685,6 +483,12 @@
       "type": "mega_menu",
       "name": "t:sections.header.blocks.mega_menu.name",
       "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_promo_images_on_mobile",
+          "label": "t:sections.header.blocks.mega_menu.settings.show_promo_images_on_mobile.label",
+          "default": true
+        },
         {
           "type": "text",
           "id": "menu_item",
@@ -756,20 +560,6 @@
           "label": "t:sections.header.blocks.mega_menu.settings.image2_url.label"
         }
       ]
-    },
-    {
-    "type": "usp",
-    "name": "Top Bar Information",
-    "limit": 3,
-    "settings": [
-    {
-    "id": "usp",
-    "type": "richtext",
-    "label": "Heading",
-    "info": "When the line of text is longer than a mobile screen width can handle, it will show a ‘more info’ link that opens a popup.",
-    "default": "<p>Give your customers more details about your online store</p>"
-    }
-    ]
     }
   ]
 }

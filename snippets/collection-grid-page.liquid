@@ -3,6 +3,19 @@
   capture image_sizes
     render 'collection-grid-product-card-image-sizes'
   endcapture
+
+  assign promo_tiles = section.blocks | where: 'type', 'promo_tile'
+
+  assign has_active_filters = false
+  assign filters = collection.filters | default: search.filters
+
+  for filter in filters
+    if filter.type == 'price_range' and filter.min_value.value != null or filter.max_value.value != null
+      assign has_active_filters = true
+    elsif filter.active_values.size > 0
+      assign has_active_filters = true
+    endif
+  endfor
 %}
 
 {% if current_results.size == 0 %}
@@ -18,16 +31,24 @@
     data-container-load-more
   >
     {% for item in current_results %}
+      {% liquid
+        if paginate.current_page == 1
+          assign product_index = forloop.index
+          for promo in promo_tiles
+            if promo.settings.hide_when_filtering == true and has_active_filters
+              continue
+            endif
+            if promo.settings.position == product_index
+              render 'promo-tile', block: promo, sizes: image_sizes
+            endif
+          endfor
+        endif
+      %}
+
       <li>
-         <input type="hidden" class="custom_product_data" data-product_id="{{ item.id }}" data-availability="{{ item.available }}" data-url="{{ item.url }}" data-image="{% if item.featured_image %}{{ item.featured_image | image_url: width: '430px' }}{% else %}{% endif %}" />
         {% case item.object_type %}
           {% when 'article', 'page' %}
-            {% render 'article-card',
-              card_article: item,
-              excerpt: false,
-              date: false,
-              comments: false
-            %}
+            {% render 'article-card', card_article: item, excerpt: false, date: false, comments: false %}
           {% else %}
             {% render 'product-card', card_product: item, sizes: image_sizes %}
         {% endcase %}

@@ -6,7 +6,7 @@
   if filter.presentation == 'swatch' or section.settings.enable_color_swatches and color_names contains filter.label
     assign is_color_swatch = true
     assign checkbox_class = 'color-swatch-selector'
-    assign list_class = 'list-unstyled flex flex-wrap gap-4'
+    assign list_class = 'list-unstyled flex flex-wrap gap-4 mx-1'
   elsif filter.presentation == 'image'
     assign checkbox_class = ''
     assign list_class = 'image-filter-list'
@@ -53,6 +53,7 @@
                   render 'get-color-from-name', name: value.label
                 endcapture
               endif
+              assign swatch_brightness = swatch_color | color_brightness
             %}
             <input
               type="checkbox"
@@ -66,7 +67,12 @@
             >
             <label
               for="Filter-{{ scope }}-{{ filter.param_name }}-{{ forloop.index }}"
-              class="block {% if swatch_color == blank %} color-swatch-unknown {% endif %}"
+              class="
+                block
+                {% if swatch_color == blank or swatch_brightness > 240 and settings.color_swatches_enhance_visibility %}
+                  has-swatch-border
+                {% endif %}
+              "
               title="{{ value.label | escape }}"
               {% if swatch_color != blank %}
                 style="--swatch-color: {{ swatch_color }};"

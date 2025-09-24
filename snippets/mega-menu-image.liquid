@@ -22,7 +22,7 @@
   {% endif -%}
   class="inline-block"
 >
-  <lqip-element class="inline-block relative rounded-block overflow-hidden">
+  <lqip-element class="image-loader relative rounded-block overflow-hidden">
     {{
       image
       | image_url: width: width2x
@@ -32,6 +32,6 @@
   </lqip-element>
 
   {% if heading != blank %}
-    <div class="font-bold mt-2 {{ heading_alignment | default: 'text-center' }}">{{ heading }}</div>
+    <div class="font-navigation  mt-4 {{ heading_alignment | default: 'text-center' }}">{{ heading }}</div>
   {% endif %}
 </{{ tag }}>

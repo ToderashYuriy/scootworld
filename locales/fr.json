@@ -352,7 +352,8 @@
       },
       "size_chart": "Tableau des tailles",
       "on_backorder": "En réassort",
-      "sku": "SKU: {{ sku }}"
+      "sku": "SKU: {{ sku }}",
+      "select_options": "Sélectionner les options"
     },
     "pickup_availability": {
       "view_info": {
@@ -378,7 +379,7 @@
     },
     "unavailable": "Indisponible",
     "added_to_cart": "Produit ajouté au panier",
-    "save_badge": "-{{ value }}"
+    "save_badge": "Économisez {{ value }}"
   },
   "sections": {
     "header": {
@@ -427,7 +428,7 @@
       "save_note_button": "Sauvegarder la note",
       "save_note_failed": "Une erreur s'est produite lors de l'enregistrement de la note. Veuillez réessayer.",
       "estimate_shipping": "Estimer les frais de livraison",
-      "free_shipping_message_html": "Dépensez <strong class='remaining_amount'>{{remaining}}</strong> de plus pour une livraison GRATUITE !",
+      "free_shipping_message_html": "Dépensez <strong>{{ remaining }}</strong> de plus pour une livraison GRATUITE !",
       "free_shipping_qualified_html": "Vous avez droit à une livraison <strong>GRATUITE</strong> !"
     },
     "page": {
@@ -490,55 +491,5 @@
       "send_on": "AAAA-MM-JJ",
       "send_on_label": "Envoyer le (facultatif)"
     }
-  },
-  "weekday": {
-    "Sunday": "Fils",
-    "Monday": "Toi",
-    "Tuesday": "You are",
-    "Wednesday": "Épouser",
-    "Thursday": "jeudi",
-    "Friday": "Ven",
-    "Saturday": "Assis"
-  },
-  "month": {
-    "February": "Fév.",
-    "March": "Mars",
-    "April": "Avril",
-    "May": "Peut",
-    "June": "Juin",
-    "July": "Juillet",
-    "August": "Août.",
-    "September": "Septembre",
-    "October": "Octobre.",
-    "December": "Décembre",
-    "November": "Nov."
-  },
-  "option_name": "Couleur",
-  "scooter_builder": {
-    "download": "télécharger",
-    "share": "Partie",
-    "reset": "TOUT RÉINITIALISER",
-    "total_weight": "POIDS TOTAL",
-    "total_price": "PRIX TOTAL",
-    "add_to_cart": "AJOUTER AU PANIER",
-    "heading_main": "Constructeur de scooters personnalisés",
-    "choose_title": "CHOISISSEZ LE VÔTRE",
-    "choose_description": "parfait pour la conduite dans les parcs et dans les rues",
-    "select_product": "Sélectionnez un produit",
-    "auto_added": "Ajouté automatiquement",
-    "scooter_incomplete": "Scooter incomplet !",
-    "scooter_incomplete_desc": "Êtes-vous sûr de vouloir ajouter au panier ?",
-    "go_back": "RETOUR",
-    "continue": "CONTINUE",
-    "out_of_stock_text": "Produits épuisés !",
-    "out_of_stock_desc": "Certains des articles que vous avez sélectionnés sont actuellement en rupture de stock, vous ne pourrez donc pas assembler entièrement votre scooter.",
-    "share_scooter": "PIÈCES SCOOTER",
-    "share_scooter_desc": "Utilisez le lien suivant pour partager votre scooter."
-  },
-  "shipping_notification": {
-    "on_stock": "2-4 livraison en semaine",
-    "low_stock": "3-7 livraison en semaine",
-    "low_stock2": "5-9 livraison en semaine",
-    "out_of_stock": "Épuisé"
   }
 }

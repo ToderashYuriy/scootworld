@@ -67,7 +67,8 @@
                 py-4 -my-4 text-[rgb(var(--collapsible-content-title-color))]
               "
             >
-              <span>{{ block.settings.title }}</span>
+              {% capture heading_tag %}{% render 'get-heading-tag', target: block %}{% endcapture %}
+              <{{ heading_tag }}>{{ block.settings.title }}</{{ heading_tag }}>
 
               <div class="collapse-chevron w-4 ml-6 md:ml-8 mt-2">
                 {% render 'icon-chevron' %}
@@ -122,6 +123,55 @@
           "type": "checkbox",
           "id": "open",
           "label": "t:sections.collapsible-content.blocks.block.settings.open.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.all.headers.seo"
+        },
+        {
+          "type": "select",
+          "id": "heading_html_tag",
+          "label": "t:sections.all.heading_html_tag.label",
+          "options": [
+            {
+              "value": "h1",
+              "label": "h1"
+            },
+            {
+              "value": "h2",
+              "label": "h2"
+            },
+            {
+              "value": "h3",
+              "label": "h3"
+            },
+            {
+              "value": "h4",
+              "label": "h4"
+            },
+            {
+              "value": "h5",
+              "label": "h5"
+            },
+            {
+              "value": "h6",
+              "label": "h6"
+            },
+            {
+              "value": "p",
+              "label": "p"
+            },
+            {
+              "value": "span",
+              "label": "span"
+            },
+            {
+              "value": "div",
+              "label": "div"
+            }
+          ],
+          "default": "p",
+          "info": "t:sections.all.heading_html_tag.info"
         }
       ]
     }
@@ -239,10 +289,62 @@
       "type": "color",
       "label": "t:sections.collapsible-content.settings.accordion_text_color.label",
       "id": "accordion_text_color"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.headers.seo"
+    },
+    {
+      "type": "select",
+      "id": "heading_html_tag",
+      "label": "t:sections.all.heading_html_tag.label",
+      "options": [
+        {
+          "value": "h1",
+          "label": "h1"
+        },
+        {
+          "value": "h2",
+          "label": "h2"
+        },
+        {
+          "value": "h3",
+          "label": "h3"
+        },
+        {
+          "value": "h4",
+          "label": "h4"
+        },
+        {
+          "value": "h5",
+          "label": "h5"
+        },
+        {
+          "value": "h6",
+          "label": "h6"
+        },
+        {
+          "value": "p",
+          "label": "p"
+        },
+        {
+          "value": "span",
+          "label": "span"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        }
+      ],
+      "default": "p",
+      "info": "t:sections.all.heading_html_tag.info"
     }
   ],
   "disabled_on": {
-    "groups": ["header", "custom.overlay"]
+    "groups": [
+      "header",
+      "custom.overlay"
+    ]
   },
   "presets": [
     {

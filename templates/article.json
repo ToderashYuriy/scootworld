@@ -32,15 +32,18 @@
         },
         "content": {
           "type": "content",
-          "settings": {}
+          "settings": {
+          }
         },
         "583f29df-a6ae-4ca9-8afe-88c0535c7ecb": {
           "type": "share-button",
-          "settings": {}
+          "settings": {
+          }
         },
         "4285d871-82d2-40e0-a18d-4fd71c980efa": {
           "type": "previous-next-articles",
-          "settings": {}
+          "settings": {
+          }
         },
         "1836518f-01e2-4b5b-9505-1aaf4e5bd295": {
           "type": "comments",

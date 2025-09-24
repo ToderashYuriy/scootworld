@@ -60,7 +60,7 @@ min({{ section.settings.content_width | divided_by: 2 }}px, 50vw)
                 {%- endif -%}
               {% endcapture %}
 
-              <lqip-element>
+              <lqip-element class="image-loader">
                 {{ article.image | image_url: width: 3840 | image_tag: sizes: image_sizes }}
                 {{
                   article.image
@@ -145,13 +145,13 @@ min({{ section.settings.content_width | divided_by: 2 }}px, 50vw)
                   <div class="subheading mb-4 md:mb-6 max-md:text-xs">{{ 'blogs.article.previous' | t }}</div>
 
                   {% if prev_article.image %}
-                    <div class="media {{ settings.article_card_image_ratio }} rounded-block mb-4 md:mb-6">
+                    <lqip-element class="image-loader media {{ settings.article_card_image_ratio }} rounded-block mb-4 md:mb-6">
                       {{
                         prev_article.image
                         | image_url: width: 1024
                         | image_tag: sizes: prev_next_image_sizes, loading: 'lazy', class: 'image-hover-zoom'
                       }}
-                    </div>
+                    </lqip-element>
                   {% endif %}
                 </div>
                 <h2 class="font-bold max-md:text-sm">{{ prev_article.title | escape }}</h2>
@@ -168,13 +168,13 @@ min({{ section.settings.content_width | divided_by: 2 }}px, 50vw)
                 <div class="article__image">
                   <div class="subheading mb-4 md:mb-6 max-md:text-xs">{{ 'blogs.article.next' | t }}</div>
                   {% if next_article.image %}
-                    <div class="media {{ settings.article_card_image_ratio }} rounded-block mb-4 md:mb-6">
+                    <lqip-element class="image-loader media {{ settings.article_card_image_ratio }} rounded-block mb-4 md:mb-6">
                       {{
                         next_article.image
                         | image_url: width: 1024
                         | image_tag: sizes: prev_next_image_sizes, loading: 'lazy', class: 'image-hover-zoom'
                       }}
-                    </div>
+                    </lqip-element>
                   {% endif %}
                 </div>
                 <h2 class="font-bold max-md:text-sm">{{ next_article.title | escape }}</h2>
@@ -298,42 +298,7 @@ min({{ section.settings.content_width | divided_by: 2 }}px, 50vw)
 </article>
 
 <script type="application/ld+json">
-  {
-    "@context": "http://schema.org",
-    "@type": "Article",
-    "articleBody": {{ article.content | strip_html | json }},
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": {{ request.origin | append: page.url | json }}
-    },
-    "headline": {{ article.title | json }},
-    {% if article.excerpt != blank %}
-      "description": {{ article.excerpt | strip_html | json }},
-    {% endif %}
-    {% if article.image %}
-      "image": [
-        {{ article | image_url: width: article.image.width | prepend: "https:" | json }}
-      ],
-    {% endif %}
-    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
-    "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
-    "author": {
-      "@type": "Person",
-      "name": {{ article.author | json }}
-    },
-    "publisher": {
-      "@type": "Organization",
-      {% if settings.share_image %}
-        "logo": {
-          "@type": "ImageObject",
-          "height": {{ settings.share_image.height | json }},
-          "url": {{ settings.share_image | image_url: width: settings.share_image.width | prepend: "https:" | json }},
-          "width": {{ settings.share_image.width | json }}
-        },
-      {% endif %}
-      "name": {{ shop.name | json }}
-    }
-  }
+  {{ article | structured_data }}
 </script>
 
 {% schema %}

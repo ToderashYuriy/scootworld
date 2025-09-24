@@ -27,13 +27,11 @@
 {% render 'section-bg-number-vars' %}
 {% render 'product-media' %}
 {% render 'product-info' %}
-{% render 'product-rich-snippets' %}
-{% liquid
-  assign sticky_addtocart = section.settings.enable_sticky_addtocart_bar
-%}
-{% if sticky_addtocart == true %}
-  {% render 'sticky-add-to-cart' %}
+{% if section.settings.show_sticky_add_to_cart %}
+  {% render 'product-sticky-add-to-cart' %}
 {% endif %}
+{% render 'product-rich-snippets' %}
+
 {% schema %}
 {
   "name": "t:sections.main-product.name",
@@ -151,33 +149,35 @@
       "default": true,
       "info": "t:sections.main-product.settings.media_fit_height.info"
     },
-   {
+    {
       "type": "header",
-      "content": "Sticky add to cart bar Setting"
+      "content": "t:sections.main-product.settings.header.sticky_add_to_cart"
     },
     {
       "type": "checkbox",
-      "id": "enable_sticky_addtocart_bar",
-      "label": "Enable sticky add to cart bar",
-      "default": false
+      "id": "show_sticky_add_to_cart",
+      "label": "t:sections.main-product.settings.show_sticky_add_to_cart.label",
+      "default": true
     },
     {
-      "type": "checkbox",
-      "id": "hide_quantity_box",
-      "label": "Hide quantity box",
-      "default": false
-    },
-    {
-      "type": "text",
-      "id": "promotion_text",
-      "label": "Promotion text",
-      "default" : "Special offer: Free gift with any purchase"
-    },
-    {
-      "type": "textarea",
-      "id": "payment_method_text",
-      "label": "Payment Method",
-      "default" : "Klarna ( Promote payment installsments )"
+      "type": "select",
+      "id": "sticky_add_to_cart_position",
+      "label": "t:sections.main-product.settings.sticky_add_to_cart_position.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.main-product.settings.sticky_add_to_cart_position.options__0.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.main-product.settings.sticky_add_to_cart_position.options__1.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.main-product.settings.sticky_add_to_cart_position.options__2.label"
+        }
+      ],
+      "default": "right"
     },
     {
       "type": "header",
@@ -248,6 +248,12 @@
             }
           ],
           "default": "h2"
+        },
+        {
+          "type": "text",
+          "id": "content",
+          "label": "t:sections.main-product.blocks.title.settings.content.label",
+          "default": "{{ product.title }}"
         },
         {
           "type": "color",
@@ -346,27 +352,7 @@
           "id": "use_bold_font",
           "label": "t:sections.main-product.blocks.price.settings.use_bold_font.label",
           "default": true
-        },
-        {
-      "type": "select",
-      "id": "product_font_size",
-      "label": "Font Size",
-      "default": "Medium",
-      "options": [
-        {
-          "value": "Small",
-          "label": "Small"
-        },
-        {
-          "value": "Medium",
-          "label": "Medium"
-        },
-        {
-          "value": "Large",
-          "label": "Large"
         }
-      ]
-    }
       ]
     },
     {
@@ -379,6 +365,12 @@
       "name": "t:sections.main-product.blocks.variant_picker.name",
       "limit": 1,
       "settings": [
+        {
+          "type": "checkbox",
+          "id": "hide_sold_out_variants",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.hide_sold_out_variants.label",
+          "default": false
+        },
         {
           "type": "select",
           "id": "type",
@@ -602,42 +594,6 @@
           "type": "color",
           "id": "add_to_cart_text_color",
           "label": "t:sections.main-product.blocks.complementary_products.settings.add_to_cart_text_color.label"
-        },
-        {
-          "type": "select",
-          "id": "complementary_product_price_size",
-          "label": "Price Size",
-          "options": [
-            {
-              "value": "h3",
-              "label": "H3"
-            },
-            {
-              "value": "h5",
-              "label": "H5"
-            }
-          ],
-          "default": "h5"
-        },
-        {
-          "type": "select",
-          "id": "price_alignment",
-          "label": "Price Alignment",
-          "options": [
-            {
-              "value": "align-items-top",
-              "label": "Top"
-            },
-            {
-              "value": "align-items-center",
-              "label": "Center"
-            },
-              {
-              "value": "align-items-bottom",
-              "label": "Bottom"
-            }
-          ],
-          "default": "align-items-center"
         }
       ]
     },
@@ -1108,6 +1064,17 @@
           "type": "url",
           "id": "link",
           "label": "t:sections.main-product.blocks.image.settings.link.label"
+        }
+      ]
+    },
+    {
+      "name": "t:sections.main-product.blocks.custom_badges.name",
+      "type": "custom_badges",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.custom_badges.settings.paragraph.content"
         }
       ]
     }

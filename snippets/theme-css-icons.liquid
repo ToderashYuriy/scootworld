@@ -19,6 +19,8 @@
     --svg-check: url("data:image/svg+xml,{{ icon_check | url_escape }}");
     --svg-checkbox-check: url("data:image/svg+xml,{{ icon_check | replace: "currentColor", "white" | url_escape }}");
     --svg-chevron: url("data:image/svg+xml,{{ icon_chevron | url_escape }}");
+    --svg-product-card-size-unavailable: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' version='1.1' width='30' height='30'%3E%3Cpath d='M 0,30 30,0' style='stroke:{{ settings.colors_product_card_text | url_encode }};stroke-width:1'/%3E%3Cpath d='M 0,0 30,30' style='stroke:{{ settings.colors_product_card_text | url_encode }};stroke-width:1'/%3E%3C/svg%3E");
+
 
     {% case settings.icons_line_thickness %}
       {% when "thin" %}

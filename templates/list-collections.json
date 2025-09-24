@@ -13,7 +13,9 @@
       "type": "main-list-collections",
       "settings": {
         "full_width": true,
-        "collections": [],
+        "collections": [
+
+        ],
         "grid_columns": 4,
         "grid_columns_mobile": "2",
         "style": "overlay",

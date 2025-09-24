@@ -29,7 +29,10 @@
       {{ 'customer.account.addresses' | t }}
     </a>
 
-    <a href="{{ routes.account_logout_url }}" class="styled-link flex items-center gap-2 md:gap-3 ml-auto max-md:text-sm">
+    <a
+      href="{{ routes.account_logout_url }}"
+      class="styled-link flex items-center gap-2 md:gap-3 ml-auto max-md:text-sm"
+    >
       <div class="icon-sm">
         {% render 'icon-lock' %}
       </div>

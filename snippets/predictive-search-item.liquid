@@ -20,15 +20,17 @@
     {% if skeleton %}
       <div class="skeleton w-full h-full aspect-[--product-card-image-aspect,1]"></div>
     {% elsif image %}
-      {{
-        image
-        | image_url: width: 192
-        | image_tag:
-          widths: '96, 128, 192',
-          class: 'product-thumbnail-shade rounded-block-sm w-full',
-          sizes: '(min-width: 768px) 96px, 64px',
-          loading: 'lazy'
-      }}
+      <lqip-element class="image-loader">
+        {{
+          image
+          | image_url: width: 192
+          | image_tag:
+            widths: '96, 128, 192',
+            class: 'product-thumbnail-shade rounded-block-sm w-full',
+            sizes: '(min-width: 768px) 96px, 64px',
+            loading: 'lazy'
+        }}
+      </lqip-element>
     {% else %}
       {% render 'placeholder', type: 'image', class: 'w-full placeholder rounded-block-sm' %}
     {% endif %}

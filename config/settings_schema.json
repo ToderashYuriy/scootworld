@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Essence",
-    "theme_version": "1.5.0",
+    "theme_version": "4.0.0",
     "theme_author": "Alloy Themes",
     "theme_documentation_url": "https://essence-docs.alloythemes.co/",
     "theme_support_url": "https://alloythemes.co/contact/"
@@ -270,6 +270,12 @@
         "type": "color",
         "id": "colors_product_sold_out_badge",
         "label": "t:settings_schema.colors.settings.colors_product_sold_out_badge.label",
+        "default": "#0a0b0c"
+      },
+      {
+        "type": "color",
+        "id": "colors_custom_badge",
+        "label": "t:settings_schema.colors.settings.colors_custom_badge.label",
         "default": "#0a0b0c"
       },
       {
@@ -752,8 +758,21 @@
       },
       {
         "type": "checkbox",
+        "id": "product_card_custom_badges",
+        "label": "t:settings_schema.product_card.settings.product_card_custom_badges.label",
+        "default": true,
+        "info": "t:settings_schema.product_card.settings.product_card_custom_badges.info"
+      },
+      {
+        "type": "checkbox",
         "id": "product_card_product_rating",
         "label": "t:settings_schema.product_card.settings.product_card_product_rating.label",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_size_preview",
+        "label": "t:settings_schema.product_card.settings.product_card_size_preview.label",
         "default": false
       },
       {
@@ -771,6 +790,13 @@
         "id": "product_card_show_empty_rating",
         "label": "t:settings_schema.product_card.settings.product_card_show_empty_rating.label",
         "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_show_dynamic_checkout_in_quick_add",
+        "label": "t:settings_schema.product_card.settings.product_card_show_dynamic_checkout_in_quick_add.label",
+        "info": "t:sections.all.show_dynamic_checkout_buttons.info",
+        "default": true
       },
       {
         "type": "select",
@@ -856,29 +882,12 @@
         ],
         "default": "swatch"
       },
-       {
-        "type": "text",
-        "id": "custom_delivery_free_ship",
-        "label": "Delivery free ship",
-        "default": "Kostenloser Versand"
-      },
       {
         "type": "text",
-        "id": "custom_delivery_paid_ship",
-        "label": "Delivery paid ship",
-        "default": "zzgl. 5,95 € Versand"
-      },
-      {
-        "type": "text",
-        "id": "custom_delivery_sold_out",
-        "label": "Delivery sold out",
-        "default": "Nicht auf Lager"
-      },
-      {
-        "type": "text",
-        "id": "custom_delivery",
-        "label": "Delivery text",
-        "default": "Liêferung"
+        "id": "product_card_size_option_name",
+        "label": "t:settings_schema.product_card.settings.product_card_size_option_name.label",
+        "default": "Size",
+        "info": "t:settings_schema.product_card.settings.product_card_size_option_name.info"
       }
     ]
   },
@@ -956,7 +965,7 @@
             "label": "t:settings_schema.cart.settings.added_to_cart_notification.options__1.label"
           }
         ],
-        "default": "popup"
+        "default": "drawer"
       },
       {
         "type": "select",
@@ -990,51 +999,17 @@
         "label": "t:settings_schema.cart.settings.cart_free_shipping_bar_enabled.label",
         "default": false
       },
-       {
+      {
         "type": "number",
         "id": "cart_free_shipping_bar_threshold",
         "label": "t:settings_schema.cart.settings.cart_free_shipping_bar_threshold.label"
       },
       {
-        "type": "number",
-        "id": "cart_free_shipping_bar_threshold_dk",
-        "label": "t:settings_schema.cart.settings.cart_free_shipping_bar_threshold_dk.label"
-      },
-      {
-        "type": "number",
-        "id": "cart_free_shipping_bar_threshold_eu",
-        "label": "t:settings_schema.cart.settings.cart_free_shipping_bar_threshold_eu.label"
-      },
-      {
-        "type": "number",
-        "id": "cart_free_shipping_bar_threshold_se",
-        "label": "t:settings_schema.cart.settings.cart_free_shipping_bar_threshold_se.label"
-      },
-      {
-        "type": "number",
-        "id": "cart_free_shipping_bar_threshold_cz",
-        "label": "t:settings_schema.cart.settings.cart_free_shipping_bar_threshold_cz.label"
-      },
-      {
-        "type": "number",
-        "id": "cart_free_shipping_bar_threshold_fr",
-        "label": "t:settings_schema.cart.settings.cart_free_shipping_bar_threshold_fr.label"
-      },
-      {
-        "type": "number",
-        "id": "cart_free_shipping_bar_threshold_es",
-        "label": "t:settings_schema.cart.settings.cart_free_shipping_bar_threshold_es.label"
-      },
-      {
-        "type": "number",
-        "id": "cart_free_shipping_bar_threshold_be",
-        "label": "t:settings_schema.cart.settings.cart_free_shipping_bar_threshold_be.label"
-      },
-      {
-          "type": "checkbox",
-          "id": "hide_sold_out_variants",
-          "label": "t:sections.main-product.blocks.variant_picker.settings.hide_sold_out_variants.label",
-          "default": false
+        "id": "cart_free_shipping_threshold_per_currency",
+        "type": "textarea",
+        "label": "t:settings_schema.cart.settings.cart_free_shipping_threshold_per_currency.label",
+        "placeholder": "t:settings_schema.cart.settings.cart_free_shipping_threshold_per_currency.placeholder",
+        "info": "t:settings_schema.cart.settings.cart_free_shipping_threshold_per_currency.info"
       }
     ]
   },
@@ -1092,6 +1067,13 @@
         "id": "color_swatch_option_names",
         "default": "Color\nColour",
         "info": "t:settings_schema.color_swatches.settings.color_swatch_option_names.info"
+      },
+      {
+        "type": "checkbox",
+        "id": "color_swatches_enhance_visibility",
+        "label": "t:settings_schema.color_swatches.settings.color_swatches_enhance_visibility.label",
+        "info": "t:settings_schema.color_swatches.settings.color_swatches_enhance_visibility.info",
+        "default": true
       }
     ]
   },

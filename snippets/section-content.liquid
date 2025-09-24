@@ -5,13 +5,14 @@
 {% endif %}
 
 {% if section.settings.heading != blank %}
-  <h2
+  {% capture heading_tag %}{% render 'get-heading-tag' %}{% endcapture %}
+  <{{ heading_tag }}
     class="heading {{ section.settings.heading_size }}"
     data-animation="heading"
     data-animation-group="{{ section.id }}"
   >
     {{ section.settings.heading }}
-  </h2>
+  </{{ heading_tag }}>
 {% endif %}
 
 {% if section.settings.content != blank %}
@@ -27,7 +28,7 @@
 {% if button != false and section.settings.button_text != blank %}
   <div class="button-wrapper">
     <a
-      href="{{ section.settings.button_url | default: '#' }}"
+      href="{{ section.settings.button_url | default: section.settings.link | default: '#' }}"
       class="button {{ section.settings.button_style }}"
       style="{% render 'button-vars', background: section.settings.button_background_color, text: section.settings.button_text_color %}"
       data-animation="button"

@@ -3,14 +3,9 @@
   class="no-js-hidden"
   role="status"
 >
-  {% for item in product.variants %}
-    <div
-      class="qq variant-price {% if item != product.selected_or_first_available_variant %} hidden{% endif %}"
-      data-variant-id="{{ item.id }}" data-variant-info
-    >
-      {% render 'price', product: product, use_variant: item, show_badges: true, font_size: section.blocks %}
-    </div>
-  {% endfor %}
+  <div class="variant-price">
+    {% render 'price', product: product, use_variant: product.selected_or_first_available_variant, show_badges: true %}
+  </div>
 </div>
 
 {% if block.settings.show_taxes_notice %}

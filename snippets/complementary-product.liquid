@@ -22,15 +22,17 @@
     <div class="media media--contain w-16 md:w-20 shrink-0 rounded-block-xs">
       {% if product %}
         {% if product.featured_image %}
-          {{
-            product.featured_image
-            | image_url: width: 160
-            | image_tag:
-              widths: '80, 160',
-              class: 'product-thumbnail-shade',
-              sizes: '(min-width: 768px) 80px, 64px',
-              fetchpriority: 'low'
-          }}
+          <lqip-element class="image-loader">
+            {{
+              product.featured_image
+              | image_url: width: 160
+              | image_tag:
+                widths: '80, 160',
+                class: 'product-thumbnail-shade',
+                sizes: '(min-width: 768px) 80px, 64px',
+                fetchpriority: 'low'
+            }}
+          </lqip-element>
         {% else %}
           {% render 'placeholder', type: 'image' %}
         {% endif %}
@@ -57,32 +59,21 @@
       {% endif %}
     </div>
   </div>
-  <quick-add-button  handle="{{ product.handle }}">
-        <button aria-label="Add to cart" class="
-            button button-primary p-0 w-9 h-9  bottom-2 right-2 rounded-full z-10
-            lg:bottom-4 lg:right-4
-            lg:w-10 lg:h-10
-          ">
-         <div class="icon-sm">
-        {% render 'icon-cart' %}
-      </div>
-        </button>
-      </quick-add-button>
-  
- {% comment %} <quick-add-button
+
+  <quick-add-button
     class="contents"
-    variant-id="{{ product.first_available_variant.id }}"
+    {% if product.has_only_default_variant or product.variants.size == 1 %}
+      variant-id="{{ product.first_available_variant.id }}"
+    {% endif %}
     handle="{{ product.handle }}"
   >
     <button
-      class="btn button button-light complementary-product__button-add-to-cart p-0 w-9 h-9 md:w-10 md:h-10 rounded-full"
+      class="button button-light complementary-product__button-add-to-cart p-0 w-9 h-9 md:w-10 md:h-10 rounded-full"
       aria-label="{{ 'accessibility.add_to_cart' | t }}"
     >
       <div class="icon-sm">
         {% render 'icon-cart' %}
       </div>
     </button>
-    
-  </quick-add-button> {% endcomment %} 
+  </quick-add-button>
 </div>
-  

@@ -8,29 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "weekday": {
-    "Sunday": "Sun",
-    "Monday": "Mon",
-    "Tuesday": "Tue",
-    "Wednesday": "Wed",
-    "Thursday": "Thur",
-    "Friday": "Fri",
-    "Saturday": "Sat"
-  },
-  "month": {
-    "January": "Jän.",
-    "February": "Feb.",
-    "March": "März.",
-    "April": "Apr.",
-    "May": "Mai",
-    "June": "Juni",
-    "July": "Juli",
-    "August": "Aug.",
-    "September": "Sept.",
-    "October": "Okt.",
-    "November": "Nov.",
-    "December": "Dez."
-  },
   "general": {
     "submit": "Submit",
     "continue_shopping": "Continue shopping",
@@ -64,14 +41,7 @@
       "login_form_error": "Wrong password!",
       "login_form_submit": "Enter",
       "admin_link_html": "Are you the store owner? <a href=\"/admin\" class=\"link underlined-link\">Log in here</a>",
-      "powered_by_shopify_html": "This shop will be powered by {{ shopify }}",
-      "join_button": "Join the waiting list for Black Week!",
-      "the_only_sales": "BLACK WEEK - THE BIGGEST SALE OF THE YEAR!",
-      "black_friday_in": "BLACK WEEK STARTS IN",
-      "days": "D",
-      "hours": "H",
-      "minutes": "M",
-      "seconds": "S"
+      "powered_by_shopify_html": "This shop will be powered by {{ shopify }}"
     },
     "dialog": {
       "close": "Close",
@@ -101,8 +71,7 @@
   },
   "blogs": {
     "tags": {
-      "all": "All posts",
-      "no_posts_in_tag": "No posts found in this tag."
+      "all": "All posts"
     },
     "article": {
       "author": "{{ author }}",
@@ -383,7 +352,8 @@
       },
       "size_chart": "Size chart",
       "on_backorder": "On backorder",
-      "sku": "SKU: {{ sku }}"
+      "sku": "SKU: {{ sku }}",
+      "select_options": "Select options"
     },
     "pickup_availability": {
       "view_info": {
@@ -415,7 +385,6 @@
     "header": {
       "account": "Account",
       "cart": "Cart",
-      "extra_img_default_alt": "Header extra image",
       "search": "Search",
       "login": "Login",
       "menu": "Menu"
@@ -459,7 +428,7 @@
       "save_note_button": "Save note",
       "save_note_failed": "An error occured while saving the order note. Please try again.",
       "estimate_shipping": "Estimate shipping",
-      "free_shipping_message_html": "Spend <strong class='remaining_amount'>{{remaining}}</strong> more for FREE delivery!",
+      "free_shipping_message_html": "Spend <strong>{{ remaining }}</strong> more for FREE delivery!",
       "free_shipping_qualified_html": "You have qualified for <strong>FREE</strong> delivery!"
     },
     "page": {
@@ -522,34 +491,5 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
-  },
-  "scooter_builder": {
-    "download": "Download",
-    "share": "Share",
-    "reset": "RESET ALL",
-    "total_weight": "TOTAL WEIGHT",
-    "total_price": " TOTAL PRICE",
-    "add_to_cart": "ADD TO CART",
-    "heading_main": "Custom Scooter Builder",
-    "choose_title": "CHOOSE YOUR",
-    "choose_description": "perfectly suited to both park & street riding",
-    "select_product": "Select Product",
-    "auto_added": "Automatically added",
-    "scooter_incomplete": "Scooter Incomplete!",
-    "scooter_incomplete_desc": "Are you sure you want to add to cart?",
-    "go_back": "GO BACK",
-    "continue": "CONTINUE",
-    "out_of_stock_text": "Products out of stock!",
-    "out_of_stock_desc": "Some of the items you've selected are currently out of stock, so you won't be able to fully assemble your scooter.",
-    "share_scooter": "SHARE SCOOTER",
-    "share_scooter_desc": "Use the following link to share your scooter."
-  },
-  "shipping_notification": {
-    "on_stock": "2-4 weekday delivery",
-    "low_stock": "3-7 weekday delivery",
-    "low_stock2": "5-9 weekday delivery",
-    "out_of_stock": "Sold out",
-    "gift_card_message": "Get Now"
-  },
-  "option_name": "Color"
+  }
 }

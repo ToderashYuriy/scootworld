@@ -59,22 +59,30 @@
         {% if section.settings.image %}
           {% if section.settings.image_mobile %}
             {% assign image_class = 'max-md:hidden' %}
-            {{
-              section.settings.image_mobile
-              | image_url: width: 1536
-              | image_tag: widths: '420, 840, 1072, 1304, 1536', loading: 'lazy', sizes: image_sizes, class: 'md:hidden'
-            }}
+            <lqip-element class="image-loader md:hidden">
+              {{
+                section.settings.image_mobile
+                | image_url: width: 1536
+                | image_tag:
+                  widths: '420, 840, 1072, 1304, 1536',
+                  loading: 'lazy',
+                  sizes: image_sizes,
+                  class: 'md:hidden'
+              }}
+            </lqip-element>
           {% endif %}
 
-          {{
-            section.settings.image
-            | image_url: width: 3840
-            | image_tag:
-              widths: '768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3840',
-              loading: 'lazy',
-              sizes: image_sizes,
-              class: image_class
-          }}
+          <lqip-element class="image-loader {{ image_class }}">
+            {{
+              section.settings.image
+              | image_url: width: 3840
+              | image_tag:
+                widths: '768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3840',
+                loading: 'lazy',
+                sizes: image_sizes,
+                class: image_class
+            }}
+          </lqip-element>
         {% else %}
           {% render 'placeholder', type: 'lifestyle-1', class: 'placeholder--dark' %}
         {% endif %}
@@ -270,6 +278,55 @@
       "type": "color",
       "label": "t:sections.image-hotspots.settings.popover_text_color.label",
       "id": "popover_text_color"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.headers.seo"
+    },
+    {
+      "type": "select",
+      "id": "heading_html_tag",
+      "label": "t:sections.all.heading_html_tag.label",
+      "options": [
+        {
+          "value": "h1",
+          "label": "h1"
+        },
+        {
+          "value": "h2",
+          "label": "h2"
+        },
+        {
+          "value": "h3",
+          "label": "h3"
+        },
+        {
+          "value": "h4",
+          "label": "h4"
+        },
+        {
+          "value": "h5",
+          "label": "h5"
+        },
+        {
+          "value": "h6",
+          "label": "h6"
+        },
+        {
+          "value": "p",
+          "label": "p"
+        },
+        {
+          "value": "span",
+          "label": "span"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        }
+      ],
+      "default": "p",
+      "info": "t:sections.all.heading_html_tag.info"
     }
   ],
   "blocks": [
@@ -333,7 +390,10 @@
     }
   ],
   "disabled_on": {
-    "groups": ["header", "custom.overlay"]
+    "groups": [
+      "header",
+      "custom.overlay"
+    ]
   },
   "presets": [
     {

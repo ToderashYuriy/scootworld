@@ -1,19 +1,19 @@
-<modal-trigger class="contents" target="#size-chart-modal-{{ block.id }}">
+<modal-trigger class="contents" target="#size-chart-modal-{{ product.id }}">
   <a
     href="{{ block.settings.size_chart_page.url }}"
     class="ms-auto styled-link text-foreground/75 text-xs md:text-sm inline-flex gap-1.5 items-center"
   >
-     <div class="w-4">
-     {% render 'icon-size-chart' %}
+    <div class="w-4">
+      {% render 'icon-size-chart' %}
     </div>
-    <span style="margin-left:5px">
+    <span>
       {{ 'products.product.size_chart' | t }}
     </span>
   </a>
 </modal-trigger>
 
 <modal-drawer
-  id="size-chart-modal-{{ block.id }}"
+  id="size-chart-modal-{{ product.id }}"
   append-to-body
   position="right"
   class="contents modal modal-drawer modal-drawer--lg"

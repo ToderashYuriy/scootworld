@@ -9,20 +9,17 @@
   {% if media_count > 0 %}
     <mini-gallery class="md:hidden">
       {% for item in product.media %}
-        {% liquid
-          if item.id == featured_media.id
-            assign img_class = 'product-thumbnail-shade rounded-block'
-          else
-            assign img_class = 'product-thumbnail-shade rounded-block hidden'
-          endif
-        %}
-
-        {{ item | image_url: width: 200 | image_tag: class: img_class, data-media-id: item.id }}
+        <lqip-element
+          data-media-id="{{ item.id }}"
+          class="image-loader {% if item.id != featured_media.id %} hidden {% endif %}"
+        >
+          {{ item | image_url: width: 200 | image_tag: class: 'product-thumbnail-shade rounded-block' }}
+        </lqip-element>
       {% endfor %}
     </mini-gallery>
   {% endif %}
 
-  <div>
+  <div class="flex flex-col justify-center">
     {% if vendor_block %}
       <div class="product-vendor mb-1 md:mb-2 text-foreground/75 tracking-wider text-xs md:text-sm">
         {{ product.vendor }}
@@ -33,7 +30,10 @@
       {{ product.title }}
     </a>
 
-    <div class="product-price mt-4 {% if price_block.settings.use_bold_font %} bold {% endif %}">
+    <div
+      class="product-price mt-4 {% if price_block.settings.use_bold_font %} bold {% endif %}"
+      data-variant-info="quick-add-price"
+    >
       {% render 'product-page-price', product: product, block: price_block %}
     </div>
   </div>

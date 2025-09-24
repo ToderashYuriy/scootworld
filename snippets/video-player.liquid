@@ -52,7 +52,7 @@
 
   {% if video != blank %}
     <template>
-      {% if background == true %}
+      {% if background == true and natural_size != true %}
         <div class="fit-cover" style="--aspect-ratio: {{ video.aspect_ratio }}">
           {{ video | video_tag: image_size: '480x' }}
         </div>

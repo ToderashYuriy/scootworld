@@ -41,14 +41,7 @@
       "login_form_error": "¡Contraseña incorrecta!",
       "login_form_submit": "Entrar",
       "admin_link_html": "¿Eres el propietario de la tienda? <a href=\"/admin\" class=\"link underlined-link\">Inicia sesión aquí</a>",
-      "powered_by_shopify_html": "Esta tienda estará potenciada por {{ shopify }}",
-      "join_button": "¡Apúntate en la lista de espera para Black Week!",
-      "the_only_sales": "BLACK WEEK - ¡LA MAYOR REBAJA DEL AÑO!",
-      "black_friday_in": "BLACK WEEK COMIENZA EN",
-      "days": "D",
-      "hours": "H",
-      "minutes": "M",
-      "seconds": "S"
+      "powered_by_shopify_html": "Esta tienda estará potenciada por {{ shopify }}"
     },
     "dialog": {
       "close": "Cerrar",
@@ -357,9 +350,10 @@
         "one": "{{ count }} color disponible",
         "other": "{{ count }} colores disponibles"
       },
-      "size_chart": "Guía de tallas",
+      "size_chart": "Carta del tamaño",
       "on_backorder": "Bajo pedido",
-      "sku": "SKU: {{ sku }}"
+      "sku": "SKU: {{ sku }}",
+      "select_options": "Seleccionar opciones"
     },
     "pickup_availability": {
       "view_info": {
@@ -385,7 +379,7 @@
     },
     "unavailable": "No disponible",
     "added_to_cart": "Producto añadido al carrito",
-    "save_badge": "-{{ value }}"
+    "save_badge": "Ahorra {{ value }}"
   },
   "sections": {
     "header": {
@@ -434,7 +428,7 @@
       "save_note_button": "Guardar nota",
       "save_note_failed": "Ocurrió un error al guardar la nota del pedido. Por favor, inténtalo de nuevo.",
       "estimate_shipping": "Estimar envío",
-      "free_shipping_message_html": "Gasta <strong class='remaining_amount'>{{remaining}}</strong> más para obtener ¡entrega GRATIS!",
+      "free_shipping_message_html": "Gasta <strong>{{ remaining }}</strong> más para obtener ¡entrega GRATIS!",
       "free_shipping_qualified_html": "Has calificado para la entrega <strong>GRATIS</strong>!"
     },
     "page": {
@@ -497,35 +491,5 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Enviar en (opcional)"
     }
-  },
-  "weekday": {
-    "Sunday": "Dom",
-    "Monday": "Lun",
-    "Tuesday": "Mart",
-    "Wednesday": "Miér",
-    "Thursday": "Jue",
-    "Friday": "Vier",
-    "Saturday": "Sáb"
-  },
-  "month": {
-    "January": "Ene.",
-    "February": "Feb.",
-    "March": "Marz.",
-    "April": "Abr.",
-    "May": "Mayo",
-    "June": "Jun.",
-    "July": "Jul.",
-    "August": "Ago.",
-    "September": "Sept.",
-    "October": "Oct.",
-    "November": "Nov.",
-    "December": "Dic."
-  },
-  "option_name": "Color",
-  "shipping_notification": {
-    "on_stock": "Entrega 2 - 4 días laborables",
-    "low_stock": "Entrega 3-7 días laborables",
-    "low_stock2": "Entrega 5-9 días laborables",
-    "out_of_stock": "Agotado"
   }
 }

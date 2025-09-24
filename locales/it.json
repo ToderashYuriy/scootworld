@@ -352,7 +352,8 @@
       },
       "size_chart": "Tabella di formato",
       "on_backorder": "In riordino",
-      "sku": "SKU: {{ sku }}"
+      "sku": "SKU: {{ sku }}",
+      "select_options": "Seleziona opzioni"
     },
     "pickup_availability": {
       "view_info": {
@@ -427,7 +428,7 @@
       "save_note_button": "Salva nota",
       "save_note_failed": "Si è verificato un errore durante il salvataggio della nota d'ordine. Per favore, riprova.",
       "estimate_shipping": "Stima spedizione",
-      "free_shipping_message_html": "Spendi ancora <strong class='remaining_amount'>{{remaining}}</strong> per la consegna GRATUITA!",
+      "free_shipping_message_html": "Spendi ancora <strong>{{ remaining }}</strong> per la consegna GRATUITA!",
       "free_shipping_qualified_html": "Hai diritto alla consegna <strong>GRATUITA</strong>!"
     },
     "page": {

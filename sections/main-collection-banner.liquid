@@ -12,9 +12,9 @@
 
 {% render 'section-bg-number-vars', bg_number: bg_number %}
 
-{%
-  render 'page-banner',
+{% render 'page-banner',
   image: image,
+  image_mobile: section.settings.image_mobile,
   heading: collection.title,
   content: collection.description,
   background_color: section.settings.background_color,
@@ -32,7 +32,7 @@
   heading_size: section.settings.heading_size,
   show_heading: section.settings.show_collection_title,
   show_content: section.settings.show_collection_description,
-  show_image: section.settings.show_collection_image,
+  show_image: section.settings.show_collection_image
 %}
 
 {% schema %}
@@ -83,6 +83,11 @@
       "id": "image",
       "label": "t:sections.main-collection-banner.settings.image.label",
       "info": "t:sections.main-collection-banner.settings.image.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sections.main-collection-banner.settings.image_mobile.label"
     },
     {
       "type": "range",
@@ -268,8 +273,56 @@
         }
       ],
       "default": "solid"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.headers.seo"
+    },
+    {
+      "type": "select",
+      "id": "heading_html_tag",
+      "label": "t:sections.all.heading_html_tag.label",
+      "options": [
+        {
+          "value": "h1",
+          "label": "h1"
+        },
+        {
+          "value": "h2",
+          "label": "h2"
+        },
+        {
+          "value": "h3",
+          "label": "h3"
+        },
+        {
+          "value": "h4",
+          "label": "h4"
+        },
+        {
+          "value": "h5",
+          "label": "h5"
+        },
+        {
+          "value": "h6",
+          "label": "h6"
+        },
+        {
+          "value": "p",
+          "label": "p"
+        },
+        {
+          "value": "span",
+          "label": "span"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        }
+      ],
+      "default": "h1",
+      "info": "t:sections.all.heading_html_tag.info"
     }
   ]
 }
-
 {% endschema %}

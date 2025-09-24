@@ -15,13 +15,14 @@
         "4b0e6fb0-d2b1-4aaf-b9a4-874fe9b01a56": {
           "type": "heading",
           "settings": {
-            "heading": "Oversigt",
+            "heading": "Summary",
             "heading_size": "h4"
           }
         },
         "76f0998a-7fb2-4f09-82b1-e872d2b6a878": {
           "type": "free_shipping_bar",
-          "settings": {}
+          "settings": {
+          }
         },
         "f9be1730-8650-49f1-9b01-f29726e91d5e": {
           "type": "totals",
@@ -32,12 +33,13 @@
         },
         "1aefc2c3-1341-4830-b785-f60c4e04ac07": {
           "type": "shipping_estimator",
-          "disabled": true,
-          "settings": {}
+          "settings": {
+          }
         },
         "43802bd7-5fb9-4cc4-9984-1b388883bf3f": {
           "type": "cart_note",
-          "settings": {}
+          "settings": {
+          }
         },
         "e0dc43fd-ae20-4b7d-a8bb-39017f8ffccd": {
           "type": "checkout_button",
@@ -57,7 +59,6 @@
         "e0dc43fd-ae20-4b7d-a8bb-39017f8ffccd"
       ],
       "settings": {
-        "show_vendor": true,
         "text_alignment": "text-center",
         "background_color": "rgba(0,0,0,0)",
         "text_color": "",
@@ -66,68 +67,9 @@
         "summary_text_color": "",
         "summary_heading_color": ""
       }
-    },
-    "17447248179c8d3d66": {
-      "type": "apps",
-      "blocks": {
-        "viabill_payments_cart_viabill_LcUa79": {
-          "type": "shopify://apps/viabill-payments/blocks/cart-viabill/5457af53-9c77-4948-b937-9e9ed304071d",
-          "settings": {
-            "margin_left": 0,
-            "margin_top": 0,
-            "margin_right": 0,
-            "margin_bottom": 0,
-            "div_width": "auto",
-            "div_height": "auto",
-            "pricetag_country": "auto"
-          }
-        }
-      },
-      "block_order": [
-        "viabill_payments_cart_viabill_LcUa79"
-      ],
-      "settings": {
-        "full_width": true,
-        "remove_horizontal_space": false,
-        "remove_vertical_space": false,
-        "background_color": "",
-        "text_color": ""
-      }
-    },
-    "recently_viewed_products_NyzJwG": {
-      "type": "recently-viewed-products",
-      "settings": {
-        "full_width": true,
-        "carousel": true,
-        "products_count": 15,
-        "grid_columns": 5,
-        "grid_columns_mobile": "2",
-        "subheading": "",
-        "heading": "Senest sete produkter",
-        "heading_size": "h3",
-        "content": "",
-        "text_alignment": "text-left",
-        "background_color": "",
-        "text_color": "",
-        "heading_color": ""
-      }
-    },
-    "custom_liquid_qwgCwW": {
-      "type": "custom-liquid",
-      "settings": {
-        "full_width": true,
-        "remove_horizontal_space": false,
-        "remove_vertical_space": false,
-        "custom_liquid": "<script>(function(){var o=document.createElement('script');o.type='text/javascript';o.async=true;o.src='https://pricetag.viabill.com/script/NcnaS9UIZFc%3D';var s=document.getElementsByTagName('script')[0];s.parentNode.insertBefore(o,s);})();</script>",
-        "background_color": "",
-        "text_color": ""
-      }
     }
   },
   "order": [
-    "main-cart",
-    "17447248179c8d3d66",
-    "recently_viewed_products_NyzJwG",
-    "custom_liquid_qwgCwW"
+    "main-cart"
   ]
 }

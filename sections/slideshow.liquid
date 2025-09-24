@@ -174,34 +174,38 @@
               {% endcapture %}
 
               {% if block.settings.mobile_image %}
-                <picture class="md:hidden">
-                  <source
-                    srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
-                    media="(min-width: 768px)"
-                  >
-                  {{
-                    block.settings.mobile_image
-                    | image_url: width: 1536
-                    | image_tag:
-                      widths: '420, 840, 1072, 1304, 1536',
-                      sizes: image_sizes,
-                      loading: loading,
-                      fetchpriority: fetchpriority
-                  }}
-                </picture>
-                <picture class="max-md:hidden">
-                  <source
-                    srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
-                    media="not all and (min-width: 768px)"
-                  >
-                  {{ image }}
-                </picture>
+                <lqip-element class="image-loader md:hidden">
+                  <picture>
+                    <source
+                      srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+                      media="(min-width: 768px)"
+                    >
+                    {{
+                      block.settings.mobile_image
+                      | image_url: width: 1536
+                      | image_tag:
+                        widths: '420, 840, 1072, 1304, 1536',
+                        sizes: image_sizes,
+                        loading: loading,
+                        fetchpriority: fetchpriority
+                    }}
+                  </picture>
+                </lqip-element>
+                <lqip-element class="image-loader max-md:hidden">
+                  <picture>
+                    <source
+                      srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+                      media="not all and (min-width: 768px)"
+                    >
+                    {{ image }}
+                  </picture>
+                </lqip-element>
               {% else %}
-                {{ image }}
+                <lqip-element class="image-loader absolute inset-0">{{ image }}</lqip-element>
               {% endif %}
 
             {% else %}
-              {% render 'placeholder', type: 'lifestyle-1', class: 'placeholder--dark' %}
+              {% render 'placeholder', type: 'lifestyle-1', text_color: block.settings.color_text %}
             {% endif %}
           </div>
         {% endif %}
@@ -239,7 +243,8 @@
 
               {%- unless block.settings.heading == empty -%}
                 <split-lines class="{{ block.settings.heading_size }}" data-slide-animation-element>
-                  <div>{{ block.settings.heading }}</div>
+                  {% capture heading_tag %}{% render 'get-heading-tag', target: block %}{% endcapture %}
+                  <{{ heading_tag }}>{{ block.settings.heading }}</{{ heading_tag }}>
                 </split-lines>
               {%- endunless -%}
 
@@ -258,11 +263,30 @@
               {%- endunless -%}
 
               {%- unless block.settings.button_text == empty -%}
-                <div
-                  class="inline-flex mt-6 md:mt-8 pb-2 -mb-2"
-                  data-slide-animation-element
-                >
-                  {% render 'button', section: block %}
+                <div class="slide-buttons">
+                  <div
+                    class="pb-2 -mb-2"
+                    data-slide-animation-element
+                  >
+                    {% render 'button', target: block %}
+                  </div>
+
+                  {%- unless block.settings.button2_text == empty -%}
+                    <div
+                      class="pb-2 -mb-2"
+                      data-slide-animation-element
+                    >
+                      {% render 'button',
+                        defaults: false,
+                        link: block.settings.button2_link,
+                        text: block.settings.button2_text,
+                        style: block.settings.button2_style,
+                        text_color: block.settings.button2_text_color,
+                        background_color: block.settings.button2_background_color,
+                        size: block.settings.button_size
+                      %}
+                    </div>
+                  {%- endunless -%}
                 </div>
               {%- endunless -%}
             </div>
@@ -656,6 +680,34 @@
           "label": "t:sections.slideshow.blocks.slide.settings.hide_text_on_mobile.label"
         },
         {
+          "type": "select",
+          "id": "button_size",
+          "label": "t:sections.all.button_size.label",
+          "options": [
+            {
+              "value": "text-xs md:text-sm",
+              "label": "t:sections.all.button_size.options__0.label"
+            },
+            {
+              "value": "text-sm md:text-base",
+              "label": "t:sections.all.button_size.options__1.label"
+            },
+            {
+              "value": "text-base md:text-lg",
+              "label": "t:sections.all.button_size.options__2.label"
+            },
+            {
+              "value": "text-lg md:text-h5",
+              "label": "t:sections.all.button_size.options__3.label"
+            }
+          ],
+          "default": "text-sm md:text-base"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.slideshow.blocks.slide.settings.header.button1"
+        },
+        {
           "type": "url",
           "id": "button_link",
           "label": "t:sections.slideshow.blocks.slide.settings.button_link.label"
@@ -684,6 +736,56 @@
           "default": ""
         },
         {
+          "type": "color",
+          "label": "t:sections.slideshow.blocks.slide.settings.button_background_color.label",
+          "id": "button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "t:sections.slideshow.blocks.slide.settings.button_text_color.label",
+          "id": "button_text_color"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.slideshow.blocks.slide.settings.header.button2"
+        },
+        {
+          "type": "url",
+          "id": "button2_link",
+          "label": "t:sections.slideshow.blocks.slide.settings.button_link.label"
+        },
+        {
+          "type": "text",
+          "id": "button2_text",
+          "label": "t:sections.slideshow.blocks.slide.settings.button_text.label"
+        },
+        {
+          "type": "select",
+          "id": "button2_style",
+          "label": "t:sections.all.button_style.label",
+          "options": [
+            {
+              "value": "",
+              "label": "t:sections.all.button_style.options.filled"
+            },
+            {
+              "value": "button-outline",
+              "label": "t:sections.all.button_style.options.outline"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "color",
+          "label": "t:sections.slideshow.blocks.slide.settings.button_background_color.label",
+          "id": "button2_background_color"
+        },
+        {
+          "type": "color",
+          "label": "t:sections.slideshow.blocks.slide.settings.button_text_color.label",
+          "id": "button2_text_color"
+        },
+        {
           "type": "header",
           "content": "t:sections.slideshow.headers.colors"
         },
@@ -698,16 +800,6 @@
           "id": "color_text",
           "label": "t:sections.slideshow.blocks.slide.settings.color_text.label",
           "default": "#FFFFFF"
-        },
-        {
-          "type": "color",
-          "label": "t:sections.all.button_background_color.label",
-          "id": "button_background_color"
-        },
-        {
-          "type": "color",
-          "label": "t:sections.all.button_text_color.label",
-          "id": "button_text_color"
         },
         {
           "type": "color",
@@ -744,12 +836,64 @@
             }
           ],
           "default": "solid"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.all.headers.seo"
+        },
+        {
+          "type": "select",
+          "id": "heading_html_tag",
+          "label": "t:sections.all.heading_html_tag.label",
+          "options": [
+            {
+              "value": "h1",
+              "label": "h1"
+            },
+            {
+              "value": "h2",
+              "label": "h2"
+            },
+            {
+              "value": "h3",
+              "label": "h3"
+            },
+            {
+              "value": "h4",
+              "label": "h4"
+            },
+            {
+              "value": "h5",
+              "label": "h5"
+            },
+            {
+              "value": "h6",
+              "label": "h6"
+            },
+            {
+              "value": "p",
+              "label": "p"
+            },
+            {
+              "value": "span",
+              "label": "span"
+            },
+            {
+              "value": "div",
+              "label": "div"
+            }
+          ],
+          "default": "p",
+          "info": "t:sections.all.heading_html_tag.info"
         }
       ]
     }
   ],
   "disabled_on": {
-    "groups": ["header", "custom.overlay"]
+    "groups": [
+      "header",
+      "custom.overlay"
+    ]
   },
   "presets": [
     {

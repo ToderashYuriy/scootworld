@@ -44,7 +44,16 @@
 
 
   {% if settings.image_background_shade_product_gallery %}
-    .product-gallery-shade, .pswp__img {
+    .product-gallery-shade::after {
+      content: '';
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: black;
+      opacity: calc(1.0 - var(--image-background-shade));
+    }
+
+    .pswp__img {
       filter: brightness(var(--image-background-shade));
     }
   {% endif %}

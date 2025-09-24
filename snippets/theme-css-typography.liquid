@@ -29,12 +29,15 @@
       {% when "body_bold" %}
         --navigation-font-family: var(--font-body-family);
         --navigation-font-weight: var(--font-body-weight-bold);
+        --navigation-font-style: var(--font-body-style);
       {% when "heading" %}
         --navigation-font-family: var(--font-heading-family);
         --navigation-font-weight: var(--font-heading-weight);
+        --navigation-font-style: var(--font-heading-style);
       {% else %}
         --navigation-font-family: var(--font-body-family);
         --navigation-font-weight: var(--font-body-weight);
+        --navigation-font-style: var(--font-body-style);
     {% endcase %}
 
     --navigation-text-transform: {{ settings.type_navigation_text_style }};
@@ -43,12 +46,15 @@
       {% when "body_bold" %}
         --button-font-family: var(--font-body-family);
         --button-font-weight: var(--font-body-weight-bold);
+        --button-font-style: var(--font-body-style);
       {% when "heading" %}
         --button-font-family: var(--font-heading-family);
         --button-font-weight: var(--font-heading-weight);
+        --button-font-style: var(--font-heading-style);
       {% else %}
         --button-font-family: var(--font-body-family);
         --button-font-weight: var(--font-body-weight);
+        --button-font-style: var(--font-body-style);
     {% endcase %}
 
     --button-text-transform: {{ settings.type_button_text_style }};
@@ -57,12 +63,15 @@
       {% when "body_bold" %}
         --label-font-family: var(--font-body-family);
         --label-font-weight: var(--font-body-weight-bold);
+        --label-font-style: var(--font-body-style);
       {% when "heading" %}
         --label-font-family: var(--font-heading-family);
         --label-font-weight: var(--font-heading-weight);
+        --label-font-style: var(--font-heading-style);
       {% else %}
         --label-font-family: var(--font-body-family);
         --label-font-weight: var(--font-body-weight);
+        --label-font-style: var(--font-body-style);
     {% endcase %}
 
     --label-text-transform: {{ settings.type_label_text_style }};

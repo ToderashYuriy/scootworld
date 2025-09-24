@@ -17,9 +17,10 @@
 {% unless product.has_only_default_variant %}
   <variant-picker
     id="variant-picker-{{ section.id }}"
-    class="no-js-hidden max-md:text-sm"
+    class="no-js-hidden max-md:text-sm {% if block.settings.hide_sold_out_variants %} hide-sold-out-variants {% endif %}"
     data-section="{{ section.id }}"
     data-url="{{ product.url }}"
+    data-variant-info="variant-picker"
     {% if update_url == false %}
       data-update-url="false"
     {% endif %}
@@ -35,19 +36,19 @@
 
       {% if block.settings.size_chart_page != blank and block.settings.size_chart_option_name == option.name %}
         {% capture size_chart_link %}
-          {% render 'size-chart-modal', block: block %}
+          {% render 'size-chart-modal', block: block, product: product %}
         {% endcapture %}
       {% else %}
         {% assign size_chart_link = null %}
       {% endif %}
 
       {% if type == 'radio' or type == 'radio-image' or type == 'radio-swatch' %}
-        <fieldset class="mb-8" data-option-group>
+        <fieldset class="mb-6" data-option-group>
           {% if type == 'radio-image' or type == 'radio-swatch' %}
             <div class="flex items-center mb-3 md:mb-4">
               <div class="flex items-center gap-2">
-                <div class="label label-product-info ggg m-0">
-                  {{ 'option_name' | t: option_name: option.name }}
+                <div class="label label-product-info m-0">
+                  {{ option.name -}}
                   <span>:</span>
                 </div>
                 <div class="text-xs md:text-sm" data-option-group-selected-value-label>{{ option.selected_value }}</div>
@@ -56,7 +57,7 @@
             </div>
           {% else %}
             <div class="flex items-center mb-3 md:mb-4">
-              <legend class="label label-product-info s22">{{ option.name }}</legend>
+              <legend class="label label-product-info">{{ option.name }}</legend>
               {{ size_chart_link }}
             </div>
           {% endif %}
@@ -65,16 +66,16 @@
             class="
               variant-radios variant-radios--{{ block.settings.block_style }}
               {% if block.settings.block_style_rounded %} variant-radios--rounded {% endif %}
-              {% if type == 'radio-swatch' %} gap-4 {% endif %}
+              {% if type == 'radio-swatch' %} gap-4 m-1 {% endif %}
             "
           >
             {% render 'product-variant-options', product: product, option: option, block: block, type: type %}
           </div>
         </fieldset>
       {% elsif type == 'dropdown' %}
-        <div class="mb-8">
+        <div class="mb-6">
           <div class="flex items-center mb-3 md:mb-4">
-            <label class="label label-product-info s33">
+            <label class="label label-product-info">
               {{ option.name }}
             </label>
 

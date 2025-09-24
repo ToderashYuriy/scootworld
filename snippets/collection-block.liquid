@@ -48,23 +48,21 @@
     {{ block.shopify_attributes }}
     {{ attrs }}
   >
-    <div
-      class="media {{ aspect_ratio }} image-hover-zoom"
+    <lqip-element
+      class="image-loader media {{ aspect_ratio }} image-hover-zoom"
     >
       {% if collection_image != null %}
-        <lqip-element>
-          {{
-            collection_image
-            | image_url: width: 1920
-            | image_tag: widths: '360, 480, 640, 800, 1080, 1360, 1920', sizes: sizes, loading: 'lazy'
-          }}
-          {{ collection_image | image_url: width: 20 | image_tag: class: 'media-lq-placeholder', fetchpriority: 'low' }}
-        </lqip-element>
+        {{
+          collection_image
+          | image_url: width: 1920
+          | image_tag: widths: '360, 480, 640, 800, 1080, 1360, 1920', sizes: sizes, loading: 'lazy'
+        }}
+        {{ collection_image | image_url: width: 20 | image_tag: class: 'media-lq-placeholder', fetchpriority: 'low' }}
       {% elsif collection == null %}
         {% capture placeholder_type %}collection-{{ index | modulo: 6 | plus: 1 }}{% endcapture %}
         {% render 'placeholder', type: placeholder_type %}
       {% endif %}
-    </div>
+    </lqip-element>
 
     <div class="collection-block__overlay">
       <div
@@ -73,7 +71,7 @@
           {% if columns_mobile == '2' %} max-sm:text-sm {% endif %}
         "
       >
-        {{ collection.title | default: 'Collection' }}
+        {{ title | default: collection.title | default: 'Collection' }}
       </div>
     </div>
   </a>
@@ -86,30 +84,28 @@
     {{ block.shopify_attributes }}
     {{ attrs }}
   >
-    <div class="media {{ aspect_ratio }} rounded-block">
+    <lqip-element class="image-loader media {{ aspect_ratio }} rounded-block">
       {% if collection_image != null %}
-        <lqip-element>
-          {{
-            collection_image
-            | image_url: width: 1920
-            | image_tag:
-              sizes: sizes,
-              widths: '360, 480, 640, 800, 1080, 1360, 1920',
-              loading: 'lazy',
-              class: 'collection-image-shade image-hover-zoom'
-          }}
-          {{ collection_image | image_url: width: 20 | image_tag: class: 'media-lq-placeholder', fetchpriority: 'low' }}
-        </lqip-element>
+        {{
+          collection_image
+          | image_url: width: 1920
+          | image_tag:
+            sizes: sizes,
+            widths: '360, 480, 640, 800, 1080, 1360, 1920',
+            loading: 'lazy',
+            class: 'collection-image-shade image-hover-zoom'
+        }}
+        {{ collection_image | image_url: width: 20 | image_tag: class: 'media-lq-placeholder', fetchpriority: 'low' }}
       {% elsif collection == null %}
         {% capture placeholder_type %}collection-{{ index | modulo: 6 | plus: 1 }}{% endcapture %}
         {% render 'placeholder', type: placeholder_type, class: 'placeholder image-hover-zoom' %}
       {% endif %}
-    </div>
+    </lqip-element>
 
     <div
       class="collection-block__label heading mt-6 md:mt-8 {{ heading_size }} {{ content_alignment }}"
     >
-      {{ collection.title | default: 'Collection' }}
+      {{ title | default: collection.title | default: 'Collection' }}
     </div>
   </a>
 {% endif %}

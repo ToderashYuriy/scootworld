@@ -352,7 +352,8 @@
       },
       "size_chart": "Maattabel",
       "on_backorder": "In nabestelling",
-      "sku": "SKU: {{ sku }}"
+      "sku": "SKU: {{ sku }}",
+      "select_options": "Opties selecteren"
     },
     "pickup_availability": {
       "view_info": {
@@ -378,7 +379,7 @@
     },
     "unavailable": "Niet beschikbaar",
     "added_to_cart": "Product toegevoegd aan winkelwagen",
-    "save_badge": "-{{ value }}"
+    "save_badge": "Bespaar {{ value }}"
   },
   "sections": {
     "header": {
@@ -427,8 +428,8 @@
       "save_note_button": "Notitie opslaan",
       "save_note_failed": "Er is een fout opgetreden bij het opslaan van de bestelnotitie. Probeer het opnieuw.",
       "estimate_shipping": "Verzendkosten schatten",
-      "free_shipping_message_html": "Besteed nog <strong class='remaining_amount'>{{remaining}}</strong> meer voor GRATIS bezorging!",
-      "free_shipping_qualified_html": "U komt in aanmerking voor <strong>GRATIS</strong> bezorging!"
+      "free_shipping_message_html": "Besteed nog <strong>{{ remaining }}</strong> meer voor GRATIS levering!",
+      "free_shipping_qualified_html": "U komt in aanmerking voor <strong>GRATIS</strong> levering!"
     },
     "page": {
       "title": "Paginatitel"
@@ -490,12 +491,5 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Verstuur op (optioneel)"
     }
-  },
-  "option_name": "Kleur",
-  "shipping_notification": {
-    "on_stock": "2-4 weekdag levering",
-    "low_stock": "3-7 weekdag levering",
-    "low_stock2": "5-9 weekdag levering",
-    "out_of_stock": "Niet voorradig"
   }
 }

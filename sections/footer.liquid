@@ -11,7 +11,9 @@
             class="footer-block--links styled-links"
             {{ block.shopify_attributes }}
           >
-            <p class="font-bold mb-4">{{ block.settings.heading | default: block.settings.menu.title }}</p>
+            {% if block.settings.show_heading %}
+              <p class="font-bold mb-4">{{ block.settings.heading | default: block.settings.menu.title }}</p>
+            {% endif %}
             <ul class="flex flex-col gap-3">
               {% for link in block.settings.menu.links %}
                 <li>
@@ -106,50 +108,26 @@
   <hr class="border-separator -mx-co mt-8 md:mt-12">
 
   <div class="footer__bottom items-center">
-{%- if section.settings.show_payment %}
-  <ul class="flex flex-wrap items-center justify-center gap-2" role="list">
-    <li>
-      {{ 'visa' | payment_type_svg_tag: class: 'payment-icon' }}
-    </li>
-    <li>
-      {{ 'master' | payment_type_svg_tag: class: 'payment-icon' }}
-    </li>
-    <li>
-      {{ 'paypal' | payment_type_svg_tag: class: 'payment-icon' }}
-    </li>
-    <li>
-      {{ 'apple_pay' | payment_type_svg_tag: class: 'payment-icon' }}
-    </li>
-    <li>
-      {{ 'google_pay' | payment_type_svg_tag: class: 'payment-icon' }}
-    </li>
-    <li>
-      {{ 'shopify_pay' | payment_type_svg_tag: class: 'payment-icon' }}
-    </li>
-    <li>
-      {{ 'klarna' | payment_type_svg_tag: class: 'payment-icon' }}
-    </li>
-    <li>
-      {{ 'mobilepay' | payment_type_svg_tag: class: 'payment-icon' }}
-    </li>
-    <li>
-      {{ 'anyday' | payment_type_svg_tag: class: 'payment-icon' }}
-    </li>
-    <li>
-      {{ 'viabill' | payment_type_svg_tag: class: 'payment-icon' }}
-    </li>
-  </ul>
-{% endif %}
+    {%- if section.settings.show_payment %}
+      <ul class="flex flex-wrap items-center justify-center gap-2" role="list">
+        {% for type in shop.enabled_payment_types %}
+          <li>
+            {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
     <p class="text-foreground text-sm text-opacity-50 ml-0 xl:ml-auto">
       <span>
         &copy; {{ 'now' | date: '%Y' }}
         {{ shop.name | link_to: routes.root_url }},
       </span>
+      <span>{{ powered_by_link }}</span>
     </p>
   </div>
 </div>
 
-  
 {% schema %}
 {
   "name": "t:sections.footer.name",
@@ -233,6 +211,12 @@
       "type": "links",
       "name": "t:sections.footer.blocks.links.name",
       "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_heading",
+          "label": "t:sections.footer.blocks.links.settings.show_heading.label",
+          "default": true
+        },
         {
           "type": "text",
           "id": "heading",
