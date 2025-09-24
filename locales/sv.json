@@ -1,0 +1,162 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "templates": {
+    "contact": {
+      "form": {
+        "name": "Namn",
+        "email": "E-mail",
+        "comment": "Kommentar",
+        "send": "Skicka ett meddelande",
+        "post_success": "Tack för att du kontaktar oss. Vi återkommer till dig så snart som möjligt."
+      }
+    },
+    "404": {
+      "title": "Sidan hittades inte"
+    }
+  },
+  "weekday": {
+    "Sunday": "Sön",
+    "Monday": "Mån",
+    "Tuesday": "Tis",
+    "Wednesday": "Ons",
+    "Thursday": "Tors",
+    "Friday": "Fre",
+    "Saturday": "Lör"
+  },
+  "sections": {
+    "cart": {
+      "title": "Korg",
+      "order_summary": "{{ count }} Artikel",
+      "remove": "Ta bort",
+      "weight": "Vikt",
+      "subtotal": "Totalt belopp",
+      "total": "Totalt",
+      "note": "Notering för din beställning",
+      "checkout": "Gå till betalning",
+      "view_cart": "Visa korg",
+      "empty": "Din korg är tom",
+      "cart_error": "Det uppstod ett fel när du uppdaterade din korg. Vänligen försök igen.",
+      "cart_quantity_error_html": "Du kan kun lägga {{ quantity }} av denna vara i din varukorg.",
+      "item_count": {
+        "one": "{{ count }} artikel",
+        "other": "{{ count }} artiklar"
+      },
+      "taxes_and_shipping_at_checkout": "Skatt och frakt beräknas i kassan",
+      "headings": {
+        "product": "Produkt",
+        "price": "Pris",
+        "total": "Totalt",
+        "quantity": "Antal",
+        "image": "Produktbild",
+        "remove": "Ta bort"
+      },
+      "update_quantities": "Uppdatera kvantitet",
+      "add_note": "Lägg till ordernotering",
+      "edit_note": "Redigera ordernota",
+      "save_note_button": "Gem not",
+      "estimate_shipping": "Beräknad frakt",
+      "free_shipping_message_html": "Spendera <strong class='remaining_amount'>{{remaining}}</strong> mer för GRATIS leverans!",
+      "free_shipping_qualified_html": "Du har kvalificerat dig för <strong>GRATIS</strong>-leverans!"
+    },
+    "shipping_estimator": {
+      "title": "Beräkna frakt",
+      "country": "Land",
+      "province": "Stat/provins",
+      "zipcode": "Postnummer",
+      "get_estimate": "Få en kostnadsberäkning",
+      "error": "Ett fel inträffade vid beräkningen av fraktkostnader.",
+      "no_rates": "Inga fraktpriser hittades för denna plats."
+    },
+    "privacy_banner": {
+      "accept": "Acceptera",
+      "decline": "Avvisa"
+    },
+    "header": {
+      "cart": "Korg"
+    }
+  },
+  "products": {
+    "facets": {
+      "filter_and_sort_button": "Filtrera och sortera",
+      "from": "Fra",
+      "max_price": "Det högsta priset är {{ price }}",
+      "reset": "Återställ",
+      "sort_by_label": "Sortera efter",
+      "to": "Till",
+      "apply": "Använd",
+      "filters_drawer_button": "Filter",
+      "filters_drawer_title": "Filter",
+      "clear_all": "Rensa alla",
+      "clear_filter": "Ta bort filter"
+    },
+    "product": {
+      "add_to_cart": "Lägg i korgen",
+      "sold_out": "Slutsåld",
+      "product_variants": "Produktvarianter",
+      "write_review": "Skriv en recension",
+      "low_stock": {
+        "one": "Endast 1 kvar",
+        "other": "Endast {{ count }} kvar"
+      },
+      "in_stock": "I lager",
+      "size_chart": "Storleksguide"
+    },
+    "price": {
+      "from_price_html": "Från {{ price }}",
+      "regular_price": "Normalpris",
+      "sale_price": "Försäljningspris",
+      "unit_price": "Enhetspris"
+    },
+    "quantity": {
+      "label": "Antal"
+    },
+    "unavailable": "Ej tillgänglig",
+    "added_to_cart": "Produkt tillagd i korgen",
+    "save_badge": "Spara {{ value }}"
+  },
+  "gift_cards": {
+    "issued": {
+      "how_to_use_gift_card": "Använd presentkortet online eller QR-kod i butik",
+      "title": "Ditt presentkort",
+      "remaining_balance": "Återstående balans",
+      "shop_link": "Besök webbplatsen",
+      "add_to_apple_wallet": "Lägg till i Apple Wallet",
+      "copy_code": "Kopiera kod",
+      "print": "Utskrift",
+      "expiration_date": "Utgår {{ expires_on }}",
+      "expired": "Utgått"
+    }
+  },
+  "general": {
+    "continue_shopping": "Fortsätt handla"
+  },
+  "newsletter": {
+    "email": "E-mail",
+    "button_label": "Anmäl dig",
+    "success": "Tack för att du anmälde dig!"
+  },
+  "option_name": "färg",
+  "month": {
+    "March": "Mars"
+  },
+  "recipient": {
+    "form": {
+      "checkbox": "Jag skulle vilja skicka den som en present",
+      "email_label": "Mottagarens e-post",
+      "name_label": "Mottagarens namn (valfritt)",
+      "name": "Namn",
+      "message_label": "Meddelande (valfritt)",
+      "message": "Meddelande",
+      "max_characters": "{{ max_chars }} max antal tecken",
+      "send_on_label": "Skicka detta datum"
+    }
+  }
+}

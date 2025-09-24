@@ -1,0 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "full_width": true,
+        "content_width": "normal",
+        "content_text_size": "prose md:prose-lg",
+        "heading_size": "h1",
+        "heading_alignment": "text-center",
+        "background_color": "#252525",
+        "text_color": "",
+        "heading_color": "#ffffff"
+      }
+    },
+    "video_with_text_gFcRGU": {
+      "type": "video-with-text",
+      "blocks": {
+        "subheading_NgytBP": {
+          "type": "subheading",
+          "settings": {
+            "text": "SCOOTWORLD"
+          }
+        },
+        "heading_hywfH7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Adresse & åbningstider",
+            "heading_size": "h2"
+          }
+        },
+        "text_pDFNdD": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Bådehavnsgade 4<br/>2450 København SV<br/>Danmark</p><p>Man - Fre: 11.00 - 17.00<br/>Lørdag: 10.00 - 14.00</p><p>+45 70 26 79 79<br/>info@scootworld.dk</p><p></p><p>Har du brug for hjælp til at finde det rette actionsportudstyr? Uanset om det er <a href=\"/collections/trick-lobehjul\" title=\"Trick Løbehjul\"><strong>trick løbehjul</strong></a>, <a href=\"/collections/rulleskojter\" title=\"Rulleskøjter\"><strong>rulleskøjter</strong></a>, <a href=\"/collections/skateboards\" title=\"Skateboards\"><strong>skateboard</strong></a> eller <a href=\"/collections/beskyttelse\" title=\"Beskyttelse\"><strong>beskyttelsesudstyr</strong></a>, står vi klar til at hjælpe dig med at vælge det perfekte udstyr til din sport. Du kan kontakte os via telefon, e-mail eller komme forbi vores butik – vi har også åbent for spørgsmål på vores sociale medier, hvor du kan få et bedre indblik i vores produkter og nyheder.</p><p></p><p>Gå på opdagelse i vores udvalg, og betal sikkert med din foretrukne betalingsmetode.<br/><br/>Kontakt os, hvis du har andre spørgsmål eller brug for vejledning til at finde det rette udstyr til dit behov.</p><p></p><p></p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_NgytBP",
+        "heading_hywfH7",
+        "text_pDFNdD"
+      ],
+      "settings": {
+        "full_width": false,
+        "autoplay": true,
+        "loop": true,
+        "video": "shopify://files/videos/SCOOTWORLD.mov",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "image_size": "media--ratio-16-9",
+        "image_position": "right",
+        "image_width": 50,
+        "text_alignment": "text-left",
+        "background_color": "",
+        "text_color": "",
+        "heading_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "video_with_text_gFcRGU"
+  ]
+}

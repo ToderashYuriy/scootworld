@@ -1,0 +1,100 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "custom.overlay",
+  "name": "Overlay",
+  "sections": {
+    "cart-modal": {
+      "type": "cart-modal",
+      "settings": {
+        "show_tax_and_shipping_message": false,
+        "show_cart_note": true,
+        "show_shipping_estimator": true,
+        "show_view_cart_button": true,
+        "show_checkout_button": true,
+        "product_recommendations_heading": "Du vil måske også kunne lide",
+        "product_recommendations": [],
+        "view_cart_background_color": "",
+        "view_cart_text_color": "",
+        "checkout_background_color": "",
+        "checkout_text_color": ""
+      }
+    },
+    "search-modal": {
+      "type": "search-modal",
+      "settings": {
+        "heading": "Søg i vores skateshop",
+        "popular_searches_heading": "Populære søgninger",
+        "popular_searches": "ScootWorld Bars"
+      }
+    },
+    "privacy-banner": {
+      "type": "privacy-banner",
+      "disabled": true,
+      "settings": {
+        "banner_position": "bottom_center",
+        "content": "<p>We use cookies and similar technologies to provide the best online shopping experience. <a href=\"/policies/privacy-policy\" title=\"Privacy Policy\">Privacy Policy</a></p>"
+      }
+    },
+    "newsletter-popup": {
+      "type": "newsletter-popup",
+      "blocks": {
+        "1b4d46d9-2f37-4ac0-9be7-29d338a58486": {
+          "type": "heading",
+          "settings": {
+            "heading": "Skriv dig op til vores nyhedsbrev",
+            "heading_size": "h4"
+          }
+        },
+        "84e6d811-dc50-4fe7-93f7-2081d916ce31": {
+          "type": "signup_form",
+          "settings": {
+            "button_text": "Tilmeld",
+            "button_style": "",
+            "button_background_color": "rgba(0,0,0,0)",
+            "button_text_color": ""
+          }
+        },
+        "66d9d86c-df31-42c4-a6bc-68fa85bf71a9": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Tilmeld dig vores nyhedsbrev, og vær den første til at få besked om nye produkter, gode tilbud og meget mere.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "1b4d46d9-2f37-4ac0-9be7-29d338a58486",
+        "84e6d811-dc50-4fe7-93f7-2081d916ce31",
+        "66d9d86c-df31-42c4-a6bc-68fa85bf71a9"
+      ],
+      "disabled": true,
+      "settings": {
+        "guest_only": true,
+        "homepage_only": false,
+        "delay": 5,
+        "frequency": 30,
+        "image": "shopify://shop_images/Email_popup.jpg",
+        "image_size": 180,
+        "image_position": "left",
+        "text_alignment": "text-left",
+        "popup_position": "newsletter-modal--bottom-left",
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "heading_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "cart-modal",
+    "search-modal",
+    "privacy-banner",
+    "newsletter-popup"
+  ]
+}

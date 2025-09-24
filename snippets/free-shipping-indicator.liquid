@@ -1,0 +1,116 @@
+{% if settings.cart_free_shipping_bar_enabled %}
+  {% assign country_code = localization.market.handle %}
+  {% assign locale_code = localization.language.iso_code %}
+  {% assign free_shipping_threshold = 0 %}
+
+  {% if locale_code == 'en' %}
+    {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_eu %}
+  {% else %}
+    {% case country_code %}
+      {% when 'sverige' %}
+        {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_se %}
+      {% when 'dk' %}
+        {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_dk %}
+      {% when 'tjekkiet' %}
+       {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_cz %}
+     {% when 'frankrig' %}
+       {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_fr %}
+      {% when 'spanien' %}
+       {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_es %}
+      {% when 'belgien' %}
+      {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_be %}
+    {% endcase %}
+  {% endif %}
+
+  {% liquid
+    assign cart_total = cart.total_price | divided_by: 100.0
+    assign remaining = free_shipping_threshold | minus: cart_total
+    assign remaining_text = remaining | money_without_currency
+  %}
+
+  <div id="{{ country_code }}" localcode="{{ locale_code  }}" free="{{ free_shipping_threshold }}" class="free-shipping-indicator max-md:text-sm {{ class }}" {{ attrs }}>
+    <div>
+      {% if cart_total < free_shipping_threshold %}
+        {{ 'sections.cart.free_shipping_message_html' | t: remaining: remaining }}
+      {% else %}
+        {{ 'sections.cart.free_shipping_qualified_html' | t }}
+      {% endif %}
+    </div>
+
+    <div class="progress-bar mt-2 {{ cart_total }}">
+      {% assign progress_width = cart_total | times: 100 | divided_by: free_shipping_threshold %}
+      <div
+        class="progress-bar-inner"
+        style="width: {{ progress_width | round: 2 }}%;"
+      ></div>
+    </div>
+  </div>
+{% endif %}
+
+{% comment %}
+  {% capture currencyString %}{{ shop.money_format }}{% endcapture %}
+  {% assign tempArray = currencyString | split: '{' %}
+  {% assign currencySymbol = tempArray.first %}
+
+  <div class="free-shipping-indicator max-md:text-sm {{ class }}" {{ attrs }}>
+      <div class="not-qualified">
+        {{ 'sections.cart.free_shipping_message_html' | t }}
+      </div>
+      <div class="qualified">
+        {{ 'sections.cart.free_shipping_qualified_html' | t }}
+      </div>
+
+    <div class="progress-bar mt-2">
+      <div
+        class="progress-bar-inner"
+        style="width: {{ cart_total | times: 100.0 | divided_by: free_shipping_threshold }}%;"
+      ></div>
+    </div>
+  </div>
+
+  <style>
+    .not-qualified {
+      display: none;
+    }
+    .qualified {
+      display: none;
+    }
+  </style>
+
+  <script>
+     let user_country = localStorage.getItem('user_country') || '';
+     let free_shipping_threshold = 0;
+     switch(user_country){
+       case 'SE':
+         free_shipping_threshold = {{ settings.cart_free_shipping_bar_threshold_se }};
+         break;
+       case 'DK':
+         free_shipping_threshold = {{ settings.cart_free_shipping_bar_threshold_dk }};
+         break;
+       default:
+         free_shipping_threshold = {{ settings.cart_free_shipping_bar_threshold_eu }};
+         break;
+     }
+
+     let cart_total = {{ total_price | divided_by: 100.0 | json }};
+     let remaining = free_shipping_threshold - cart_total;
+     let remaining_text = remaining > 0 ? remaining.toFixed(2) : '0.00';
+
+    document.querySelector('.progress-bar-inner').style.width = (cart_total / free_shipping_threshold * 100) + '%';
+
+    if(remaining > 0){
+      let remaining_amount_div = document.querySelector('.remaining_amount');
+      let nq = document.querySelector('.not-qualified');
+      if (remaining_amount_div) {
+          remaining_amount_div.textContent =  `{{ currencySymbol }}` + remaining;
+      }
+      if (nq) {
+        console.log(remaining);
+          nq.style.display = remaining > 0 ? 'block' : 'none';
+      }
+    }else{
+      let qualified_div = document.querySelector('.qualified');
+      qualified_div.style.display = 'block';
+    }
+  </script>
+{% endcomment %}

@@ -1,0 +1,162 @@
+{% liquid
+  assign type = settings.product_card_color_display
+  assign color_names = settings.color_swatch_option_names | newline_to_br | strip_newlines | split: '<br />'
+  assign color_option = null
+
+  for option in product.options_with_values
+    if color_names contains option.name
+      assign color_option = option
+    endif
+  endfor
+
+  if color_option == null
+    continue
+  endif
+%}
+
+{% case type %}
+  {% when 'count' %}
+    {% assign color_count = color_option.values | size %}
+    <div class="text-foreground/75">
+      {{ 'products.product.colors_count_text' | t: count: color_count }}
+    </div>
+  {% when 'swatch' %}
+    <product-card-swatches class="flex flex-wrap items-center gap-4">
+      {% assign swatches_shown = 0 %}
+      {% for color_value in color_option.values %}
+        {% if swatches_shown < 4 %}
+          {% liquid
+            capture swatch_color
+              render 'get-color-from-name', name: color_value
+            endcapture
+
+            assign matching_variant = null
+            assign backup_variant = null
+
+            for variant in product.variants
+              assign adjusted_position = color_option.position | minus: 1
+              if variant.options[adjusted_position] == color_value
+                if backup_variant == null
+                  assign backup_variant = variant
+                endif
+                if variant.available
+                  assign matching_variant = variant
+                  break
+                endif
+              endif
+            endfor
+
+            if matching_variant == null
+              assign matching_variant = backup_variant
+            endif
+          %}
+
+          <div class="color-swatch-selector">
+            <input
+              type="radio"
+              id="{{ section.id }}-{{ matching_variant.id }}"
+              name="{{ section.id }}-{{ product.id }}-color"
+              value="{{ color_value | escape }}"
+              class="peer visually-hidden"
+              data-url="{{ matching_variant.url }}"
+              data-variant-id="{{ matching_variant.id }}"
+            >
+            <label
+              for="{{ section.id }}-{{ matching_variant.id }}"
+              class="block p-2 -m-2 {% if swatch_color == blank %} color-swatch-unknown {% endif %}"
+              title="{{ color_value | escape }}"
+              {% if swatch_color != blank %}
+                style="--swatch-color: {{ swatch_color }};"
+              {% endif %}
+            >
+              <div class="inner"></div>
+            </label>
+
+            {% if matching_variant.featured_image %}
+              <template id="{{ section.id }}-{{ matching_variant.id }}-image-template">
+                {{
+                  matching_variant.featured_image
+                  | image_url: width: 1440
+                  | image_tag:
+                    widths: '360, 450, 540, 630, 720, 900, 1050, 1200, 1320, 1440',
+                    sizes: sizes,
+                    class: 'product-card__image product-thumbnail-shade'
+                }}
+              </template>
+            {% endif %}
+          </div>
+          {% assign swatches_shown = swatches_shown | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+
+      {% assign remaining_colors = color_option.values.size | minus: swatches_shown %}
+      {% if swatches_shown > 0 and remaining_colors > 0 %}
+        <a href="{{ product.url }}" class="text-foreground/75 hover:underline">+{{ remaining_colors }}</a>
+      {% endif %}
+    </product-card-swatches>
+
+  {% when 'image' %}
+    <product-card-swatches class="flex gap-2 md:gap-3 items-center">
+      {% assign swatches_shown = 0 %}
+      {% for color_value in color_option.values %}
+        {% if swatches_shown < 3 %}
+          {% liquid
+            assign matching_variant = null
+            assign backup_variant = null
+    
+            for variant in product.variants
+              assign adjusted_position = color_option.position | minus: 1
+              if variant.options[adjusted_position] == color_value
+                if backup_variant == null
+                  assign backup_variant = variant
+                endif
+                if variant.available
+                  assign matching_variant = variant
+                  break
+                endif
+              endif
+            endfor
+    
+            if matching_variant == null
+              assign matching_variant = backup_variant
+            endif
+          %}
+    
+          {% if matching_variant != null and matching_variant.featured_image != null %}
+            <div class="variant-radio-image w-8 md:w-12">
+              <input
+                type="radio"
+                id="{{ section.id }}-{{ matching_variant.id }}"
+                name="{{ section.id }}-{{ product.id }}-color"
+                value="{{ color_value | escape }}"
+                class="peer visually-hidden"
+                data-url="{{ matching_variant.url }}"
+                data-variant-id="{{ matching_variant.id }}"
+              >
+              <label
+                class="media w-full"
+                for="{{ section.id }}-{{ matching_variant.id }}"
+              >
+                {{- matching_variant.featured_image | image_url: width: 128 | image_tag: loading: 'lazy' -}}
+              </label>
+              <template id="{{ section.id }}-{{ matching_variant.id }}-image-template">
+                {{
+                  matching_variant.featured_image
+                  | image_url: width: 1440
+                  | image_tag:
+                    widths: '360, 450, 540, 630, 720, 900, 1050, 1200, 1320, 1440',
+                    sizes: sizes,
+                    class: 'product-card__image product-thumbnail-shade'
+                }}
+              </template>
+            </div>
+            {% assign swatches_shown = swatches_shown | plus: 1 %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      {% assign remaining_colors = color_option.values.size | minus: swatches_shown %}
+      {% if swatches_shown > 0 and remaining_colors > 0 %}
+        <a href="{{ product.url }}" class="text-foreground/75 hover:underline ml-1">+{{ remaining_colors }}</a>
+      {% endif %}
+    </product-card-swatches>
+{% endcase %}

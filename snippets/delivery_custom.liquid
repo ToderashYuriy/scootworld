@@ -1,0 +1,314 @@
+{% comment %}
+  {% assign timestamp = 1724052085 %}
+  {% assign timestamp = timestamp | plus: 0 %}
+  {% assign timestamp = 'now' | date: '%s' %}
+{% endcomment %}
+
+{% assign timestamp = 'now' | date: '%s' %}
+{% assign timestamp = timestamp | plus: 0 %}
+
+{% assign dayNum = timestamp | date: '%u' %}
+{% assign dayNum = dayNum | plus: 0 %}
+
+{% comment %}
+  {% assign free_shipping_amount = settings.free_shipping_amount | plus: 0 %}
+{% endcomment %}
+
+{% assign free_shipping_amount = settings.cart_free_shipping_bar_threshold | plus: 0 %}
+
+{% assign one_day = 86400 %}
+
+{% comment %}
+  Calculating delivery days based on the current day while skipping weekends.
+{% endcomment %}
+{% if dayNum == 1 %}
+  {% assign day_1 = one_day %}
+  {% assign day_2 = one_day | times: 4 %}
+  {% assign day_3 = one_day | times: 4 %}
+  {% assign day_4 = one_day | times: 6 %}
+  {% assign day_5 = one_day | times: 7 %}
+  {% assign day_6 = one_day | times: 10 %}
+{% elsif dayNum == 2 %}
+  {% assign day_1 = one_day %}
+  {% assign day_2 = one_day | times: 3 %}
+  {% assign day_3 = one_day | times: 4 %}
+  {% assign day_4 = one_day | times: 6 %}
+  {% assign day_5 = one_day | times: 7 %}
+  {% assign day_6 = one_day | times: 10 %}
+{% elsif dayNum == 3 %}
+  {% assign day_1 = one_day %}
+  {% assign day_2 = one_day | times: 5 %}
+  {% assign day_3 = one_day | times: 5 %}
+  {% assign day_4 = one_day | times: 7 %}
+  {% assign day_5 = one_day | times: 11 %}
+  {% assign day_6 = one_day | times: 14 %}
+{% elsif dayNum == 4 %}
+  {% assign day_1 = one_day %}
+  {% assign day_2 = one_day | times: 5 %}
+  {% assign day_3 = one_day | times: 5 %}
+  {% assign day_4 = one_day | times: 6 %}
+  {% assign day_5 = one_day | times: 11 %}
+  {% assign day_6 = one_day | times: 14 %}
+{% elsif dayNum == 5 %}
+  {% assign day_1 = one_day | times: 3 %}
+  {% assign day_2 = one_day | times: 5 %}
+  {% assign day_3 = one_day | times: 5 %}
+  {% assign day_4 = one_day | times: 7 %}
+  {% assign day_5 = one_day | times: 11 %}
+  {% assign day_6 = one_day | times: 14 %}
+{% elsif dayNum == 6 %}
+  {% assign day_1 = one_day | times: 2 %}
+  {% assign day_2 = one_day | times: 5 %}
+  {% assign day_3 = one_day | times: 5 %}
+  {% assign day_4 = one_day | times: 7 %}
+  {% assign day_5 = one_day | times: 11 %}
+  {% assign day_6 = one_day | times: 14 %}
+{% elsif dayNum == 7 %}
+  {% assign day_1 = one_day | times: 2 %}
+  {% assign day_2 = one_day | times: 5 %}
+  {% assign day_3 = one_day | times: 5 %}
+  {% assign day_4 = one_day | times: 7 %}
+  {% assign day_5 = one_day | times: 11 %}
+  {% assign day_6 = one_day | times: 14 %}
+{% endif %}
+
+<!-- 1st month and week -->
+{% assign month1 = timestamp | plus: day_1 %}
+{% assign month1 = month1 | date: '%B' %}
+{% assign month1 = 'month.' | append: month1 %}
+{% assign week1 = timestamp | plus: day_1 %}
+{% assign week1 = week1 | date: '%A' %}
+{% assign week1 = 'weekday.' | append: week1 %}
+
+<!-- 2nd month and week -->
+{% assign month2 = timestamp | plus: day_2 %}
+{% assign month2 = month2 | date: '%B' %}
+{% assign month2 = 'month.' | append: month2 %}
+{% assign week2 = timestamp | plus: day_2 %}
+{% assign week2 = week2 | date: '%A' %}
+{% assign week2 = 'weekday.' | append: week2 %}
+
+<!-- 3rd month and week -->
+{% assign month3 = timestamp | plus: day_3 %}
+{% assign month3 = month3 | date: '%B' %}
+{% assign month3 = 'month.' | append: month3 %}
+{% assign week3 = timestamp | plus: day_3 %}
+{% assign week3 = week3 | date: '%A' %}
+{% assign week3 = 'weekday.' | append: week3 %}
+
+<!-- 4th month and week -->
+{% assign month4 = timestamp | plus: day_4 %}
+{% assign month4 = month4 | date: '%B' %}
+{% assign month4 = 'month.' | append: month4 %}
+{% assign week4 = timestamp | plus: day_4 %}
+{% assign week4 = week4 | date: '%A' %}
+{% assign week4 = 'weekday.' | append: week4 %}
+
+<!-- 5th month and week -->
+{% assign month5 = timestamp | plus: day_5 %}
+{% assign month5 = month5 | date: '%B' %}
+{% assign month5 = 'month.' | append: month5 %}
+{% assign week5 = timestamp | plus: day_5 %}
+{% assign week5 = week5 | date: '%A' %}
+{% assign week5 = 'weekday.' | append: week5 %}
+
+<!-- 6th month and week -->
+{% assign month6 = timestamp | plus: day_6 %}
+{% assign month6 = month6 | date: '%B' %}
+{% assign month6 = 'month.' | append: month6 %}
+{% assign week6 = timestamp | plus: day_6 %}
+{% assign week6 = week6 | date: '%A' %}
+{% assign week6 = 'weekday.' | append: week6 %}
+
+<!-- Updated delivery date range -->
+{% assign month7 = timestamp | plus: day_5 %}
+{% assign month7 = month7 | date: '%B' %}
+{% assign month7 = 'month.' | append: month7 %}
+{% assign week7 = timestamp | plus: day_5 %}
+{% assign week7 = week7 | date: '%A' %}
+{% assign week7 = 'weekday.' | append: week7 %}
+
+{% assign month10 = timestamp | plus: day_6 %}
+{% assign month10 = month10 | date: '%B' %}
+{% assign month10 = 'month.' | append: month10 %}
+{% assign week10 = timestamp | plus: day_6 %}
+{% assign week10 = week10 | date: '%A' %}
+{% assign week10 = 'weekday.' | append: week10 %}
+
+{%- if is_cart -%}
+  {%- assign is_available = true -%}
+  {% for variant in current_variant %}
+    {% if variant.properties.stock_available == 'false' %}
+      {%- assign is_available = false -%}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+
+  {%- if is_available -%}
+    {{ month1 | t }}
+    {{ timestamp | plus: day_1 | date: '%d' }} - {{ month2 | t }}
+    {{ timestamp | plus: day_2 | date: '%d' }}
+  {%- else -%}
+    {{ month3 | t }}
+    {{ timestamp | plus: day_3 | date: '%d' }} - {{ month4 | t }}
+    {{ timestamp | plus: day_4 | date: '%d' }}
+  {%- endif -%}
+
+{%- else -%}
+  {%- assign product = product -%}
+  {%- assign variant = current_variant -%}
+
+  {% comment %}
+    {%- assign price = current_variant.price | divided_by: 100 -%}
+    {%- assign is_freeShipping = false -%}
+    {%- if price >= free_shipping_amount -%}
+      {%- assign is_freeShipping = true -%}
+    {%- endif -%}
+  {% endcomment %}
+
+  {% assign currency_code = localization.country.currency.iso_code %}
+  {% assign free_shipping_threshold = 0 | money %}
+
+  {% assign free_shipping_amount = '' %}
+
+  {% case currency_code %}
+    {% when 'EUR' %}
+      {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_eu %}
+    {% when 'SEK' %}
+      {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_se %}
+    {% when 'DKK' %}
+      {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_dk %}
+    {% when 'BGN' %}
+      {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_bgn %}
+    {% when 'CZK' %}
+      {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_cz %}
+    {% when 'HUF' %}
+      {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_hug %}
+    {% when 'RON' %}
+      {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_rom %}
+    {% when 'RSD' %}
+      {% assign free_shipping_threshold = settings.cart_free_shipping_bar_threshold_srb %}
+  {% endcase %}
+
+  {% assign free_shipping_amount = free_shipping_amount | plus: 0 %}
+  {% assign price = current_variant.price | divided_by: 100 %}
+  {% assign is_free_shipping = false %}
+  {% if price >= free_shipping_threshold %}
+    {% assign is_free_shipping = true %}
+  {% endif %}
+
+  {%- assign is_available = false -%}
+  {%- assign availabilities_array = current_variant.store_availabilities | where: 'pick_up_enabled', true -%}
+  {%- if availabilities_array.size > 0 -%}
+    {%- for availability in availabilities_array -%}
+      {%- if availability.available -%}
+        {%- assign is_available = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  <div class="product_shipping_detail max-md:text-sm">
+    <div class="shipping_info_item product_free_ship">
+      {%- if is_free_shipping -%}
+        <span>{{ settings.custom_delivery_free_ship }}</span>
+      {%- else -%}
+        <span>{{ settings.custom_delivery_paid_ship }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="shipping_info_item" id="pickupAvailabilityHTML">
+     {% assign Gavekort = false %}
+           {% for collection in product.collections %}
+            {% if collection.title == "Gavekort" %}
+              {% assign Gavekort = true %}
+            {% endif %}
+          {% endfor %}
+      {% if Gavekort == true %}
+      <div class="gift-display">
+        <span class="icon-L1"></span>
+        <div style="color: rgb(100, 205, 130);">
+          {{ 'shipping_notification.gift_card_message' | t }}
+        </div>
+      </div>
+        {% else %}
+        <div class="inventory-display"></div>
+        {% endif %}
+    </div>
+  </div>
+{%- endif -%}
+<script>
+  // Store metafield data for all variants in a JavaScript object
+  var variantMetafields = {
+    {% for variant in product.variants %}
+      "{{ variant.id }}": {{ variant.metafields.custom.location_quantities | default: '[]' }},
+    {% endfor %}
+  };
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function updateInventoryDisplay(variantId, inventoryContainer) {
+      const inventoryData = variantMetafields[variantId] || variantMetafields[{{ current_variant.id  }}];
+      inventoryContainer.innerHTML = ''; // Clear previous data
+   
+      if (inventoryData.length > 0) {
+        // Check each location by priority
+        let message = '';
+        let color = '';
+        let classname = '';
+
+        if (inventoryData[0] && inventoryData[0].quantity > 0) {
+          // First location available
+          message = "{{ 'shipping_notification.on_stock' | t }}";
+          color = "#64cd82"; 
+          classname = "icon-L1";
+        } else if (inventoryData[1] && inventoryData[1].quantity > 0) {
+          // Second location available
+          message = "{{ 'shipping_notification.low_stock' | t }}";
+          color = "#64cd82";
+          classname = "icon-L2";
+        } else if (inventoryData[2] && inventoryData[2].quantity > 0) {
+          // Third location available
+          message = "{{ 'shipping_notification.low_stock2' | t }}";
+          color = "#f5cd0c";
+          classname = "icon-L3";
+        } else {
+          // All locations are out of stock
+          message = "{{ 'shipping_notification.out_of_stock' | t }}";
+          color = "red";
+          classname = "icon-ofd";
+        }
+
+        // Create the delivery message with appropriate color
+        const deliveryMessage = document.createElement('div');
+        const deliveryMessage2 = document.createElement('span');
+        deliveryMessage2.className = classname;
+        deliveryMessage.innerText = message;
+        deliveryMessage.style.color = color; 
+        inventoryContainer.appendChild(deliveryMessage2);
+        inventoryContainer.appendChild(deliveryMessage);
+      } else {
+        // If no inventory data is available
+        inventoryContainer.innerHTML = '<p>{{ 'shipping_notification.out_of_stock' | t }}</p>';
+      }
+    }
+
+    // Initial load
+    const initialVariantId = document.querySelector('input[name="id"]').value;
+   
+
+    // Find all elements with the class .inventory-display
+    const inventoryContainers = document.querySelectorAll('.inventory-display');
+
+    // Update all inventory displays
+     inventoryContainers.forEach(inventoryContainer => {
+      updateInventoryDisplay(initialVariantId, inventoryContainer);
+    });
+
+    // Listen for changes to the variant selector
+    document.querySelector('input[name="id"]').addEventListener('change', function (event) {
+      inventoryContainers.forEach(inventoryContainer => {
+        updateInventoryDisplay(event.target.value, inventoryContainer);
+      });
+    });
+  });
+</script>

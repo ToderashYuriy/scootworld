@@ -1,0 +1,42 @@
+{% liquid
+  assign products_collection_grid_class = section.settings.space_between_products | append: ' ' | append: section.settings.products_per_row_mobile
+  capture image_sizes
+    render 'collection-grid-product-card-image-sizes'
+  endcapture
+%}
+
+{% if current_results.size == 0 %}
+  <section-dynamic-links class="styled-links">
+    {{ 'products.facets.use_fewer_filters_html' | t: link: results_url }}
+  </section-dynamic-links>
+{% else %}
+  <ul
+    class="
+      products-collection-grid list-unstyled {{ products_collection_grid_class }}
+      {% render 'has-diff-bg-class', item_color: settings.colors_product_card_background, class: 'product-card-container--diff-bg' %}
+    "
+    data-container-load-more
+  >
+    {% for item in current_results %}
+      <li>
+         <input type="hidden" class="custom_product_data" data-product_id="{{ item.id }}" data-availability="{{ item.available }}" data-url="{{ item.url }}" data-image="{% if item.featured_image %}{{ item.featured_image | image_url: width: '430px' }}{% else %}{% endif %}" />
+        {% case item.object_type %}
+          {% when 'article', 'page' %}
+            {% render 'article-card',
+              card_article: item,
+              excerpt: false,
+              date: false,
+              comments: false
+            %}
+          {% else %}
+            {% render 'product-card', card_product: item, sizes: image_sizes %}
+        {% endcase %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% render 'pagination',
+    paginate: paginate,
+    pagination_type: section.settings.pagination_type,
+    scroll_to_target: '.products-collection-grid'
+  %}
+{% endif %}

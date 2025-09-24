@@ -1,0 +1,61 @@
+{% comment %}
+  {% liquid
+    assign promotiontext = section.settings.promotion_text
+  %}
+  <div id="stickyAddToCart" class="sticky-add-to-cart">
+    <div class="container">
+      <div class="product-info">
+        <h2>{{ product.title }}</h2>
+      </div>
+      <div class="right-side">
+        <p class="price">{{ product.price | money }}</p>
+        {% render 'product-page-buy-buttons' %}
+        <p class="special-offer">{{ promotiontext }}</p>
+      </div>
+    </div>
+  </div>
+{% endcomment %}
+
+{% liquid
+  assign promotiontext = section.settings.promotion_text
+%}
+{% liquid
+  assign hidequantitybox = section.settings.hide_quantity_box
+%}
+<div id="stickyAddToCart" class="sticky-add-to-cart">
+  <div class="container">
+    <div class="product-info">
+      <h2>{{ product.title }}</h2>
+    </div>
+    <div class="right-side">
+      <div class="quantity-and-add-to-cart">
+        <!-- Quantity Selector -->
+        {%- assign installment_id = 'Installment-' | append: section.id -%}
+        {%- form 'product', product, id: installment_id -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <div class="quantity-wrapper">
+            <p class="price">
+              {% render 'price' %}
+            </p>
+            {% if hidequantitybox == false %}
+              <div class="quantity-selector">
+                <span class="quantity-box">
+                  <button type="button" class="quantity-btn" id="decrement">-</button>
+                  <input type="text" id="quantity" name="quantity" min="1" value="1" class="quantity-input">
+                  <button type="button" class="quantity-btn" id="increment">+</button>
+                </span>
+              </div>
+            {% endif %}
+          </div>
+          <div class="payment_method_text">{{ section.settings.payment_method_text }}</div>
+          <!-- Add to Cart Button -->
+          {% render 'product-page-buy-buttons', product: product, product_form_id: product_form_id, block: block %}
+          {{ form | payment_terms }}
+        {%- endform -%}
+      </div>
+
+      <!-- Promotion Text -->
+      <p class="special-offer">{{ promotiontext }}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,285 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "70fc43fe-06b6-415f-b0c3-557197d434bb": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "07b2f4eb-d5bd-46bf-8ef7-7c3a9dbff7b7": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h3",
+            "text_color": "rgba(0,0,0,0)"
+          }
+        },
+        "946375dc-aa95-407e-a9cd-35be355f8dc4": {
+          "type": "rating",
+          "settings": {
+            "show_empty_rating": false,
+            "star_size": 20
+          }
+        },
+        "c0b62d1f-e562-4b86-84cb-fc22c849e93e": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false,
+            "use_bold_font": true,
+            "product_font_size": "Medium"
+          }
+        },
+        "4923f5c8-62d3-42db-a835-6e0613c4a182": {
+          "type": "payment_installments",
+          "settings": {}
+        },
+        "variant_picker_WnjPgn": {
+          "type": "variant_picker",
+          "settings": {
+            "type": "radio",
+            "color_picker_type": "radio-image",
+            "block_style_rounded": false,
+            "block_style": "outlined",
+            "size_chart_page": "grossenleitfaden-1",
+            "size_chart_option_name": "Color"
+          }
+        },
+        "f4eea022-78fd-4497-ab68-10cbc86fe6b4": {
+          "type": "inventory",
+          "settings": {
+            "enable_low_stock_message": true,
+            "enable_backorder_message": false,
+            "low_stock_threshold": 5
+          }
+        },
+        "0f473fb4-422c-40a7-8c15-2fd164440f80": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "a730fe0e-baa3-47bc-90c9-21c5a5d75f2d": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout_buttons": true,
+            "show_gift_card_recipient": true,
+            "add_to_cart_background_color": "rgba(0,0,0,0)",
+            "add_to_cart_text_color": "rgba(0,0,0,0)",
+            "buy_it_now_background_color": "rgba(0,0,0,0)",
+            "buy_it_now_text_color": "rgba(0,0,0,0)"
+          }
+        },
+        "separator_BdNyyj": {
+          "type": "separator",
+          "settings": {}
+        },
+        "rich_text_block_CUUP3W": {
+          "type": "rich_text_block",
+          "settings": {
+            "icon": "",
+            "icon_width": 24,
+            "heading": "Versandkosten & Lieferzeiten",
+            "content": "",
+            "heading_size": "heading text-base md:text-h6",
+            "text_alignment": "text-left",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "background_color": "#f9f9f9",
+            "text_color": "",
+            "heading_color": "",
+            "button_background_color": "",
+            "button_text_color": ""
+          }
+        },
+        "product_highlights_6zXNnf": {
+          "type": "product_highlights",
+          "settings": {
+            "icon_type": "icon-circle-checkmark",
+            "content": "<ul><li>Gratis versand ab 69 €</li><li>Schnelle <a href=\"/pages/lieferinformationen\" title=\"Lieferung und Rückgabe\">Lieferung</a> (2 - 4 Werktage)*</li><li>Sichere Bezahlung</li></ul>",
+            "text_color": "",
+            "icon_color": "#64cd82"
+          }
+        },
+        "image_VkjNAg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Trustedshopsstars_6b8b544d-0020-4197-8fc8-527cc0b1fb4e.png",
+            "width": 200,
+            "alignment": "text-left",
+            "heading": "",
+            "link": "https://www.trustedshops.de/bewertung/info_XB6B88F928EEFCCC60583F16C69E0F58D.html"
+          }
+        },
+        "separator_CWhEK3": {
+          "type": "separator",
+          "settings": {}
+        },
+        "complementary_products_behUdf": {
+          "type": "complementary_products",
+          "settings": {
+            "carousel": false,
+            "products_to_show": 3,
+            "heading": "Dies passt gut zu",
+            "background_color": "#f9f9f9",
+            "text_color": "",
+            "add_to_cart_background_color": "#64cd82",
+            "add_to_cart_text_color": "#ffffff",
+            "complementary_product_price_size": "h3",
+            "price_alignment": "align-items-center"
+          }
+        }
+      },
+      "block_order": [
+        "70fc43fe-06b6-415f-b0c3-557197d434bb",
+        "07b2f4eb-d5bd-46bf-8ef7-7c3a9dbff7b7",
+        "946375dc-aa95-407e-a9cd-35be355f8dc4",
+        "c0b62d1f-e562-4b86-84cb-fc22c849e93e",
+        "4923f5c8-62d3-42db-a835-6e0613c4a182",
+        "variant_picker_WnjPgn",
+        "f4eea022-78fd-4497-ab68-10cbc86fe6b4",
+        "0f473fb4-422c-40a7-8c15-2fd164440f80",
+        "a730fe0e-baa3-47bc-90c9-21c5a5d75f2d",
+        "separator_BdNyyj",
+        "rich_text_block_CUUP3W",
+        "product_highlights_6zXNnf",
+        "image_VkjNAg",
+        "separator_CWhEK3",
+        "complementary_products_behUdf"
+      ],
+      "settings": {
+        "show_breadcrumbs": true,
+        "desktop_media_width": 56,
+        "media_size": "1",
+        "media_layout_desktop": "carousel_vertical",
+        "media_mobile_indicator": "thumbnails",
+        "media_zoom": "lightbox",
+        "media_enable_video_autoplay": false,
+        "media_enable_video_looping": true,
+        "media_fit_height": true,
+        "background_color": "rgba(0,0,0,0)",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "main-details": {
+      "type": "main-product-details",
+      "blocks": {
+        "5bbfd876-e943-47d3-b984-06f967dfd314": {
+          "type": "description",
+          "settings": {
+            "collapse_content": true,
+            "collapse_open": true,
+            "heading": "Beschreibung"
+          }
+        }
+      },
+      "block_order": [
+        "5bbfd876-e943-47d3-b984-06f967dfd314"
+      ],
+      "settings": {}
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "full_width": true,
+        "carousel": true,
+        "products_count": 10,
+        "grid_columns": 5,
+        "grid_columns_mobile": "2",
+        "subheading": "",
+        "heading": "Das könnte Sie auch interessieren",
+        "heading_size": "h4",
+        "content": "",
+        "text_alignment": "text-left",
+        "background_color": "",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "recently_viewed_products_aaTFGk": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "full_width": true,
+        "carousel": true,
+        "products_count": 8,
+        "grid_columns": 5,
+        "grid_columns_mobile": "2",
+        "subheading": "",
+        "heading": "Kürzlich angesehene Produkte",
+        "heading_size": "h4",
+        "content": "",
+        "text_alignment": "text-left",
+        "background_color": "",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "text_with_icons_zAUtJc": {
+      "type": "text-with-icons",
+      "blocks": {
+        "column_6gFfB6": {
+          "type": "column",
+          "settings": {
+            "icon": "package",
+            "heading": "GRATIS VERSAND AB 69 €",
+            "content": ""
+          }
+        },
+        "column_TDy7NU": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "heading": "SCHNELLE LIEFERUNG (2 - 4 WERKTAGE)*",
+            "content": ""
+          }
+        },
+        "column_YbJcww": {
+          "type": "column",
+          "settings": {
+            "icon": "check-verified",
+            "heading": "SICHERE BEZAHLUNG",
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_6gFfB6",
+        "column_TDy7NU",
+        "column_YbJcww"
+      ],
+      "settings": {
+        "full_width": true,
+        "enable_swipe_on_mobile": true,
+        "columns_mobile": "1",
+        "item_heading_size": "h5",
+        "item_text_alignment": "text-center",
+        "item_text_alignment_mobile": "",
+        "icon_background": "circle",
+        "icon_width": 48,
+        "heading": "",
+        "heading_size": "h2",
+        "text_alignment": "text-center",
+        "background_color": "#f9f9f9",
+        "text_color": "",
+        "heading_color": "",
+        "icon_background_color": "#ffffff",
+        "icon_color": "#f46800"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "main-details",
+    "related-products",
+    "recently_viewed_products_aaTFGk",
+    "text_with_icons_zAUtJc"
+  ]
+}

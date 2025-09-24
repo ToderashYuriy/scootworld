@@ -1,0 +1,65 @@
+{%  if section.settings.show_collection_description %}
+{%
+  render 'page-banner',
+  heading: collection.title,
+  content: collection.description,
+  text_alignment_mobile: section.settings.text_alignment_mobile,
+  text_alignment: section.settings.text_alignment,
+  show_content: section.settings.show_collection_description,
+%}
+{% endif %}
+{% schema %}
+{
+  "name": "Collection Description",
+  "class": "section-main-collection-banner custom-padding",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "label": "t:sections.main-collection-banner.settings.show_collection_description.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "t:sections.all.content_position.label",
+      "options": [
+        {
+          "value": "md:content-middle-left",
+          "label": "left"
+        },
+        {
+          "value": "md:content-middle-center",
+          "label": "center"
+        },
+        {
+          "value": "md:content-middle-right",
+          "label": "right"
+        }
+      ],
+      "default": "md:content-middle-center"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment_mobile",
+      "label": "t:sections.all.content_position_mobile.label",
+      "options": [
+        {
+          "value": "content-middle-left",
+          "label": "left"
+        },
+        {
+          "value": "content-middle-center",
+          "label": "center"
+        },
+        {
+          "value": "content-middle-right",
+          "label": "right"
+        }
+      ],
+      "default": "content-middle-center"
+    }
+  ]
+}
+
+{% endschema %}

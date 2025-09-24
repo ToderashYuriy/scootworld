@@ -1,0 +1,116 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "text_size": "announcement-bar--text-sm",
+        "transition": "slide-y",
+        "autoplay": false,
+        "change_message_every": 3,
+        "background_color": "#f9f9f9",
+        "text_color": "#000000"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_VhdjAi": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Løbehjul",
+            "type": "horizontal",
+            "promo_image_width": 400,
+            "image1": "shopify://shop_images/ScootWorld_Kunde.jpg",
+            "image1_heading": "Optimer dit setup med nye løbehjulsdele",
+            "image1_url": "shopify://collections/trick-lobehjul-reservedele",
+            "image2_heading": "",
+            "image2_url": ""
+          }
+        },
+        "mega_menu_pHzy9M": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Rulleskøjter",
+            "type": "horizontal",
+            "promo_image_width": 350,
+            "image1": "shopify://shop_images/DK_Venor_Inline_Rulleskojter_Born.jpg",
+            "image1_heading": "",
+            "image1_url": "shopify://products/venor-ignite-led-inliners-ocean",
+            "image2": "shopify://shop_images/DK_Beskyttelsessaet_barn_3-pack_-_Reversal.jpg",
+            "image2_heading": "",
+            "image2_url": "shopify://products/reversal-beskyttelsessaet-born-3-pak-black"
+          }
+        },
+        "usp_fakg9B": {
+          "type": "usp",
+          "settings": {
+            "usp": "<p>Gratis fragt over 599kr.</p>"
+          }
+        },
+        "usp_7z68tF": {
+          "type": "usp",
+          "settings": {
+            "usp": "<p>1-3 hverdages levering*</p>"
+          }
+        },
+        "usp_wx9e7Y": {
+          "type": "usp",
+          "settings": {
+            "usp": "<p>365-dages bytteret</p>"
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_VhdjAi",
+        "mega_menu_pHzy9M",
+        "usp_fakg9B",
+        "usp_7z68tF",
+        "usp_wx9e7Y"
+      ],
+      "settings": {
+        "sticky_header_mode": "scroll-up",
+        "logo": "shopify://shop_images/SWheader_12f4bc29-cfd2-422c-a347-8226ade567e6.png",
+        "logo_width": 240,
+        "logo_width_mobile": 160,
+        "menu": "ny-menu-test",
+        "menu_mobile": "mobilmenu-23-7",
+        "desktop_layout": "logo-left-nav-center",
+        "mobile_layout": "logo-center",
+        "open_dropdowns_on": "hover",
+        "text_color_header_transparent": "#ffffff",
+        "enable_country_selector": true,
+        "country_selector_show_country_flag": true,
+        "country_selector_show_country_name": false,
+        "country_selector_show_currency": true,
+        "enable_language_selector": false,
+        "show_top_bar": true,
+        "enable_usp_slider": false,
+        "enable_usp_slider_arrows": true,
+        "enable_usp_slider_autoplay": true,
+        "enable_socials": true,
+        "extra_image_width": 120,
+        "extra_image_svg": "https://cdn.shopify.com/s/files/1/0389/3521/files/Fremragende_4.9_ud_af_5.svg?v=1665483920",
+        "extra_image_link": "https://dk.trustpilot.com/review/scootworld.dk",
+        "navbar_menu_item_text": "Levering & Returnering",
+        "navbar_menu_item_link": "shopify://pages/handelsbetingelser-levering-og-retur"
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

@@ -1,0 +1,172 @@
+{% comment %}
+  Renders product variant options
+
+  Accepts:
+  - product: {Object} product object.
+  - option: {Object} current product_option object.
+  - block: {Object} block object.
+  - type
+
+
+  Usage:
+  {% render 'product-variant-options',
+    product: product,
+    option: option,
+    block: block
+  %}
+{% endcomment %}
+{% liquid
+  assign product_form_id = 'product-form-' | append: section.id
+%}
+
+<style>
+  .hidden{
+    display: none !important;
+  }
+  .variant-radio-image{
+    display:none !important; 
+  }
+</style>
+
+{% for value in option.values %}
+  {% liquid
+    assign matching_variant = null
+
+    for variant in product.variants
+      case option.position
+        when 1
+          if variant.option1 == value
+            assign matching_variant = variant
+          endif
+        when 2
+          if variant.option1 == product.selected_or_first_available_variant.option1 and variant.option2 == value
+            assign matching_variant = variant
+          endif
+        when 3
+          if variant.option1 == product.selected_or_first_available_variant.option1 and variant.option2 == product.selected_or_first_available_variant.option2 and variant.option3 == value
+            assign matching_variant = variant
+          endif
+      endcase
+    endfor
+  %}
+
+  {% case type %}
+    {% when 'radio' %}
+      <div
+        class="variant-radio"
+      >
+            <input
+      type="radio"
+      id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+      name="{{ section.id }}-{{ option.name }}"
+      value="{{ value | escape }}"
+      form="{{ product_form_id }}"
+      {% if option.selected_value == value %}
+        checked
+      {% endif %}
+      class="peer visually-hidden"
+      data-variant="{{ matching_variant.id }}"
+    >
+    <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="block">
+      {{- value -}}
+    </label>
+       
+      </div>
+    {% when 'radio-swatch' %}
+      {% liquid
+        capture swatch_color
+          render 'get-color-from-name', name: value
+        endcapture
+      %}
+
+      <div class="color-swatch-selector">
+        <input
+          type="radio"
+          id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          name="{{ section.id }}-{{ option.name }}"
+          value="{{ value | escape }}"
+          form="{{ product_form_id }}"
+          {% if option.selected_value == value %}
+            checked
+          {% endif %}
+          class="peer visually-hidden"
+        >
+        <label
+          for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          class="block {% if swatch_color == blank %} color-swatch-unknown {% endif %}"
+          title="{{ value | escape }}"
+          {% if swatch_color != blank %}
+            style="--swatch-color: {{ swatch_color }};"
+          {% endif %}
+        >
+          <div class="inner"></div>
+        </label>
+      </div>
+    {% when 'radio-image' %}
+      {% if matching_variant.featured_image %}
+        <div class="variant-radio-image w-16 hd:w-20">
+          <input
+            type="radio"
+            id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+            name="{{ section.id }}-{{ option.name }}"
+            value="{{ value | escape }}"
+            form="{{ product_form_id }}"
+            {% if option.selected_value == value %}
+              checked
+            {% endif %}
+            class="peer visually-hidden"
+          >
+          <label
+            class="media w-full hidden"
+            for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          >
+            {{-
+              matching_variant.featured_image
+              | image_url: width: 160
+              | image_tag: sizes: '(min-width: 1400px) 80px, 64px', loading: 'lazy'
+            -}}
+          </label>
+        </div>
+      {% else %}
+        <div
+          class="variant-radio"
+        >
+          <input
+            type="radio"
+            id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+            name="{{ section.id }}-{{ option.name }}"
+            value="{{ value | escape }}"
+            form="{{ product_form_id }}"
+            {% if option.selected_value == value %}
+              checked
+            {% endif %}
+            class="peer visually-hidden"
+          >
+          <label
+            for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+            class="block"
+          >
+            {{- value -}}
+          </label>
+        </div>
+      {% endif %}
+
+    {% when 'dropdown' %}
+      <button
+        class="dropdown-list-item w-full group"
+        data-text="{{ value | escape }}"
+        data-value="{{ value | escape }}"
+        tabindex="-1"
+      >
+        <span class="group-[.option-unavailable]:line-through">
+          {{- value -}}
+        </span>
+
+        <span class="ml-2 opacity-70 hidden group-[.option-unavailable]:block font-normal">
+          ({{ 'products.product.unavailable' | t }})
+        </span>
+      </button>
+  {% endcase %}
+{% endfor %}
+
+<div class="variant-options-custom aaab"></div>

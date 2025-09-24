@@ -1,0 +1,317 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "70fc43fe-06b6-415f-b0c3-557197d434bb": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "07b2f4eb-d5bd-46bf-8ef7-7c3a9dbff7b7": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h5",
+            "text_color": "rgba(0,0,0,0)"
+          }
+        },
+        "946375dc-aa95-407e-a9cd-35be355f8dc4": {
+          "type": "rating",
+          "settings": {
+            "show_empty_rating": false,
+            "star_size": 20
+          }
+        },
+        "c0b62d1f-e562-4b86-84cb-fc22c849e93e": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false,
+            "use_bold_font": true,
+            "product_font_size": "Medium"
+          }
+        },
+        "4923f5c8-62d3-42db-a835-6e0613c4a182": {
+          "type": "payment_installments",
+          "settings": {}
+        },
+        "variant_picker_WnjPgn": {
+          "type": "variant_picker",
+          "settings": {
+            "type": "radio",
+            "color_picker_type": "radio-image",
+            "block_style_rounded": false,
+            "block_style": "outlined",
+            "size_chart_page": "",
+            "size_chart_option_name": ""
+          }
+        },
+        "rich_text_block_CUUP3W": {
+          "type": "rich_text_block",
+          "settings": {
+            "icon": "",
+            "icon_width": 24,
+            "heading": "Fragtpris & leveringstid",
+            "content": "",
+            "heading_size": "heading text-base md:text-h6",
+            "text_alignment": "text-left",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "background_color": "#ffffff",
+            "text_color": "",
+            "heading_color": "",
+            "button_background_color": "",
+            "button_text_color": ""
+          }
+        },
+        "0f473fb4-422c-40a7-8c15-2fd164440f80": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {}
+        },
+        "a730fe0e-baa3-47bc-90c9-21c5a5d75f2d": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout_buttons": false,
+            "show_gift_card_recipient": true,
+            "add_to_cart_background_color": "rgba(0,0,0,0)",
+            "add_to_cart_text_color": "rgba(0,0,0,0)",
+            "buy_it_now_background_color": "rgba(0,0,0,0)",
+            "buy_it_now_text_color": "rgba(0,0,0,0)"
+          }
+        },
+        "text_MPXijL": {
+          "type": "text",
+          "settings": {
+            "content": "<p>🎁 <strong>Julegaver byttes til og med den 14. februar 2025.</strong></p>"
+          }
+        },
+        "custom_liquid_UG9q7N": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<!-- e-maerket sidespecifik widget --><div id=\"emaerket-widget-1b3ffxiytl\"></div><!-- // slut e-maerket widget -->",
+            "collapse_content": false,
+            "collapse_open": false,
+            "heading": ""
+          }
+        },
+        "separator_BdNyyj": {
+          "type": "separator",
+          "settings": {}
+        },
+        "complementary_products_behUdf": {
+          "type": "complementary_products",
+          "settings": {
+            "carousel": false,
+            "products_to_show": 5,
+            "heading": "Populært tilbehør",
+            "background_color": "#f9f9f9",
+            "text_color": "",
+            "add_to_cart_background_color": "#64cd82",
+            "add_to_cart_text_color": "#ffffff",
+            "complementary_product_price_size": "h3",
+            "price_alignment": "align-items-center"
+          }
+        },
+        "product_highlights_6zXNnf": {
+          "type": "product_highlights",
+          "disabled": true,
+          "settings": {
+            "icon_type": "icon-circle-checkmark",
+            "content": "<ul><li>Gratis fragt over 599kr.</li><li>1-3 hverdages levering*</li><li>365-dages bytteret</li></ul>",
+            "text_color": "",
+            "icon_color": "#64cd82"
+          }
+        },
+        "collapsible_content_EEA7zc": {
+          "type": "collapsible_content",
+          "settings": {
+            "collapse_open": false,
+            "heading": "Levering & Returnering",
+            "content": "<h3>Levering</h3><p>Bestiller du inden kl. 16 på hverdage, sender vi varen samme dag. Ordrer, der bestilles herefter sendes næstfølgende hverdag. Vi har dag-til-dag levering, hvilket betyder, at vi bestræber os på at levere alle ordrer fra hverdag til hverdag. Dine varer sendes med GLS og kan leveres med eller uden omdeling. Du modtager altid et track and trace-nummer, så du kan følge din pakke fra vores lager og hjem til dig. </p><h3><br/>Returnering</h3><p>Du skal sende din ordre retur uden unødig forsinkelse og senest 14 dage efter, at du har gjort brug af din fortrydelsesret. Du skal selv afholde de direkte udgifter i forbindelse med returnering.<br/><br/>Når du returnerer, er du ansvarlig for, at varen er pakket ordentligt ind. Du skal vedlægge en kopi af ordrebekræftelsen i pakken. På nedenstående side kan du bestille en returseddel og købe returfragt til din returpakke.<br/><br/><a href=\"https://return.shipmondo.com/scootworlddk\" title=\"https://return.shipmondo.com/scootworlddk\"><em>https://return.shipmondo.com/scootworlddk</em></a><br/><br/>Læs mere om vores handelsbetingelser <a href=\"/pages/handelsbetingelser-levering-og-retur\" title=\"Handelsbetingelser (Levering og retur)\"><em>her</em></a>.<br/></p>"
+          }
+        },
+        "separator_BNp8HL": {
+          "type": "separator",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "70fc43fe-06b6-415f-b0c3-557197d434bb",
+        "07b2f4eb-d5bd-46bf-8ef7-7c3a9dbff7b7",
+        "946375dc-aa95-407e-a9cd-35be355f8dc4",
+        "c0b62d1f-e562-4b86-84cb-fc22c849e93e",
+        "4923f5c8-62d3-42db-a835-6e0613c4a182",
+        "variant_picker_WnjPgn",
+        "rich_text_block_CUUP3W",
+        "0f473fb4-422c-40a7-8c15-2fd164440f80",
+        "a730fe0e-baa3-47bc-90c9-21c5a5d75f2d",
+        "text_MPXijL",
+        "custom_liquid_UG9q7N",
+        "separator_BdNyyj",
+        "complementary_products_behUdf",
+        "product_highlights_6zXNnf",
+        "collapsible_content_EEA7zc",
+        "separator_BNp8HL"
+      ],
+      "settings": {
+        "show_breadcrumbs": true,
+        "desktop_media_width": 56,
+        "media_size": "1",
+        "media_layout_desktop": "carousel_vertical",
+        "media_mobile_indicator": "bar",
+        "media_zoom": "lightbox",
+        "media_enable_video_autoplay": false,
+        "media_enable_video_looping": true,
+        "media_fit_height": true,
+        "enable_sticky_addtocart_bar": false,
+        "hide_quantity_box": true,
+        "promotion_text": "Special offer: Free gift with any purchase",
+        "payment_method_text": "Klarna ( Promote payment installsments )",
+        "background_color": "rgba(0,0,0,0)",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "main-details": {
+      "type": "main-product-details",
+      "blocks": {
+        "5bbfd876-e943-47d3-b984-06f967dfd314": {
+          "type": "description",
+          "settings": {
+            "collapse_content": true,
+            "collapse_open": true,
+            "heading": "Beskrivelse"
+          }
+        }
+      },
+      "block_order": [
+        "5bbfd876-e943-47d3-b984-06f967dfd314"
+      ],
+      "settings": {}
+    },
+    "172009135115771ca7": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_nyiVNz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_nyiVNz"
+      ],
+      "settings": {
+        "full_width": true,
+        "remove_horizontal_space": false,
+        "remove_vertical_space": false,
+        "background_color": "",
+        "text_color": ""
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "full_width": true,
+        "carousel": true,
+        "products_count": 10,
+        "grid_columns": 5,
+        "grid_columns_mobile": "2",
+        "subheading": "",
+        "heading": "Dette kunne også interessere dig",
+        "heading_size": "h4",
+        "content": "",
+        "text_alignment": "text-left",
+        "background_color": "",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "recently_viewed_products_aaTFGk": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "full_width": true,
+        "carousel": true,
+        "products_count": 20,
+        "grid_columns": 5,
+        "grid_columns_mobile": "2",
+        "subheading": "",
+        "heading": "Senest sete produkter",
+        "heading_size": "h4",
+        "content": "",
+        "text_alignment": "text-left",
+        "background_color": "",
+        "text_color": "",
+        "heading_color": ""
+      }
+    },
+    "text_with_icons_zAUtJc": {
+      "type": "text-with-icons",
+      "blocks": {
+        "column_6gFfB6": {
+          "type": "column",
+          "settings": {
+            "icon": "package",
+            "heading": "Gratis fragt over 599kr.",
+            "content": ""
+          }
+        },
+        "column_TDy7NU": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "heading": "1-3 hverdages levering*",
+            "content": ""
+          }
+        },
+        "column_YbJcww": {
+          "type": "column",
+          "settings": {
+            "icon": "return",
+            "heading": "365-dages bytteret",
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_6gFfB6",
+        "column_TDy7NU",
+        "column_YbJcww"
+      ],
+      "settings": {
+        "full_width": true,
+        "enable_swipe_on_mobile": true,
+        "columns_mobile": "1",
+        "item_heading_size": "h6",
+        "item_text_alignment": "text-center",
+        "item_text_alignment_mobile": "",
+        "icon_background": "circle",
+        "icon_width": 40,
+        "heading": "",
+        "heading_size": "h2",
+        "text_alignment": "text-center",
+        "background_color": "#e1e1e1",
+        "text_color": "",
+        "heading_color": "",
+        "icon_background_color": "#ffffff",
+        "icon_color": "#16a34a"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "main-details",
+    "172009135115771ca7",
+    "related-products",
+    "recently_viewed_products_aaTFGk",
+    "text_with_icons_zAUtJc"
+  ]
+}
